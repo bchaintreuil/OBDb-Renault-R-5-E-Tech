@@ -152,8 +152,12 @@ cohérente avec l'affichage ou avec un autre calculateur.
 
 ## Configuration proposée
 
-Initialisation : inchangée. Les huit commandes actuelles restent, avec le
-minimum de `voltage` à 250.
+Initialisation réduite à `ATZ`, `ATE0`, `ATAL`, `ATCP18`, `ATSP7`,
+`ATFCSD300000`, `ATFCSM1` : la sélection du calculateur (`ATSH`, `ATCRA`,
+`ATFCSH`) passe en tête de boucle, comme dans la liste Zoe Ph2 d'ABRP. La
+commande de maintien en direct est vide chez le propriétaire, donc rien ne
+part entre l'initialisation et la boucle. Les huit commandes actuelles
+restent, avec le minimum de `voltage` à 250.
 
 ### `kwh_charged` : écarté
 
