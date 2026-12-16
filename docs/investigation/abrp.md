@@ -37,6 +37,36 @@ L'éditeur de l'application comporte :
 - « Identifiant du paramètre de test » pour essayer, et « Soumettre la
   configuration » pour l'envoyer à ABRP.
 
+### Clés de télémétrie
+
+Documentation de l'API Telemetry, relue le 16/12/2026 :
+
+| Clé | Unité | Description d'ABRP |
+|---|---|---|
+| `soc` | % | État de charge, de préférence celui du tableau de bord |
+| `power` | kW | Puissance instantanée, positive en sortie, négative en charge |
+| `speed` | km/h | Vitesse du véhicule |
+| `is_charging` | 0 ou 1 | 1 si la voiture est en charge |
+| `is_dcfc` | 0 ou 1 | Si en charge, 1 pour une charge rapide DC |
+| `is_parked` | 0 ou 1 | 1 si le rapport P est engagé ou si le conducteur a quitté la voiture |
+| `capacity` | kWh | Capacité utilisable estimée |
+| `soe` | kWh | Énergie présente dans la batterie, égale à SOC x capacité |
+| `soh` | % | État de santé, 100 = aucune dégradation |
+| `ext_temp` | °C | Température extérieure mesurée par la voiture |
+| `batt_temp` | °C | Température de la batterie |
+| `voltage` | V | Tension du pack |
+| `current` | A | Courant du pack, même signe que `power` |
+| `odometer` | km | Kilométrage |
+
+`kwh_charged`, `soc_bms`, `soc_factor`, `batt_temp_min`, `batt_temp_max` et
+`vehicle_reported_speed` figurent dans le sélecteur de l'application mais pas
+dans cette documentation : leur unité et leur usage sont déduits.
+
+Pour le calibrage individuel de la consommation, ABRP demande au moins
+`speed`, `power` et `is_charging` toutes les 10 secondes ou plus vite, et
+recommande un point toutes les 5 secondes. La boucle complète doit donc rester
+courte.
+
 ### Équations
 
 Dans une équation, `A`, `B`, `C`… sont les octets de données de la réponse, `A`
