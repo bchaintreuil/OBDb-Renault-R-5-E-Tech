@@ -279,8 +279,8 @@ clé ni équation.
 Deux écarts par rapport à la configuration précédente, à contrôler à l'essai :
 
 - `soe` passe en kWh (`0.001*INT24(A:B:C)`, maximum 60), l'unité que la
-  documentation de l'API donne pour cette clé. La forme en Wh s'affichait
-  correctement ; vérifier que l'énergie restante affichée reste la même.
+  documentation de l'API donne pour cette clé. Essai fait : l'application
+  affiche alors 0 kWh, il faut rester en Wh (voir l'essai à l'arrêt).
 - `voltage` passe en non signé sans attendre la validation sur l'odomètre :
   si l'application refuse `INT32(A:B:C:D)`, la tension et l'odomètre
   tomberont ensemble.
@@ -309,9 +309,16 @@ forme non signée `INT32(A:B:C:D)` est acceptée.
 Le journal affiche « NaNTC » comme nom de commande pour les lignes `AT` et
 « got response null » ; l'adaptateur répond bien `OK` et cela n'empêche rien.
 
-Restent à voir : l'énergie restante affichée dans l'écran des données temps
-réel (unité de `soe`), la vitesse et la température extérieure en roulant, le
-signe du courant en charge.
+Écran « Données temps réel », trois minutes plus tard : SOC, tension,
+puissance, températures, dégradation et odomètre s'affichent avec la source
+« OBD ». L'énergie restante affiche en revanche **0 kWh**. L'éditeur attend
+donc `soe` en Wh, contrairement à la documentation de l'API Telemetry qui
+donne des kWh : 31,275 est pris pour 31 Wh. C'est une contrainte constatée de
+l'application, et la liste officielle Honda e:Ny1 envoie elle aussi des Wh.
+Correction : `soe` revient à `INT24(A:B:C)`, bornes 0 / 60000.
+
+Restent à voir : l'énergie restante après cette correction, la vitesse et la
+température extérieure en roulant, le signe du courant en charge.
 
 ### Non couvert
 
