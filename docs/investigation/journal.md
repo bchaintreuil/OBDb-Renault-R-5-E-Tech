@@ -12,8 +12,8 @@ Dernière mise à jour : 16/12/2026, après recoupement des trois fils.
 |---|---|
 | [journal.md](journal.md) | Ce fichier : état, pistes, décisions |
 | [ecus.md](ecus.md) | Inventaire des calculateurs, adresses, identification, fonction et confiance |
-| `adresses-11-bits.md` | Adresses 11 bits supplémentaires à scanner (autre fil de travail) |
-| `pids-29bits/` | Tri des 2761 DIDs 29 bits par calculateur, avec indice de certitude (autre fil de travail) |
+| [adresses-11-bits.md](adresses-11-bits.md) | Adresses 11 bits supplémentaires à scanner, par lots |
+| [pids-29bits/](pids-29bits/README.md) | Tri des 2761 DIDs 29 bits par calculateur, avec indice de certitude |
 
 Les données brutes (scans Pelican, logs CarScanner) restent hors du dépôt : elles contiennent le VIN et des numéros de série.
 
@@ -46,7 +46,7 @@ Un signal n'entre dans `signalsets/v3/default.json` qu'à l'étape 4 passée.
 - A5. `F011` donne le nom réseau Renault du calculateur (`R` + fournisseur + fonction), `F1A0` la version de diagnostic.
 - A6. Les noms CarScanner sont peu fiables. Cinq sur treize sont faux ou trompeurs en 11 bits. Détail dans [ecus.md](ecus.md).
 - A7. `DB` et `DC` partagent le même numéro de série : un seul BMS physique sous deux adresses. `DC` correspond au LBC2 de la Zoe Ph2 (mesure d'isolement).
-- A8. État de la voiture pendant les scans du 16/12/2026, confirmé par Benjamin : branchée en AC, limite de charge à 60 % atteinte, à l'arrêt. Kilométrage 5136 km.
+- A8. État de la voiture pendant les scans du 16/12/2026, confirmé par le propriétaire : branchée en AC, limite de charge à 60 % atteinte, à l'arrêt. Kilométrage 5136 km.
 - A9. Le pack 52 kWh compte 92 cellules en série. Le BMS expose 96 emplacements, d'où les 96 signaux du dépôt : les cellules 93 à 96 lisent 0 V sur cette voiture.
 - A10. Les BMS `DB` et `DC` et le freinage `2D` reprennent les DIDs de la Zoe Ph2 (CanZE). Le superviseur `DA` et l'onduleur `DF` non : mêmes numéros, autres longueurs.
 - A11. Sur les commandes actuelles du dépôt, rejouées pendant le scan : 145 des 150 `DADB` répondent en 2026, les 3 `DADA` ne répondent pas, les 6 `743` en service `21` sont refusées, ainsi que `743` `22 020B` et `22 2008`.
@@ -103,7 +103,7 @@ Signalé dans `pids-29bits/`, corrigé le jour même par le fil concerné (`4B0C
 - Point 6 du README (« la voiture semblait branchée, à confirmer ») : confirmé, à reformuler.
 - `98` est titré « Climatisation » alors que `744` est le calculateur de climatisation habitacle. Reprendre l'intitulé « HVAC2, second calculateur thermique ».
 
-À corriger dans `adresses-11-bits.md` :
+Signalé dans `adresses-11-bits.md`, corrigé le jour même :
 
 - Le lot 3 (« déjà muettes, à retester voiture branchée ») tombe : la voiture était branchée pendant les scans. Il faut l'inverser en « à retester prête à rouler et en charge DC ».
 - Le lot 3 range `7D8`, `719` et `756` parmi les adresses déjà muettes alors que le lot 1 les donne comme jamais testées. Elles n'ont pas été testées.
