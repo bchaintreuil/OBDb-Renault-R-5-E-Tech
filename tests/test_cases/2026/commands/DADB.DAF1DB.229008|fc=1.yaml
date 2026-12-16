@@ -1,0 +1,11 @@
+command_id: DADB.DAF1DB.229008|fc=1
+test_cases:
+- expected_values:
+    R5_CELL_HIGHEST_V: 82
+  response: 18DAF1DB0462900851
+- expected_values:
+    R5_CELL_HIGHEST_V: 84
+  response: 18DAF1DB0462900853
+- expected_values:
+    R5_CELL_HIGHEST_V: 90
+  response: 18DAF1DB0462900859

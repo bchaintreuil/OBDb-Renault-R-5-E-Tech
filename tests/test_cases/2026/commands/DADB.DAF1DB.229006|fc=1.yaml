@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.229006|fc=1
+test_cases:
+- expected_values:
+    R5_CELL_V_SUM: 357.21875
+  response: 18DAF1DB07629006000594E0
+- expected_values:
+    R5_CELL_V_SUM: 358
+  response: 18DAF1DB0762900600059800
+- expected_values:
+    R5_CELL_V_SUM: 358.375
+  response: 18DAF1DB0762900600059980
+- expected_values:
+    R5_CELL_V_SUM: 358.5625
+  response: 18DAF1DB0762900600059A40
+- expected_values:
+    R5_CELL_V_SUM: 358.8125
+  response: 18DAF1DB0762900600059B40

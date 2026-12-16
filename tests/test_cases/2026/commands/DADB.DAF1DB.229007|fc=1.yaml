@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.229007|fc=1
+test_cases:
+- expected_values:
+    R5_HIGHEST_CELL_V_LEVEL: 3.88672
+  response: 18DAF1DB056290070F8C
+- expected_values:
+    R5_HIGHEST_CELL_V_LEVEL: 3.8877
+  response: 18DAF1DB056290070F8D
+- expected_values:
+    R5_HIGHEST_CELL_V_LEVEL: 3.89649
+  response: 18DAF1DB056290070F96
+- expected_values:
+    R5_HIGHEST_CELL_V_LEVEL: 3.89844
+  response: 18DAF1DB056290070F98
+- expected_values:
+    R5_HIGHEST_CELL_V_LEVEL: 3.90235
+  response: 18DAF1DB056290070F9C

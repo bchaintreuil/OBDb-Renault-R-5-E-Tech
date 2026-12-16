@@ -128,6 +128,56 @@ Vérifié et concordant entre les trois fils : les 8 adresses 29 bits, les 13 pa
 
 Le « 92 ou 96 cellules » n'est pas une incohérence : voir A9.
 
+## Validation des signaux batterie pour 2026 (16/12/2026)
+
+Premier changement du signalset tiré du scan 29 bits. Source : les réponses du
+BMS (`DADB`) enregistrées pendant le scan, à la fois par le balayage et par
+l'interrogation périodique du signalset existant, voiture branchée, charge
+terminée à 60 %.
+
+Ce qui a changé dans `signalsets/v3/default.json` :
+
+- 141 commandes `DADB` du fork répondent en 2026 et décodent des valeurs
+  cohérentes. Leur `dbgfilter` passe de `from: 2026` à `from: 2027` : elles
+  sont confirmées pour 2025 et 2026.
+- `229005` (tension du pack) : échelle /10 au lieu de /100. 357,2 à 358,7 V
+  pendant le scan, au lieu de 35,7 V.
+- `229006` : c'est la somme des tensions cellules en /1024 et non une moyenne.
+  Le signal `R5_AVG_V_CELLS` devient `R5_CELL_V_SUM`. Il suit `229005` à
+  0,2 V près. Les relevés 2025 déjà présents dans les tests donnent eux aussi
+  des valeurs cohérentes avec les nouvelles formules (352,8 V et 352,7 V).
+- `22925F` ajouté : odomètre en /100 km (`R5_ODO`, 5 136,31 km), recoupé avec
+  `DADA 22F4A6` et l'ABS. Un seul relevé, confirmé pour 2026 seulement.
+- Métriques suggérées : `stateOfCharge` sur `229002` (SOC utilisateur, 59,9 %
+  pour 60 % affichés), `stateOfHealth` sur `229003`, `tractionBatteryVoltage`
+  sur `229005`, `odometer` sur `22925F`.
+- Huit commandes refusées en 2026 (NRC `31`) reçoivent `filter: {to: 2025}` et
+  ne sont plus interrogées à partir de 2026 : `DADA 222003`, `2220FE`,
+  `2221CC`, `DADB 22912E`, `2291C9`, `2291EF`, `2291F0`, `22925A`.
+
+Tests : 142 fichiers dans `tests/test_cases/2026/commands/`, jusqu'à cinq
+réponses distinctes par commande, et `command_support.yaml` 2026 complété. Les
+deux tests 2025 de `229005` et `229006` suivent les nouvelles formules. La
+suite passe en entier avec le harnais `OBDb/.schemas` (309 fichiers), le
+schéma JSON et le contrôle de chevauchement des signaux aussi.
+
+Laissé de côté, à reprendre :
+
+- `229129`, `2291CC`, `229256`, `22927A` restent en débogage pour 2026. La
+  réponse est plus courte que ce que le signalset décrit (2 octets pour 4,
+  12 pour 32) : les positions de bits sont à refaire.
+- `229284` (courant batterie) n'a pas de métrique `tractionBatteryCurrent` :
+  le signe reste à confirmer en roulage et en charge.
+- `2291C8` est l'énergie disponible (31,0 à 31,4 kWh à 60 %) et non la
+  capacité du pack : pas de métrique `tractionBatteryCapacity`.
+- Les commandes `743` (combiné) répondent en service `22` mais portent des
+  noms de voiture thermique et des valeurs figées : non confirmées. Celles en
+  service `21` sont refusées (NRC `11`).
+- Candidats suivants pour ABRP, probables mais pas encore dans le signalset :
+  `229243` (énergie chargée cumulée), `229247` (énergie régénérée), `229018`
+  (puissance de charge maximale). Il manque aussi vitesse, puissance, état de
+  charge en cours et prise branchée, à chercher côté `DA` et `DD`.
+
 ## Questions ouvertes
 
 - Qui est le fournisseur `e2cad` du BMS, et à quoi correspondent les codes `A427`, `A701`, `D807`, `U2F`, `255414`, `B408` ?
@@ -144,3 +194,4 @@ Le « 92 ou 96 cellules » n'est pas une incohérence : voir A9.
 | 16/12/2026 | Création de l'inventaire des calculateurs et de ce journal |
 | 16/12/2026 | Tri des DIDs 29 bits et liste d'adresses 11 bits livrés par les autres fils, recoupement des trois |
 | 16/12/2026 | Protocole d'essais statiques, en charge et sur route rédigé |
+| 16/12/2026 | Signaux batterie `DADB` validés pour 2026, formules `229005` et `229006` corrigées, odomètre ajouté, 142 tests 2026 |
