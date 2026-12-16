@@ -1,0 +1,5 @@
+command_id: DADB.DAF1DB.22925F|fc=1
+test_cases:
+- expected_values:
+    R5_ODO: 5136.31
+  response: 18DAF1DB0762925F0007D65F

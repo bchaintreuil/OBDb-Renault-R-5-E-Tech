@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.229002|fc=1
+test_cases:
+- expected_values:
+    R5_DC_BAT_ST_CHG: 59.86
+  response: 18DAF1DB056290021762
+- expected_values:
+    R5_DC_BAT_ST_CHG: 59.87
+  response: 18DAF1DB056290021763
+- expected_values:
+    R5_DC_BAT_ST_CHG: 59.93
+  response: 18DAF1DB056290021769
+- expected_values:
+    R5_DC_BAT_ST_CHG: 60.14
+  response: 18DAF1DB05629002177E
+- expected_values:
+    R5_DC_BAT_ST_CHG: 60.17
+  response: 18DAF1DB056290021781

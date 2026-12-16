@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.2291C8|fc=1
+test_cases:
+- expected_values:
+    R5_DC_BAT_CAP: 31.022
+  response: 18DAF1DB066291C800792E
+- expected_values:
+    R5_DC_BAT_CAP: 31.057
+  response: 18DAF1DB066291C8007951
+- expected_values:
+    R5_DC_BAT_CAP: 31.17
+  response: 18DAF1DB066291C80079C2
+- expected_values:
+    R5_DC_BAT_CAP: 31.228
+  response: 18DAF1DB066291C80079FC
+- expected_values:
+    R5_DC_BAT_CAP: 31.443
+  response: 18DAF1DB066291C8007AD3

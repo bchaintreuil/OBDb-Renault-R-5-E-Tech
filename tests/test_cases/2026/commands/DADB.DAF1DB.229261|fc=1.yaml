@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.229261|fc=1
+test_cases:
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 199724
+  response: 18DAF1DB06629261030C2C
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 199725
+  response: 18DAF1DB06629261030C2D
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 199748
+  response: 18DAF1DB06629261030C44
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 199749
+  response: 18DAF1DB06629261030C45
+- expected_values:
+    R5_ABS_TIME_SINCE_FIRST: 199989
+  response: 18DAF1DB06629261030D35

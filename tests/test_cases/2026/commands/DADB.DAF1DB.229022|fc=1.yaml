@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.229022|fc=1
+test_cases:
+- expected_values:
+    R5_BAT_CELL_V_NO_2: 3.87793
+  response: 18DAF1DB056290220F83
+- expected_values:
+    R5_BAT_CELL_V_NO_2: 3.88477
+  response: 18DAF1DB056290220F8A
+- expected_values:
+    R5_BAT_CELL_V_NO_2: 3.88965
+  response: 18DAF1DB056290220F8F
+- expected_values:
+    R5_BAT_CELL_V_NO_2: 3.89258
+  response: 18DAF1DB056290220F92
+- expected_values:
+    R5_BAT_CELL_V_NO_2: 3.89649
+  response: 18DAF1DB056290220F96

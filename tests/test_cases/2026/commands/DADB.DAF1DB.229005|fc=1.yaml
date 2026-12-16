@@ -1,0 +1,17 @@
+command_id: DADB.DAF1DB.229005|fc=1
+test_cases:
+- expected_values:
+    R5_OPEN_CIRCUIT_V: 357.2
+  response: 18DAF1DB056290050DF4
+- expected_values:
+    R5_OPEN_CIRCUIT_V: 357.3
+  response: 18DAF1DB056290050DF5
+- expected_values:
+    R5_OPEN_CIRCUIT_V: 358.1
+  response: 18DAF1DB056290050DFD
+- expected_values:
+    R5_OPEN_CIRCUIT_V: 358.6
+  response: 18DAF1DB056290050E02
+- expected_values:
+    R5_OPEN_CIRCUIT_V: 358.7
+  response: 18DAF1DB056290050E03
