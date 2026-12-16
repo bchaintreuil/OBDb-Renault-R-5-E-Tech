@@ -302,7 +302,7 @@ forme non signée `INT32(A:B:C:D)` est acceptée.
 | `power` | 0,468 | Non attribuée : calculée par l'application, égale à `voltage` x `current` / 1000 |
 | `batt_temp` / `_min` / `_max` | 17,6 / 17 / 18 | Moyenne entre min et max |
 | `odometer` | 5 136,3 | Identique au scan, la voiture n'a pas roulé |
-| `ext_temp` | 13 | Plausible de nuit ; à comparer au tableau de bord |
+| `ext_temp` | 13 | Le tableau de bord affichait 12 °C trois minutes plus tard : écart de 1 °C, à suivre sur d'autres relevés (arrondi, filtrage de l'affichage ou autre sonde) |
 | `vehicle_reported_speed` | 0 | À l'arrêt |
 | `speed` | 0 | Non attribuée : fournie par l'application |
 
