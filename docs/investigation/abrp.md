@@ -335,8 +335,16 @@ Voiture remise en charge (SOC de 59 vers 60 %). L'écran « Données temps réel
 bascule de lui-même sur un graphique « Recharge » : puissance d'environ 3 kW
 et SOC en hausse, tension 357 V. L'application reconnaît donc la charge sans
 que `is_charging` soit attribuée, vraisemblablement à partir du signe de la
-puissance calculée. La puissance y est affichée en valeur absolue ; le signe
-négatif du courant reste à lire dans l'écran « Tester les PID ».
+puissance calculée. La puissance y est affichée en valeur absolue.
+
+Recoupement : à 22 h 29 et 22 h 34, voiture à l'arrêt non en charge, la
+puissance était de 0,4 kW et le graphique n'apparaissait pas ; la source
+connectée de l'application n'avait pas été rafraîchie depuis 22 h 33, avant le
+début de la courbe (22 h 42). À vitesse nulle, c'est donc le signe de la
+puissance lue sur la prise qui déclenche l'affichage, ce qui confirme le signe
+négatif du courant en charge. Reste à vérifier qu'une récupération en roulant
+ne le déclenche pas (hypothèse du propriétaire : l'application croise le sens
+du courant et la vitesse).
 
 ### Non couvert
 
