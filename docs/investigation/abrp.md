@@ -165,6 +165,16 @@ l'API Telemetry, et les seules listes officielles qui l'emploient (Zoe et Zoe
 Ph2) y placent `2291C8`, l'énergie disponible, bornée à 60 kWh. Attribuer un
 cumul à vie à cette clé serait un pari sur son sens. Elle n'est pas attribuée.
 
+Référence extérieure (propriétaire, 16/12/2026) : l'application du constructeur
+totalise environ 900 kWh chargés depuis la livraison, à quelques kWh près.
+L'échelle de `229243` est donc la bonne. L'écart d'environ 144 kWh (14 %)
+n'est pas expliqué : charges antérieures à la livraison, énergie comptée par
+le BMS mais consommée voiture branchée (chauffage, préconditionnement, 12 V),
+ou sessions manquantes côté application. Les compteurs du BMS sont cohérents
+entre eux : 1 266,7 kWh déchargés (`229245`) moins 331,8 kWh régénérés
+(`229247`) font 935 kWh nets, soit 18,6 kWh aux 100 km sur les 5 033 km du
+pack. À départager sur une charge, en relevant `229243` avant et après.
+
 ### Ajouts sur le superviseur (`DA`)
 
 Boucle complète :
