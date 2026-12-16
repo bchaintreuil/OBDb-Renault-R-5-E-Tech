@@ -57,8 +57,9 @@ calculateur.
 
 Deux réserves :
 
-- Cela vaut pour les listes intégrées. Il reste à vérifier que l'éditeur de
-  l'application accepte une commande `AT…` dans « Commandes de récupération ».
+- Le propriétaire indique (16/12/2026) que l'éditeur de l'application accepte
+  les commandes `AT…` dans « Commandes de récupération ». Il reste à voir les
+  valeurs des deux calculateurs remonter sur la voiture avec « Test Pids ».
 - Chaque bloc porte un champ `ecu`, mais la liste Zoe Ph2 le renseigne de façon
   incohérente (`soc` lu sur `229002` avec `ecu: DADAF1`). Il ne semble pas
   servir au routage : c'est l'ordre des commandes qui compte.
@@ -154,8 +155,8 @@ ATSHDADAF1, ATCRA18DAF1DA, ATFCSH18DADAF1,
 | `vehicle_reported_speed` | `22F40D` | `A` | 0 | 255 | `00` = 0 km/h | Identifié, jamais lu en roulant |
 | `ext_temp` | `22F446` | `A-40` | -40 | 80 | `36` = 14 °C | Identifié |
 
-Si l'éditeur refuse les commandes AT dans la boucle, rester à l'étape 1 : ABRP
-prend la vitesse du GPS du téléphone.
+Si les valeurs ne remontent pas avec les commandes AT dans la boucle, rester à
+l'étape 1 : ABRP prend la vitesse du GPS du téléphone.
 
 ### Non couvert
 
