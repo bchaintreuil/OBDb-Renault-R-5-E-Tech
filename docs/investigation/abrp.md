@@ -127,7 +127,6 @@ minimum de `voltage` à 250.
 
 | Commande | Clé | Équation | Min | Max | Relevé 2026 | Source du décodage | Fiabilité |
 |---|---|---|---|---|---|---|---|
-| `22925F` | `odometer` | `0.01*INT32(A:B:C:D)` | 0 | 1000000 | `0007D65F` = 5 136,31 km | Déduit du scan : recoupé avec `DADA 22F4A6` (5 136,3 km) et l'ABS | Solide (un relevé) |
 | `229243` | `kwh_charged` | `0.001*INT32(A:B:C:D)` | 0 | 1000000 | `000FEC6F` = 1 043,57 kWh | OBDb Captur, CanZE Zoe Ph2 (« Cumulated energy in charge ») | Probable, pas mesuré sur une charge |
 
 `229243` : 1 043,6 kWh pour 5 136 km font 20,3 kWh aux 100 km, pertes de
@@ -141,13 +140,14 @@ Boucle complète :
 
 ```
 ATSHDADBF1, ATCRA18DAF1DB, ATFCSH18DADBF1,
-2291C8, 229003, 229012, 229013, 229014, 229006, 229284, 229002, 22925F, 229243,
+2291C8, 229003, 229012, 229013, 229014, 229006, 229284, 229002, 229243,
 ATSHDADAF1, ATCRA18DAF1DA, ATFCSH18DADAF1,
-22F40D, 22F446
+22F4A6, 22F40D, 22F446
 ```
 
 | Commande | Clé | Équation | Min | Max | Relevé 2026 | Source du décodage | Fiabilité |
 |---|---|---|---|---|---|---|---|
+| `22F4A6` | `odometer` | `0.1*INT32(A:B:C:D)` | 0 | 1000000 | `0000C8A3` = 5 136,3 km | Norme SAE J1979, PID `A6`, repris en DID `F4A6` ; recoupé avec `DADB 22925F` (5 136,31 km), `DC` et l'ABS | Solide |
 | `22F40D` | `vehicle_reported_speed` | `A` | 0 | 255 | `00` = 0 km/h | Norme SAE J1979, PID `0D`, repris en DID `F40D` | Très probable, jamais lu en roulant |
 | `22F446` | `ext_temp` | `A-40` | -40 | 80 | `36` = 14 °C | Norme SAE J1979, PID `46`, repris en DID `F446` | Très probable, un seul relevé |
 
@@ -157,6 +157,16 @@ et `F45B` donne 60,0 % pour 60 % affichés. Le relevé de 14 °C a été fait à
 14 h 26 ; une station météo de la région donnait environ 16 °C à la même
 heure. C'est cohérent, sans distinguer la température extérieure d'une autre
 température voisine.
+
+Odomètre : le propriétaire préfère le lire sur le superviseur `DA` plutôt que
+sur le BMS. `DADB 22925F` (brut / 100) donne la même valeur et reste la
+solution de repli si la bascule vers `DA` ne fonctionne pas. Ne pas utiliser
+`DADB 2291CF` : c'est le kilométrage du pack, en retard d'environ 103 km sur
+l'odomètre. L'écart est constant (103 à 104 km) sur quatre points entre 4 842
+et 5 136 km, obtenus en rapprochant l'historique des charges `DADA 22306E` des
+distances de mission `DADB 229277` et `229278` ; sa cause est inconnue. Le
+point à 4 950 km correspond à l'odomètre qu'ABRP recevait par sa source
+connectée.
 
 `vehicle_reported_speed` plutôt que `speed` : c'est la clé que les listes
 Renault d'ABRP utilisent pour la vitesse lue sur la prise. `speed` est
