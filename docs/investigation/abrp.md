@@ -329,6 +329,15 @@ Correction saisie et vérifiée à 22 h 34 : l'énergie restante affiche 31 kWh.
 Restent à voir : la vitesse et la température extérieure en roulant, le signe
 du courant en charge.
 
+### Essai en charge AC (16/12/2026, 22 h 45)
+
+Voiture remise en charge (SOC de 59 vers 60 %). L'écran « Données temps réel »
+bascule de lui-même sur un graphique « Recharge » : puissance d'environ 3 kW
+et SOC en hausse, tension 357 V. L'application reconnaît donc la charge sans
+que `is_charging` soit attribuée, vraisemblablement à partir du signe de la
+puissance calculée. La puissance y est affichée en valeur absolue ; le signe
+négatif du courant reste à lire dans l'écran « Tester les PID ».
+
 ### Non couvert
 
 `is_charging`, `is_dcfc`, `is_parked` et `capacity` : aucun DID identifié à ce
