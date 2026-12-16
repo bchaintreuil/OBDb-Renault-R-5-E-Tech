@@ -96,7 +96,7 @@ Corrigé dans `ecus.md` et dans ce journal :
 - Commandes `DADA` du dépôt : elles ne répondent pas, il était faux de les dire décodées.
 - État du véhicule renseigné.
 
-À corriger dans `pids-29bits/` :
+Signalé dans `pids-29bits/`, corrigé le jour même par le fil concerné (`4B0C` et `012F` ramenés à 2/5, fichier renommé `ecu-98-hvac2.md`) :
 
 - `2D` `4B0C` (vitesse de lacet) : la formule Zoe donne -6366 °/s à l'arrêt, valeur impossible. L'indice 4/5 est trop haut, la formule ne se transpose pas.
 - `2D` `012F` (tension d'alimentation) : 15,3 V, alors que le 12 V est lu entre 12,9 et 14,8 V ailleurs au même moment. Échelle à revoir.
