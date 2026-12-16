@@ -285,6 +285,34 @@ Deux écarts par rapport à la configuration précédente, à contrôler à l'es
   si l'application refuse `INT32(A:B:C:D)`, la tension et l'odomètre
   tomberont ensemble.
 
+### Essai à l'arrêt (16/12/2026, 22 h 26)
+
+Écran « Tester les PID » de l'application, voiture à l'arrêt : initialisation
+et récupération « Réussi », maintien « Inutile ». Les treize valeurs sortent en
+un passage, donc la bascule entre `DB` et `DA` dans la boucle fonctionne et la
+forme non signée `INT32(A:B:C:D)` est acceptée.
+
+| Clé | Valeur | Contrôle |
+|---|---|---|
+| `soc` | 59,48 | Limite de charge à 60 % |
+| `soe` | 31,275 | 52,6 kWh ramenés à 100 % |
+| `soh` | 99,87 | Identique au scan |
+| `voltage` | 357,03 | 3,88 V par cellule |
+| `current` | 1,31 | Positif, voiture éveillée à l'arrêt |
+| `power` | 0,468 | Non attribuée : calculée par l'application, égale à `voltage` x `current` / 1000 |
+| `batt_temp` / `_min` / `_max` | 17,6 / 17 / 18 | Moyenne entre min et max |
+| `odometer` | 5 136,3 | Identique au scan, la voiture n'a pas roulé |
+| `ext_temp` | 13 | Plausible de nuit ; à comparer au tableau de bord |
+| `vehicle_reported_speed` | 0 | À l'arrêt |
+| `speed` | 0 | Non attribuée : fournie par l'application |
+
+Le journal affiche « NaNTC » comme nom de commande pour les lignes `AT` et
+« got response null » ; l'adaptateur répond bien `OK` et cela n'empêche rien.
+
+Restent à voir : l'énergie restante affichée dans l'écran des données temps
+réel (unité de `soe`), la vitesse et la température extérieure en roulant, le
+signe du courant en charge.
+
 ### Non couvert
 
 `is_charging`, `is_dcfc`, `is_parked` et `capacity` : aucun DID identifié à ce
