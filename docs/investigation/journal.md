@@ -4,7 +4,7 @@ Objectif : étendre la base OBDb pour la Renault 5 E-Tech en décodant les donn�
 
 Véhicule de référence : Renault 5 E-Tech 2026, techno, 52 kWh.
 
-Dernière mise à jour : 16/12/2026.
+Dernière mise à jour : 16/12/2026, après recoupement des trois fils.
 
 ## Documents de l'investigation
 
@@ -13,7 +13,7 @@ Dernière mise à jour : 16/12/2026.
 | [journal.md](journal.md) | Ce fichier : état, pistes, décisions |
 | [ecus.md](ecus.md) | Inventaire des calculateurs, adresses, identification, fonction et confiance |
 | `adresses-11-bits.md` | Adresses 11 bits supplémentaires à scanner (autre fil de travail) |
-| Tri des PIDs 29 bits | À venir (autre fil de travail) |
+| `pids-29bits/` | Tri des 2761 DIDs 29 bits par calculateur, avec indice de certitude (autre fil de travail) |
 
 Les données brutes (scans Pelican, logs CarScanner) restent hors du dépôt : elles contiennent le VIN et des numéros de série.
 
@@ -33,19 +33,23 @@ Un signal n'entre dans `signalsets/v3/default.json` qu'à l'étape 4 passée.
 | Étape | Bus 29 bits | Bus 11 bits |
 |---|---|---|
 | 1. Calculateurs | Fait, 8 trouvés, liste complète | 13 trouvés, liste à compléter |
-| 2. Identifiants lisibles | Fait : 2671 DIDs sur 8 calculateurs | Scan en cours sur les 13 |
-| 3. Hypothèses | À faire | À faire |
+| 2. Identifiants lisibles | Fait : 2761 DIDs sur 8 calculateurs | Scan en cours sur les 13 |
+| 3. Hypothèses | Premier tri fait : 634 identifiés, 395 probables, 1732 inconnus | À faire |
 | 4. Essais | À faire | À faire |
 
 ## Acquis
 
 - A1. Le bus 29 bits porte exactement 8 calculateurs : `2D`, `98`, `D4`, `DA`, `DB`, `DC`, `DD`, `DF`. Pelican a balayé les 256 adresses, CarScanner trouve les mêmes.
-- A2. Le service `21` n'existe sur aucun calculateur, ni les sessions KWP `10 C0`. Seul l'UDS `22` sert.
+- A2. Le service `21` n'existe sur aucun calculateur. Seul l'UDS `22` sert. Les 13 calculateurs 11 bits refusent aussi la session KWP `10 C0`, qui n'a pas été essayée en 29 bits.
 - A3. Trois calculateurs répondent à l'OBD-II légal : `DA` (PCM), `DB` (BECM), `DD` (BCCM).
-- A4. Volume de DIDs lisibles en 29 bits : `DA` 1020, `DF` 661, `DB` 428, `2D` 204, `DD` 133, `DC` 93, `98` 80, `D4` 52.
+- A4. Volume de DIDs lisibles en 29 bits : `DA` 1040, `DF` 663, `DB` 428, `2D` 204, `DD` 133, `D4` 118, `DC` 93, `98` 82. Le fichier `results.ecumap` de Pelican en omet 90 (réponses longues tronquées) : il faut compter sur le journal brut `db.sqlite`.
 - A5. `F011` donne le nom réseau Renault du calculateur (`R` + fournisseur + fonction), `F1A0` la version de diagnostic.
 - A6. Les noms CarScanner sont peu fiables. Cinq sur treize sont faux ou trompeurs en 11 bits. Détail dans [ecus.md](ecus.md).
-- A7. `DB` et `DC` partagent le même numéro de série : un seul BMS physique sous deux adresses.
+- A7. `DB` et `DC` partagent le même numéro de série : un seul BMS physique sous deux adresses. `DC` correspond au LBC2 de la Zoe Ph2 (mesure d'isolement).
+- A8. État de la voiture pendant les scans du 16/12/2026, confirmé par Benjamin : branchée en AC, limite de charge à 60 % atteinte, à l'arrêt. Kilométrage 5136 km.
+- A9. Le pack 52 kWh compte 92 cellules en série. Le BMS expose 96 emplacements, d'où les 96 signaux du dépôt : les cellules 93 à 96 lisent 0 V sur cette voiture.
+- A10. Les BMS `DB` et `DC` et le freinage `2D` reprennent les DIDs de la Zoe Ph2 (CanZE). Le superviseur `DA` et l'onduleur `DF` non : mêmes numéros, autres longueurs.
+- A11. Sur les commandes actuelles du dépôt, rejouées pendant le scan : 145 des 150 `DADB` répondent en 2026, les 3 `DADA` ne répondent pas, les 6 `743` en service `21` sont refusées, ainsi que `743` `22 020B` et `22 2008`.
 
 ## Pistes
 
@@ -56,16 +60,19 @@ Statuts : à explorer, en cours, confirmée, abandonnée.
 | P1 | Scan complet `22 0000-FFFF` des 13 calculateurs 11 bits | En cours | Attendre la fin du scan Pelican |
 | P2 | Calculateurs 11 bits manquants (multimédia, modem de charge, etc.) | En cours | Scanner les lots de `adresses-11-bits.md` |
 | P3 | Lire `F010` à `F012` et `F197` sur les 13 calculateurs 11 bits pour obtenir leur nom réseau | À explorer | Couvert par P1, sinon scan ciblé de quelques secondes |
-| P4 | Tri des DIDs de `DA` (superviseur) : vitesse, puissance, autonomie, état de charge affiché | À explorer | Comparer aux DIDs Zoe `DADA` d'OBDb et à CanZE |
-| P5 | Tri des DIDs de `DB` (BMS) non encore dans le dépôt : 428 lisibles pour 150 commandes décodées | À explorer | Lister les DIDs lisibles absents du dépôt |
-| P6 | `DC` : doublon de `DB` ou mesures distinctes | À explorer | Comparer les réponses DID par DID |
-| P7 | `DD` chargeur et DC/DC : puissance de charge AC, réseau 12 V | À explorer | Nouveau scan voiture branchée en AC |
+| P4 | Tri des DIDs de `DA` (superviseur) : vitesse, puissance, autonomie | En cours | La comparaison à la Zoe est négative (A10) : 928 inconnus à trier par relevés en roulage |
+| P5 | Tri des DIDs de `DB` (BMS) non encore dans le dépôt | En cours | 306 identifiés sur 428 dans `pids-29bits/`, à valider puis ajouter au dépôt |
+| P6 | `DC` : doublon de `DB` ou mesures distinctes | En cours | Rôle LBC2 établi, reste à repérer les DIDs qui doublonnent `DB` |
+| P7 | `DD` chargeur et DC/DC : puissance de charge AC, réseau 12 V | En cours | Tension secteur et sortie DC/DC repérées. Relevé à faire charge AC en cours, puis DC |
 | P8 | `DF` onduleur : régime, couple, températures moteur | À explorer | Relevé en roulage sur les plages `70xx` et `E1xx` |
 | P9 | `98` : rôle exact du second calculateur thermique | À explorer | Relevé avec chauffage, puis préconditionnement batterie |
 | P10 | `2D` freinage : vitesses de roue, part de freinage régénératif | À explorer | Relevé en roulage sur `4Bxx` à `4Dxx` |
-| P11 | Commandes du dépôt valables seulement jusqu'en 2025 (filtre `dbgfilter`) | À explorer | Rejouer les 150 commandes `DB` sur la voiture 2026 |
-| P12 | Commandes `743` en service `21` du dépôt : toutes refusées sur la voiture 2026 | À explorer | Vérifier puis restreindre ces commandes aux années concernées |
-| P13 | Calculateurs muets hors charge (modem CPL, chargeur) | À explorer | Refaire la découverte voiture branchée, AC puis DC |
+| P11 | Commandes du dépôt valables seulement jusqu'en 2025 (filtre `dbgfilter`) | Confirmée | 145 sur 150 répondent (A11) : ouvrir le filtre à 2026, sauf `912E`, `91C9`, `91EF`, `91F0`, `925A` |
+| P12 | Commandes `743` en service `21` du dépôt : toutes refusées sur la voiture 2026 | Confirmée | Restreindre ces commandes aux années où elles répondent |
+| P13 | Calculateurs muets selon l'état du véhicule | À explorer | Les scans ont été faits branchée en AC (A8). Refaire la découverte prête à rouler, puis en charge DC |
+| P16 | Deux formules du dépôt fausses pour cette batterie : `9005` (/10 et non /100) et `9006` (somme des cellules, /1024) | À explorer | Vérifier sur un second relevé puis corriger |
+| P17 | Réponses longues tronquées (66 sur `D4`, 20 sur `DA`) | À explorer | Relire ces DIDs avec le contrôle de flux activé |
+| P18 | `R5_CELL_NUMBER_79` absent de la commande `9256` du dépôt | À explorer | Ajouter le signal manquant |
 | P14 | Service `21` | Abandonnée | Refusé partout (A2), inutile de le scanner |
 | P15 | Alias 11 bits de la chaîne de traction (`7E4`, `79B`, `792`) | Abandonnée | Muets, la traction est en 29 bits |
 
@@ -77,11 +84,41 @@ Statuts : à explorer, en cours, confirmée, abandonnée.
 4. Commencer par les signaux qu'ABRP sait consommer : état de charge, tension et courant batterie, puissance, vitesse, température batterie, état de santé, capacité, température extérieure, kilométrage.
 5. Prévenir OBDb avant toute publication d'outil fondé sur ces données (courriel obdb@clutch.engineering et Discord Pelican), comme le demande le dépôt. Une contribution au dépôt lui-même passe par une PR classique.
 
+## Recoupement des trois fils (16/12/2026)
+
+Relecture croisée de `ecus.md`, `adresses-11-bits.md` et `pids-29bits/`, vérifiée sur les données brutes.
+
+Corrigé dans `ecus.md` et dans ce journal :
+
+- Décomptes de DIDs sous-estimés de 90 (source `results.ecumap` incomplète). Chiffres alignés sur `pids-29bits/`.
+- « Aucun calculateur n'accepte `10 C0` » était trop large : seuls les 11 bits ont été testés.
+- Rôle de `DC` précisé (LBC2, isolement), confiance relevée de 3 à 4.
+- Commandes `DADA` du dépôt : elles ne répondent pas, il était faux de les dire décodées.
+- État du véhicule renseigné.
+
+À corriger dans `pids-29bits/` :
+
+- `2D` `4B0C` (vitesse de lacet) : la formule Zoe donne -6366 °/s à l'arrêt, valeur impossible. L'indice 4/5 est trop haut, la formule ne se transpose pas.
+- `2D` `012F` (tension d'alimentation) : 15,3 V, alors que le 12 V est lu entre 12,9 et 14,8 V ailleurs au même moment. Échelle à revoir.
+- Point 6 du README (« la voiture semblait branchée, à confirmer ») : confirmé, à reformuler.
+- `98` est titré « Climatisation » alors que `744` est le calculateur de climatisation habitacle. Reprendre l'intitulé « HVAC2, second calculateur thermique ».
+
+À corriger dans `adresses-11-bits.md` :
+
+- Le lot 3 (« déjà muettes, à retester voiture branchée ») tombe : la voiture était branchée pendant les scans. Il faut l'inverser en « à retester prête à rouler et en charge DC ».
+- Le lot 3 range `7D8`, `719` et `756` parmi les adresses déjà muettes alors que le lot 1 les donne comme jamais testées. Elles n'ont pas été testées.
+- Lot 4 : `703`/`723` et `71F`/`73F` écoutent sur l'adresse de requête d'un calculateur connu (radar, bruiteur), et `715`/`735`, `741`/`761` sur l'adresse de réponse d'un calculateur connu. `75E`/`77E` écoute la même réponse que `75A`/`77E` du lot 1. Ces cinq paires sont à retirer ou à justifier.
+- Sigles : `7CA` est noté DCM, `745` UCH. Sans conséquence, mais `ecus.md` fait référence pour les noms.
+
+Vérifié et concordant entre les trois fils : les 8 adresses 29 bits, les 13 paires 11 bits et leurs 55 paires muettes, les fournisseurs et références, le refus du service `21`, la réponse en attente `7F 22 78` de `7CA`, le masquage du VIN et des numéros de série.
+
+Le « 92 ou 96 cellules » n'est pas une incohérence : voir A9.
+
 ## Questions ouvertes
 
 - Qui est le fournisseur `e2cad` du BMS, et à quoi correspondent les codes `A427`, `A701`, `D807`, `U2F`, `255414`, `B408` ?
 - La voiture a-t-elle la pompe à chaleur et le régulateur adaptatif ? Cela trancherait `98` et `723`.
-- Dans quel état était la voiture pendant les scans (contact, prêt à rouler, branchée) ?
+- Le scan CarScanner de 18 h a-t-il été fait dans le même état que le scan Pelican (branchée) ?
 
 ## Historique
 
@@ -91,3 +128,4 @@ Statuts : à explorer, en cours, confirmée, abandonnée.
 | 16/12/2026 | Scan ECU CarScanner 11 et 29 bits, lecture des DTC |
 | 16/12/2026 | Scan de test Pelican 11 bits (`22 F180-F1A0`) sur 13 calculateurs |
 | 16/12/2026 | Création de l'inventaire des calculateurs et de ce journal |
+| 16/12/2026 | Tri des DIDs 29 bits et liste d'adresses 11 bits livrés par les autres fils, recoupement des trois |

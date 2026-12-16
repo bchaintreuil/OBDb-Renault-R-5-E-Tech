@@ -2,7 +2,7 @@
 
 Véhicule : Renault 5 E-Tech 2026, finition techno, batterie 52 kWh (autonomie confort), plateforme AmpR Small, architecture électronique SWEET400.
 
-État au 16/12/2026. Ce fichier est tenu à jour au fil de l'investigation. Le journal est dans [journal.md](journal.md).
+État au 16/12/2026, révisé après recoupement avec le tri des PIDs 29 bits et la liste d'adresses 11 bits. Ce fichier est tenu à jour au fil de l'investigation. Le journal est dans [journal.md](journal.md).
 
 ## Sources
 
@@ -32,7 +32,9 @@ Les numéros de série des calculateurs et le VIN sont volontairement absents de
 - Trois calculateurs répondent à l'OBD-II légal (requête fonctionnelle `18DB33F1`) : `DA`, `DB`, `DD`.
 - Le bus 11 bits porte au moins 13 calculateurs. CS en a testé 68 paires, 13 répondent. Les adresses restant à tester sont dans `adresses-11-bits.md` (autre fil de travail).
 - Aucun calculateur n'accepte le service `21` : `7F 21 11` partout en 11 bits, 256 refus sur chaque ECU 29 bits. Tout passe par l'UDS `22`.
-- Aucun n'accepte les sessions KWP `10 C0` (`7F 10 12`) ni le service `17`.
+- Les 13 calculateurs 11 bits refusent la session KWP `10 C0` (`7F 10 12`) et le service `17` (`7F 17 11`). Ces deux requêtes n'ont pas été envoyées aux calculateurs 29 bits.
+- Les scans ont été faits voiture branchée en AC, charge terminée à la limite de 60 %, à l'arrêt.
+- La colonne « DIDs lisibles » compte les DIDs qui renvoient une réponse positive, y compris celles que l'adaptateur a tronquées (réponses longues à relire). Le fichier `results.ecumap` de Pelican en omet 90 : il annonce 2671 DIDs, le journal brut en montre 2761.
 - `F1A0` est la version de diagnostic Renault (VDIAG), que CarScanner affiche « Diag. ver. » ou « ECU Idents ».
 - `F011` donne un nom réseau de la forme `R` + fournisseur + fonction + génération (`RBOSCHEVC3`, `RVITESPEB2`). Il n'a été lu qu'en 29 bits. C'est le meilleur indice de fonction et il manque encore pour les 13 ECUs 11 bits.
 
@@ -43,13 +45,13 @@ Les numéros de série des calculateurs et le VIN sont volontairement absents de
 | Adr. | Nom CarScanner | Fonction retenue | Fournisseur | Nom réseau `F011` | DIDs lisibles | Confiance |
 |---|---|---|---|---|---|---|
 | `2D` | Unité de commande ABS | Freinage intégré ABS/ESC et assistance (Continental MK C2) | Continental (`CAS`) | `RCONTIEBA2` | 204 | 5 |
-| `98` | HVAC 2 | Second calculateur thermique : pompe à chaleur ou gestion thermique batterie | `A427` (Denso probable) | `RDENSHVAC2` | 80 | 3 |
-| `D4` | S-GW4 | Passerelle sécurisée (Secure Gateway) | Bosch (`B408`) | `RBOSCSGW02` | 52 | 5 |
-| `DA` | EVC-HCM-VCM | Superviseur véhicule électrique (HEVC), calculateur groupe motopropulseur | Bosch | `RBOSCHEVC3` | 1020 | 5 |
+| `98` | HVAC 2 | Second calculateur thermique (HVAC2) : pompe à chaleur ou gestion thermique batterie | `A427` (Denso probable) | `RDENSHVAC2` | 82 | 3 |
+| `D4` | S-GW4 | Passerelle sécurisée (Secure Gateway) | Bosch (`B408`) | `RBOSCSGW02` | 118 | 5 |
+| `DA` | EVC-HCM-VCM | Superviseur véhicule électrique (HEVC), calculateur groupe motopropulseur | Bosch | `RBOSCHEVC3` | 1040 | 5 |
 | `DB` | LBC (HEV) | BMS batterie de traction, calculateur d'énergie | `e2cad` | `RE2CADBMS3` | 428 | 5 |
-| `DC` | LBC2 | Seconde entité du BMS, même boîtier que `DB` | `E2CAD` | `RE2CADBMS3` | 93 | 3 |
+| `DC` | LBC2 | BMS secondaire (LBC2) : mesure d'isolement, même boîtier que `DB` | `E2CAD` | `RE2CADBMS3` | 93 | 4 |
 | `DD` | Superviseur-DCDC | Chargeur embarqué et convertisseur DC/DC | `EVTECH` | `RZJEVDCDC2` | 133 | 4 |
-| `DF` | INV-ME | Onduleur du moteur de traction (PEB) | Vitesco | `RVITESPEB2` | 661 | 5 |
+| `DF` | INV-ME | Onduleur du moteur de traction (PEB) | Vitesco | `RVITESPEB2` | 663 | 5 |
 
 ### Bus 11 bits
 
@@ -104,7 +106,7 @@ Sauf mention contraire, les valeurs viennent de P29 et sont recoupées par CS.
 | Calibration | `F012` | `285259091R` |
 | VDIAG | `F1A0` | `04` |
 
-« DENS » désigne probablement Denso. La voiture a déjà un calculateur de climatisation en 11 bits (`744`, BHTC). Celui-ci est donc un second calculateur thermique. Hypothèse : pilotage de la pompe à chaleur et du circuit de refroidissement batterie. À confirmer par les DIDs `30xx` (37 lisibles) et par un essai chauffage ou préconditionnement. Les blocs `FE00` à `FE0A` contiennent des tables de configuration. DTC mémorisé `U1D22`.
+« DENS » désigne probablement Denso. La voiture a déjà un calculateur de climatisation en 11 bits (`744`, BHTC). Celui-ci est donc un second calculateur thermique. Hypothèse : pilotage de la pompe à chaleur et du circuit de refroidissement batterie. Le tri des PIDs le désigne simplement « Climatisation (Denso) » : son rôle exact reste ouvert. À confirmer par les DIDs `30xx` (37 lisibles) et par un essai chauffage ou préconditionnement. Les blocs `FE00` à `FE0A` contiennent des tables de configuration. DTC mémorisé `U1D22`.
 
 ### `D4` Passerelle sécurisée
 
@@ -119,7 +121,7 @@ Sauf mention contraire, les valeurs viennent de P29 et sont recoupées par CS.
 | Calibration | `F012` | `284Z38733R` |
 | VDIAG | `F1A0` | `0C` |
 
-La passerelle sépare la prise OBD des réseaux internes et filtre le diagnostic. La lecture `22` passe sans authentification, ce qui suffit au projet. Peu de DIDs utiles attendus (52, surtout identification et configuration réseau).
+La passerelle sépare la prise OBD des réseaux internes et filtre le diagnostic. La lecture `22` passe sans authentification, ce qui suffit au projet. 118 DIDs répondent, dont 66 réponses longues tronquées à relire. Peu de mesures attendues, surtout de l'identification et de la configuration réseau. `C001` donne le kilométrage.
 
 ### `DA` Superviseur véhicule électrique (HEVC)
 
@@ -138,7 +140,7 @@ La passerelle sépare la prise OBD des réseaux internes et filtre le diagnostic
 | Homologation | `F196` | `HMLGT7028R` |
 | VDIAG | `F1A0` | `21` |
 
-C'est l'équivalent de l'EVC de la Zoe : le chef d'orchestre de la traction, de la charge et de la gestion d'énergie. Avec 1020 DIDs lisibles (`01xx` à `04xx`, `30xx`, `31xx`, `50xx`, `E1xx`), c'est la première cible pour ABRP : puissance, couple, vitesse, autonomie estimée, état de charge affiché, consignes de charge. Le dépôt OBDb n'en décode que 3 commandes aujourd'hui.
+C'est l'équivalent de l'EVC de la Zoe : le chef d'orchestre de la traction, de la charge et de la gestion d'énergie. Avec 1040 DIDs lisibles (`01xx` à `04xx`, `30xx`, `31xx`, `50xx`, `E1xx`), c'est la première cible pour ABRP : puissance, couple, vitesse, autonomie estimée, état de charge affiché, consignes de charge. Le dépôt OBDb n'a que 3 commandes pour ce calculateur (`2003`, `20FE`, `21CC`) et aucune ne répond sur cette voiture. Les noms de DIDs de l'EVC de la Zoe ne se transposent pas : mêmes numéros, autres longueurs.
 
 ### `DB` BMS batterie de traction
 
@@ -155,7 +157,7 @@ C'est l'équivalent de l'EVC de la Zoe : le chef d'orchestre de la traction, de 
 | Homologation | `F196` | `HMLGT8554R` |
 | VDIAG | `F1A0` | `06` |
 
-C'est le calculateur déjà couvert par le dépôt (150 commandes `22 9xxx`). 428 DIDs lisibles, surtout `90xx`, `91xx`, `92xx`. Le fournisseur `e2cad` n'est pas identifié. DTC présent lors du scan : `P1B20`.
+C'est le calculateur déjà couvert par le dépôt (150 commandes `22 9xxx`). 428 DIDs lisibles, surtout `90xx`, `91xx`, `92xx`, de la même famille que le LBC de la Zoe Ph2. Le pack 52 kWh compte 92 cellules en série : le BMS expose 96 emplacements de tension (`9021` à `9083`), les quatre derniers lisent 0 V. Le fournisseur `e2cad` n'est pas identifié. DTC présent lors du scan : `P1B20`.
 
 ### `DC` Seconde entité BMS
 
@@ -170,7 +172,7 @@ C'est le calculateur déjà couvert par le dépôt (150 commandes `22 9xxx`). 42
 | Homologation | `F196` | `HMLGT8554R` |
 | VDIAG | `F1A0` | `06` |
 
-Même numéro de série que `DB` : c'est le même boîtier physique, ou le même pack, vu sous une seconde adresse avec un logiciel distinct. Hypothèse : second processeur ou partition de sécurité du BMS. Les 93 DIDs sont dans les mêmes plages `90xx` à `92xx` que `DB`. Une comparaison DID par DID avec `DB` dira si ce sont des doublons ou des mesures redondantes.
+Même numéro de série que `DB` : c'est le même boîtier physique vu sous une seconde adresse, avec un logiciel distinct. Le tri des PIDs le rapproche du LBC2 de la Zoe Ph2 (61 DIDs de même longueur dans CanZE), avec notamment l'impédance d'isolement haute tension en `9015`. Reste à vérifier DID par DID lesquels doublonnent `DB`.
 
 ### `DD` Chargeur et DC/DC
 
@@ -185,7 +187,7 @@ Même numéro de série que `DB` : c'est le même boîtier physique, ou le même
 | Version logiciel | `F194` / `F195` | `D200` / `3077` |
 | VDIAG | `F1A0` | `11` |
 
-Le nom OBD parle de chargeur, le nom réseau et CarScanner de DC/DC : le boîtier regroupe très probablement le chargeur embarqué AC et le convertisseur 400 V vers 12 V. 133 DIDs, surtout `30xx` et `50xx`. Intérêt : puissance et courant de charge AC, tension et courant du réseau 12 V. À scanner de nouveau voiture branchée, certaines valeurs n'existent qu'en charge.
+Le nom OBD parle de chargeur, le nom réseau et CarScanner de DC/DC : le boîtier regroupe très probablement le chargeur embarqué AC et le convertisseur 400 V vers 12 V. 133 DIDs, surtout `30xx` et `50xx`. Intérêt : puissance et courant de charge AC, tension et courant du réseau 12 V. Le scan a été fait voiture branchée : `5000` lit la tension secteur (230,5 V) et le DC/DC débitait. Il reste à le relire charge AC en cours, puis en charge DC.
 
 ### `DF` Onduleur de traction
 
@@ -202,7 +204,7 @@ Le nom OBD parle de chargeur, le nom réseau et CarScanner de DC/DC : le boîtie
 | Homologation | `F196` | `HMLGT5462R` |
 | VDIAG | `F1A0` | `20` |
 
-PEB signifie Power Electronics Box. 661 DIDs lisibles (`70xx`, `E1xx`, `FDxx`). Intérêt : régime et couple moteur, courants de phase, températures moteur et onduleur, tension du bus haute tension.
+PEB signifie Power Electronics Box. 663 DIDs lisibles (`70xx`, `E1xx`, `FDxx`). Intérêt : régime et couple moteur, courants de phase, températures moteur et onduleur, tension du bus haute tension.
 
 ## Fiches détaillées, bus 11 bits
 
@@ -254,4 +256,4 @@ Aucun de ces équipements n'a encore de calculateur identifié. Ils sont soit in
 
 11 bits (CS, requêtes `10 C0` puis `10 81`) : `6FA`, `701`, `704`, `707`, `709`, `70A`, `70E`, `710`, `713`, `718`, `71A`, `73D`, `740`, `746`, `747`, `748`, `749`, `74B`, `74C`, `74F`, `753`, `754`, `755`, `758`, `759`, `75B`, `75C`, `75D`, `781`, `782`, `784`, `78E`, `790`, `792`, `795`, `796`, `797`, `798`, `79B`, `79C`, `79D`, `7A1`, `7A4`, `7B0`, `7B7`, `7C3`, `7D4`, `7D9`, `7E0`, `7E1`, `7E3`, `7E4`, `7E5`, `7E6`, `7E7`.
 
-Une absence de réponse ne vaut que pour l'adresse de réponse écoutée et pour l'état du véhicule au moment du scan.
+Une absence de réponse ne vaut que pour l'adresse de réponse écoutée et pour l'état du véhicule au moment du scan : branchée en AC, charge terminée, à l'arrêt.
