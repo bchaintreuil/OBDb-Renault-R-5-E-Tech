@@ -1,0 +1,5 @@
+command_id: DADA.DAF1DA.22F40D|fc=1
+test_cases:
+- expected_values:
+    R5_VSS_F40D: 0
+  response: 18DAF1DA0462F40D00

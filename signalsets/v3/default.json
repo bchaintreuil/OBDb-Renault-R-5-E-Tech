@@ -108,6 +108,18 @@
   "signals": [
     {"id": "R5_DC_BAT_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 500, "min": -15883, "mul": -1, "div": 4, "add": 500, "unit": "amps" }, "name": "DC battery current"}
   ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F40D"}, "freq": 0.25, "dbgfilter": { "to": 2025, "from": 2027 },
+  "signals": [
+    {"id": "R5_VSS_F40D", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed (supervisor)"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F446"}, "freq": 60, "dbgfilter": { "to": 2025, "from": 2027 },
+  "signals": [
+    {"id": "R5_AMBIENT_AIR_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Ambient air temperature"}
+  ]},
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F4A6"}, "freq": 60, "dbgfilter": { "to": 2025, "from": 2027 },
+  "signals": [
+    {"id": "R5_ODO_F4A6", "path": "Trips", "fmt": { "len": 32, "max": 429496729, "div": 10, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
   "signals": [
     {"id": "R5_TRACTION_BAT_SOC", "path": "Battery", "fmt": { "len": 16, "max": 652, "min": -3, "div": 100, "add": -3, "unit": "percent" }, "name": "Traction battery state of charge"}
@@ -824,7 +836,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "925F"}, "freq": 60, "dbgfilter": { "to": 2025, "from": 2027 },
   "signals": [
-    {"id": "R5_ODO", "path": "Trips", "fmt": { "len": 32, "max": 42949672, "div": 100, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+    {"id": "R5_ODO", "path": "Trips", "fmt": { "len": 32, "max": 42949672, "div": 100, "unit": "kilometers" }, "name": "Odometer (battery management system)"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9261"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2027 },
   "signals": [
@@ -931,7 +943,7 @@
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9284"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
   "signals": [
-    {"id": "R5_TRACTION_BAT_CURRENT", "path": "Battery", "fmt": { "len": 32, "max": 2147483, "min": -2147483, "mul": -1, "div": 1000, "sign": true, "unit": "amps" }, "name": "Traction battery, current"}
+    {"id": "R5_TRACTION_BAT_CURRENT", "path": "Battery", "fmt": { "len": 32, "max": 2147483, "min": -2147483, "mul": -1, "div": 1000, "sign": true, "unit": "amps" }, "name": "Traction battery, current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
   "signals": [
