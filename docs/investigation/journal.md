@@ -14,6 +14,7 @@ Dernière mise à jour : 16/12/2026, après recoupement des trois fils et rédac
 | [ecus.md](ecus.md) | Inventaire des calculateurs, adresses, identification, fonction et confiance |
 | [adresses-11-bits.md](adresses-11-bits.md) | Adresses 11 bits supplémentaires à scanner, par lots |
 | [pids-29bits/](pids-29bits/README.md) | Tri des 2761 DIDs 29 bits par calculateur, avec indice de certitude |
+| [hypotheses-pids.md](hypotheses-pids.md) | Hypothèses et déductions sur les PIDs confrontés à la voiture : constaté, supposé, indice de certitude, questions ouvertes |
 | [protocole-essais.md](protocole-essais.md) | Protocole des essais statiques, en charge et sur route : états, manœuvres, plages à relever, valeurs à noter |
 
 Les données brutes (scans Pelican, logs CarScanner) restent hors du dépôt : elles contiennent le VIN et des numéros de série.

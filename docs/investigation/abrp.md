@@ -352,30 +352,12 @@ du courant et la vitesse).
 jour. L'état de charge en cours (AC ou DC) est à chercher sur `DA` et `DD`
 avec les relevés en charge du protocole d'essais.
 
-## Hypothèses et déductions (bilan du 16/12/2026)
+## Hypothèses et déductions propres à ABRP (bilan du 16/12/2026)
 
-Cette section sépare ce qui a été constaté sur la voiture de ce qui est
-déduit ou supposé. Indices de confiance : élevée (recoupée par une mesure
-indépendante), moyenne (cohérente mais sans référence indépendante).
-
-### Attribution des DIDs
-
-| Clé | DID | Confiance | Constaté | Déduit ou supposé |
-| --- | --- | --- | --- | --- |
-| `soc` | `DADB 229002` | Élevée | 59,5 % lus alors que la charge venait de s'arrêter à la limite de 60 %. | SOC utilisateur et non SOC brut du BMS : déduit de cette concordance, pas vérifié aux extrémités (0 et 100 %). |
-| `soe` | `DADB 2291C8` | Élevée | 31,3 kWh à 60 % ; ABRP affiche 31 kWh avec l'équation en Wh. | Énergie utilisable restante (60 % de 52 kWh = 31,2 kWh). Même DID que la Zoe Ph2. |
-| `soh` | `DADB 229003` | Moyenne à élevée | 99,87 %. | Plausible à environ 5 000 km, même DID que la Zoe. Aucune référence indépendante. |
-| `voltage` | `DADB 229006` | Élevée | 357 V, soit 3,88 V par cellule sur 92 cellules ; égal à la somme des tensions de cellules. | Somme des cellules en /1024, pas une mesure directe aux bornes du pack (`229005`, /10). |
-| `current` | `DADB 229284` | Élevée | Avec `-brut/1000` : puissance positive en traction, négative au lever de pied, environ 3 kW en charge AC. | Échelle en mA non comparée à une référence à forte puissance. Signe en charge établi indirectement (graphique « Recharge », voir plus bas). |
-| `batt_temp` | `DADB 229012` | Élevée | Égal à la moyenne tronquée des 12 sondes (`229131` à `22913C`) sur le scan. | |
-| `batt_temp_min`, `batt_temp_max` | `DADB 229013`, `229014` | Moyenne à élevée | 17 et 18 °C encadrent la moyenne de 17,6 °C. | Minimum et maximum des sondes : supposé d'après les noms Zoe, non démontré (écart trop faible entre sondes pour trancher). |
-| `odometer` | `DADA 22F4A6` | Élevée | 5 136,3 km, cohérent avec `DADB 22925F` et avec l'historique des charges `DADA 22306E`. | Miroir du PID normalisé A6 (non signé, /10). |
-| `vehicle_reported_speed` | `DADA 22F40D` | Moyenne | 0 à l'arrêt. | Miroir du PID normalisé 0D (km/h, un octet). Jamais lu en roulant. |
-| `ext_temp` | `DADA 22F446` | Moyenne à élevée | 13 °C lus contre 12 °C au tableau de bord, trois minutes plus tard. | Miroir du PID normalisé 46 (A-40). Écart de 1 °C non expliqué (arrondi, filtrage ou sonde différente). |
-
-Règle de choix du calculateur, voulue par le propriétaire : les grandeurs
-de la batterie se lisent sur le BMS (`DB`), les grandeurs générales du
-véhicule sur le superviseur (`DA`).
+Les hypothèses et déductions sur les DIDs eux-mêmes (signification, échelle,
+signe, indice de certitude, questions ouvertes) ne dépendent pas d'ABRP :
+elles sont consignées dans [hypotheses-pids.md](hypotheses-pids.md). Cette
+section ne garde que ce qui concerne le comportement de l'application.
 
 ### Comportement d'ABRP
 
@@ -408,24 +390,8 @@ Déduit ou supposé :
 | `is_charging` | Ne pas attribuer | Détection automatique constatée ; aucun DID identifié. |
 | `is_dcfc` | Ne pas attribuer | Jugée inutile (voir ci-dessus). |
 | `is_parked` | Ne pas attribuer | Peu utile ; aucun DID identifié. |
-| `kwh_charged` | En attente | `DADB 229243` candidat (voir plus bas). |
+| `kwh_charged` | En attente | `DADB 229243` candidat (voir [hypotheses-pids.md](hypotheses-pids.md)). |
 | `soc_bms`, `soc_factor` | Ne pas attribuer | Présentes dans l'éditeur, dans aucune liste officielle ; rôle inconnu. |
-
-### Questions ouvertes sur les DIDs
-
-- `DADB 229243` : 1 043,6 kWh contre environ 900 kWh dans l'application du
-  constructeur (écart de 14 %). Hypothèse : le BMS compte aussi l'énergie
-  prise au réseau voiture branchée hors session de charge. Le BMS compte
-  218 charges (`229210` = 5 complètes, `229215` = 213 partielles) contre
-  88 sessions dans l'application, ce qui va dans le même sens. À départager
-  par un relevé avant et après une charge.
-- `DADB 2291CF` (kilométrage du pack) : retard constant d'environ 103 km sur
-  l'odomètre du véhicule. Décalage fixe et non facteur d'échelle ; cause
-  inconnue (hypothèse : kilomètres parcourus avant l'initialisation du
-  compteur du pack).
-- Tension maximale du pack : 386 V (4,20 V par cellule) à 391 V (4,25 V),
-  déduite des 92 cellules en série. Jamais mesurée à 100 %. Les
-  emplacements 93 à 96 exposés par le BMS lisent 0 V.
 
 ## Vérifications à faire sur la voiture
 
