@@ -89,13 +89,37 @@ Clés déjà attribuées (grisées dans le sélecteur) : `soe`, `soh`,
 - Les valeurs de l'écran « Données temps réel » sont cohérentes entre elles :
   73 % et 37 kWh donnent 50,7 kWh à 100 %, 370 V font 4,02 V par cellule sur
   92 cellules, 0,1 % de dégradation correspond à un SOH de 99,9 %.
-- Les équations n'apparaissent pas sur les captures. Elles restent à comparer
-  à celles du tableau ci-dessous, surtout celle du courant (32 bits signés,
-  signe) et celle de la tension (`229006` en /1024 sur 4 octets ; si la
-  commande devient `229005`, l'échelle est /10 sur 2 octets, pas /100).
+- Les équations, relevées le 16/12/2026 sur l'application, sont toutes
+  conformes aux décodages du dépôt (tableau ci-dessous). Seule réserve : le
+  minimum de `voltage` à 300 V, trop haut pour un pack de 92 cellules en fin
+  de décharge (276 V à 3,0 V par cellule) ; 250 V est plus sûr.
 - Manquent : l'odomètre (ABRP le reçoit d'une autre source avec plusieurs
   heures de retard), l'énergie chargée, la vitesse et la température
   extérieure.
+
+### Équations relevées dans l'application
+
+L'éditeur de l'application n'écrit pas les fonctions comme le README d'ABRP :
+les octets sont séparés par deux-points et une fonction `INT32` existe.
+Chaque PID a aussi un type (`Number` ou `Boolean`) et une table
+« Associations ». Aucun champ ne désigne le calculateur.
+
+| Commande | Clé | Équation | Min | Max |
+|---|---|---|---|---|
+| `2291C8` | `soe` | `INT24(A:B:C)` | 0 | 90000 |
+| `229003` | `soh` | `0.01*INT16(A:B)` | 50 | 105 |
+| `229012` | `batt_temp` | `INT16(A:B)/16-40` | -40 | 80 |
+| `229013` | `batt_temp_min` | `INT16(A:B)/16-40` | -40 | 80 |
+| `229014` | `batt_temp_max` | `INT16(A:B)/16-40` | -40 | 80 |
+| `229006` | `voltage` | `0.0009765625*INT32(SIGNED(A):B:C:D)` | 300 | 480 |
+| `229284` | `current` | `0.001*INT32(SIGNED(A):B:C:D)*-1` | -2000 | 2000 |
+| `229002` | `soc` | `0.01*INT16(A:B)` | -5 | 105 |
+
+`soe` est envoyé en Wh, sans le facteur 0,001, et l'écran « Données temps
+réel » affiche bien 37 kWh : ABRP semble attendre des Wh pour cette clé. À ne
+pas « corriger » sans essai. Les équations de la section suivante sont écrites
+dans la syntaxe du README ; dans l'application, préférer la forme
+`INT16(A:B)`, `INT32(A:B:C:D)` déjà en place.
 
 ## Configuration proposée
 
@@ -166,7 +190,7 @@ avec les relevés en charge du protocole d'essais.
 
 ## Vérifications à faire sur la voiture
 
-1. Relever les équations actuelles des sept PIDs et les comparer au tableau.
+1. Unité de `soe` : confirmer que la valeur affichée reste juste (Wh envoyés).
 2. Signe du courant : en roulant à vitesse stabilisée, `current` et la
    puissance doivent être positifs ; en charge et en régénération, négatifs.
 3. `kwh_charged` : noter la valeur avant et après une charge et comparer à
