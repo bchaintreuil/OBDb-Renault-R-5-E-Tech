@@ -263,20 +263,27 @@ clé ni équation.
 | Commande | Clé | Équation | Min | Max |
 |---|---|---|---|---|
 | `ATSHDADBF1`, `ATCRA18DAF1DB`, `ATFCSH18DADBF1` | | | | |
-| `2291C8` | `soe` | `0.001*INT24(A:B:C)` | 0 | 60 |
+| `2291C8` | `soe` | `INT24(A:B:C)` (Wh) | 0 | 60000 |
 | `229003` | `soh` | `0.01*INT16(A:B)` | 50 | 105 |
 | `229012` | `batt_temp` | `INT16(A:B)/16-40` | -40 | 80 |
 | `229013` | `batt_temp_min` | `INT16(A:B)/16-40` | -40 | 80 |
 | `229014` | `batt_temp_max` | `INT16(A:B)/16-40` | -40 | 80 |
-| `229006` | `voltage` | `0.0009765625*INT32(A:B:C:D)` | 250 | 480 |
-| `229284` | `current` | `0.001*INT32(SIGNED(A):B:C:D)*-1` | -2000 | 2000 |
+| `229006` | `voltage` | `0.0009765625*INT32(A:B:C:D)` | 230 | 400 |
+| `229284` | `current` | `0.001*INT32(SIGNED(A):B:C:D)*-1` | -400 | 600 |
 | `229002` | `soc` | `0.01*INT16(A:B)` | -5 | 105 |
 | `ATSHDADAF1`, `ATCRA18DAF1DA`, `ATFCSH18DADAF1` | | | | |
 | `22F4A6` | `odometer` | `0.1*INT32(A:B:C:D)` | 0 | 1000000 |
 | `22F40D` | `vehicle_reported_speed` | `A` | 0 | 255 |
 | `22F446` | `ext_temp` | `A-40` | -40 | 80 |
 
-Deux écarts par rapport à la configuration précédente, à contrôler à l'essai :
+Le tableau donne l'état final, après l'essai à l'arrêt. Bornes resserrées sur
+la réalité du pack (92 cellules NMC, moteur 110 kW, charge DC 100 kW) : tension
+230 V (2,50 V par cellule) à 400 V (4,35 V par cellule), courant -400 A (charge
+DC, environ -290 A) à 600 A (pleine puissance batterie basse, environ 430 A).
+Ces marges viennent de la chimie et des caractéristiques publiées, pas de
+seuils du constructeur.
+
+Deux écarts de la première saisie par rapport à la configuration précédente :
 
 - `soe` passe en kWh (`0.001*INT24(A:B:C)`, maximum 60), l'unité que la
   documentation de l'API donne pour cette clé. Essai fait : l'application
