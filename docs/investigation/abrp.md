@@ -317,8 +317,10 @@ donne des kWh : 31,275 est pris pour 31 Wh. C'est une contrainte constatée de
 l'application, et la liste officielle Honda e:Ny1 envoie elle aussi des Wh.
 Correction : `soe` revient à `INT24(A:B:C)`, bornes 0 / 60000.
 
-Restent à voir : l'énergie restante après cette correction, la vitesse et la
-température extérieure en roulant, le signe du courant en charge.
+Correction saisie et vérifiée à 22 h 34 : l'énergie restante affiche 31 kWh.
+
+Restent à voir : la vitesse et la température extérieure en roulant, le signe
+du courant en charge.
 
 ### Non couvert
 
