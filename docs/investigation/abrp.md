@@ -173,7 +173,16 @@ le BMS mais consommée voiture branchée (chauffage, préconditionnement, 12 V),
 ou sessions manquantes côté application. Les compteurs du BMS sont cohérents
 entre eux : 1 266,7 kWh déchargés (`229245`) moins 331,8 kWh régénérés
 (`229247`) font 935 kWh nets, soit 18,6 kWh aux 100 km sur les 5 033 km du
-pack. À départager sur une charge, en relevant `229243` avant et après.
+pack. 
+L'application recense 88 sessions de charge. Le BMS en compte 218 : 5
+complètes (`229210`) et 213 partielles (`229215`), soit environ 2,5 par
+session. L'historique du superviseur (`DADA 223063` à `223070`) montre des
+charges par paires au même kilométrage, dont une de 11 minutes passant de 59 à
+60 % sans que la voiture ait roulé. Hypothèse la plus probable pour l'écart
+d'énergie : les recharges d'appoint voiture branchée (éveil, préconditionnement,
+12 V), que le BMS compte une à une et que l'application regroupe ou ignore.
+À départager sur une charge, en relevant `229243`, `229210` et `229215` avant
+et après, et en regardant combien de sessions l'application crée.
 
 ### Ajouts sur le superviseur (`DA`)
 
