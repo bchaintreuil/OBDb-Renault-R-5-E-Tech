@@ -159,7 +159,7 @@ minimum de `voltage` à 250.
 
 | Commande | Clé | Équation | Min | Max | Relevé 2026 | Source du décodage | Fiabilité |
 |---|---|---|---|---|---|---|---|
-| `229243` | `kwh_charged` | `0.001*INT32(SIGNED(A):B:C:D)` | 0 | 1000000 | `000FEC6F` = 1 043,57 kWh | OBDb Captur, CanZE Zoe Ph2 (« Cumulated energy in charge ») | Probable, pas mesuré sur une charge |
+| `229243` | `kwh_charged` | `0.001*INT32(A:B:C:D)` | 0 | 1000000 | `000FEC6F` = 1 043,57 kWh | OBDb Captur, CanZE Zoe Ph2 (« Cumulated energy in charge ») | Probable, pas mesuré sur une charge |
 
 `229243` : 1 043,6 kWh pour 5 136 km font 20,3 kWh aux 100 km, pertes de
 charge comprises, et `DADA 223061` lisait 1 041 au même moment. L'unité
@@ -179,7 +179,7 @@ ATSHDADAF1, ATCRA18DAF1DA, ATFCSH18DADAF1,
 
 | Commande | Clé | Équation | Min | Max | Relevé 2026 | Source du décodage | Fiabilité |
 |---|---|---|---|---|---|---|---|
-| `22F4A6` | `odometer` | `0.1*INT32(SIGNED(A):B:C:D)` | 0 | 1000000 | `0000C8A3` = 5 136,3 km | Norme SAE J1979, PID `A6`, repris en DID `F4A6` ; recoupé avec `DADB 22925F` (5 136,31 km), `DC` et l'ABS | Solide |
+| `22F4A6` | `odometer` | `0.1*INT32(A:B:C:D)` | 0 | 1000000 | `0000C8A3` = 5 136,3 km | Norme SAE J1979, PID `A6`, repris en DID `F4A6` ; recoupé avec `DADB 22925F` (5 136,31 km), `DC` et l'ABS | Solide |
 | `22F40D` | `vehicle_reported_speed` | `A` | 0 | 255 | `00` = 0 km/h | Norme SAE J1979, PID `0D`, repris en DID `F40D` | Très probable, jamais lu en roulant |
 | `22F446` | `ext_temp` | `A-40` | -40 | 80 | `36` = 14 °C | Norme SAE J1979, PID `46`, repris en DID `F446` | Très probable, un seul relevé |
 
@@ -205,10 +205,17 @@ Renault d'ABRP utilisent pour la vitesse lue sur la prise. `speed` est
 alimentée par le GPS du téléphone ; une vitesse OBD fausse ne doit pas
 l'écraser.
 
-Les équations sur 4 octets gardent la forme `INT32(SIGNED(A):B:C:D)`, déjà
-éprouvée dans l'application pour la tension et le courant. Pour un odomètre
-ou une énergie cumulée, `SIGNED` ne change rien tant que l'octet `A` reste
-sous `80`.
+Règle retenue par le propriétaire : l'équation doit refléter la nature de la
+valeur renvoyée. `SIGNED` est réservé aux grandeurs signées, donc au courant.
+L'odomètre et l'énergie cumulée sont non signés et s'écrivent
+`INT32(A:B:C:D)`. Cette forme sans `SIGNED` est déduite des équations en
+place ; si l'application la refuse, l'écriture arithmétique du README,
+`A*16777216+B*65536+C*256+D`, a le même sens.
+
+La tension `229006` est elle aussi non signée. Son équation actuelle porte un
+`SIGNED` sans effet (octet `A` à `00`) ; elle passera à
+`0.0009765625*INT32(A:B:C:D)` une fois la forme non signée validée sur les
+deux nouvelles clés.
 
 ### Non couvert
 
