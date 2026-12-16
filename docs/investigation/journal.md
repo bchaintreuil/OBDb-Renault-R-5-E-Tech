@@ -4,7 +4,7 @@ Objectif : étendre la base OBDb pour la Renault 5 E-Tech en décodant les donn�
 
 Véhicule de référence : Renault 5 E-Tech 2026, techno, 52 kWh.
 
-Dernière mise à jour : 16/12/2026, après recoupement des trois fils.
+Dernière mise à jour : 16/12/2026, après recoupement des trois fils et rédaction du protocole d'essais.
 
 ## Documents de l'investigation
 
@@ -14,6 +14,7 @@ Dernière mise à jour : 16/12/2026, après recoupement des trois fils.
 | [ecus.md](ecus.md) | Inventaire des calculateurs, adresses, identification, fonction et confiance |
 | [adresses-11-bits.md](adresses-11-bits.md) | Adresses 11 bits supplémentaires à scanner, par lots |
 | [pids-29bits/](pids-29bits/README.md) | Tri des 2761 DIDs 29 bits par calculateur, avec indice de certitude |
+| [protocole-essais.md](protocole-essais.md) | Protocole des essais statiques, en charge et sur route : états, manœuvres, plages à relever, valeurs à noter |
 
 Les données brutes (scans Pelican, logs CarScanner) restent hors du dépôt : elles contiennent le VIN et des numéros de série.
 
@@ -35,7 +36,7 @@ Un signal n'entre dans `signalsets/v3/default.json` qu'à l'étape 4 passée.
 | 1. Calculateurs | Fait, 8 trouvés, liste complète | 13 trouvés, liste à compléter |
 | 2. Identifiants lisibles | Fait : 2761 DIDs sur 8 calculateurs | Scan en cours sur les 13 |
 | 3. Hypothèses | Premier tri fait : 634 identifiés, 395 probables, 1732 inconnus | À faire |
-| 4. Essais | À faire | À faire |
+| 4. Essais | Protocole rédigé, essais à faire | À faire |
 
 ## Acquis
 
@@ -73,6 +74,9 @@ Statuts : à explorer, en cours, confirmée, abandonnée.
 | P16 | Deux formules du dépôt fausses pour cette batterie : `9005` (/10 et non /100) et `9006` (somme des cellules, /1024) | À explorer | Vérifier sur un second relevé puis corriger |
 | P17 | Réponses longues tronquées (66 sur `D4`, 20 sur `DA`) | À explorer | Relire ces DIDs avec le contrôle de flux activé |
 | P18 | `R5_CELL_NUMBER_79` absent de la commande `9256` du dépôt | À explorer | Ajouter le signal manquant |
+| P19 | `DF` : les DIDs de 4 octets en `E1xx` seraient des flottants IEEE 754 (`E136` et `E137` donnent 356,6 V, la tension HT du moment) | À explorer | Vérifier en roulage et en charge, puis relire toute la plage avec ce décodage |
+| P20 | Lecture de plusieurs DIDs dans une seule requête `22` | À explorer | Essai T0.3 du protocole : si elle est acceptée, le débit de suivi en roulage augmente nettement |
+| P21 | Format d'export des sessions de scan Pelican, non documenté | À explorer | Essai T0.4 du protocole : exporter une session courte et l'examiner |
 | P14 | Service `21` | Abandonnée | Refusé partout (A2), inutile de le scanner |
 | P15 | Alias 11 bits de la chaîne de traction (`7E4`, `79B`, `792`) | Abandonnée | Muets, la traction est en 29 bits |
 
@@ -83,6 +87,16 @@ Statuts : à explorer, en cours, confirmée, abandonnée.
 3. Pour les essais routiers, noter à la main quelques repères horodatés : état de charge affiché, autonomie affichée, température extérieure, kilométrage, puissance de charge affichée par la borne. Ce sont les points d'ancrage des corrélations.
 4. Commencer par les signaux qu'ABRP sait consommer : état de charge, tension et courant batterie, puissance, vitesse, température batterie, état de santé, capacité, température extérieure, kilométrage.
 5. Prévenir OBDb avant toute publication d'outil fondé sur ces données (courriel obdb@clutch.engineering et Discord Pelican), comme le demande le dépôt. Une contribution au dépôt lui-même passe par une PR classique.
+
+## Protocole d'essais (16/12/2026)
+
+Le protocole est dans [protocole-essais.md](protocole-essais.md). Points qui engagent la suite :
+
+- Débit mesuré dans le journal brut du scan : environ 20 requêtes par seconde en balayage PID Detector, environ 10 lectures par seconde en suivi normal, 0,25 à 0,4 s perdues à chaque changement de calculateur. Suivre tous les inconnus de `DA` et `DF` en roulage prendrait plus de deux minutes par tour.
+- D'où deux méthodes. M1 : instantanés par plage restreinte au PID Detector, pour les états stables (arrêt, charge). M2 : suivi continu d'une liste courte en roulage. Les essais routiers sont construits en paliers tenus assez longtemps pour deux tours de liste.
+- Les essais statiques passent avant la route : ils retirent de la liste tout ce qui ne change dans aucun état.
+- M2 demande des signaux provisoires dans le `default.json` de la branche par défaut du fork, seule branche que Pelican charge. À décider avec le propriétaire, la branche de travail n'étant pas fusionnée dans `main`.
+- Les fichiers bruts des essais restent hors du dépôt (VIN dans la table `ZSESSION`).
 
 ## Recoupement des trois fils (16/12/2026)
 
@@ -129,3 +143,4 @@ Le « 92 ou 96 cellules » n'est pas une incohérence : voir A9.
 | 16/12/2026 | Scan de test Pelican 11 bits (`22 F180-F1A0`) sur 13 calculateurs |
 | 16/12/2026 | Création de l'inventaire des calculateurs et de ce journal |
 | 16/12/2026 | Tri des DIDs 29 bits et liste d'adresses 11 bits livrés par les autres fils, recoupement des trois |
+| 16/12/2026 | Protocole d'essais statiques, en charge et sur route rédigé |
