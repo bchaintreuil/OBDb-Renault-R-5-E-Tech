@@ -163,11 +163,26 @@ restent, avec le minimum de `voltage` à 250.
 
 `DADB 229243` est très probablement l'énergie chargée cumulée (OBDb Captur,
 CanZE Zoe Ph2 « Cumulated energy in charge » ; 1 043,57 kWh au scan, soit
-20,3 kWh aux 100 km, et `DADA 223061` lisait 1 041). Mais rien n'établit ce
-qu'ABRP attend sous `kwh_charged` : la clé est absente de la documentation de
-l'API Telemetry, et les seules listes officielles qui l'emploient (Zoe et Zoe
-Ph2) y placent `2291C8`, l'énergie disponible, bornée à 60 kWh. Attribuer un
-cumul à vie à cette clé serait un pari sur son sens. Elle n'est pas attribuée.
+20,3 kWh aux 100 km, et `DADA 223061` lisait 1 041). La clé est absente de la documentation de l'API Telemetry, et les listes
+officielles d'ABRP qui l'emploient se contredisent (relecture du 16/12/2026
+des 16 listes accessibles sur les 18 de `obdble_cars.json`) :
+
+- Hyundai et Kia (`hkmc2017`, `hkmc2019`, `Ioniq5`) y placent l'énergie chargée
+  cumulée du BMS, en kWh, bornée à 1 000 000. C'est le sens du nom, et celui de
+  `229243`.
+- Zoe et Zoe Ph2 y placent `2291C8`, l'énergie disponible, bornée à 60 kWh.
+
+`229243` est donc un candidat défendable pour cette clé, mais l'usage qu'ABRP
+en fait n'est pas documenté et l'écart avec l'application du constructeur
+(ci-dessous) n'est pas expliqué. Elle n'est pas attribuée à ce stade.
+
+Autres constats de cette relecture : aucune liste ne définit `power` ;
+`capacity` n'est fournie que par les deux listes Bolt ; `is_charging` est
+présente dans 12 listes, `is_dcfc` dans 10, `is_parked` dans 5 ;
+`vehicle_reported_speed` dans 7 contre 2 pour `speed` ; `soe` dans 2 seulement,
+l'une en Wh (`eny1`, maximum 62000), l'autre en kWh (`u5`, maximum 65) ;
+`soc_bms`, `soc_factor`, `batt_temp_min` et `batt_temp_max` n'apparaissent dans
+aucune : ces clés ne sont proposées que par l'éditeur de l'application.
 
 Référence extérieure (propriétaire, 16/12/2026) : l'application du constructeur
 totalise environ 900 kWh chargés depuis la livraison, à quelques kWh près.
