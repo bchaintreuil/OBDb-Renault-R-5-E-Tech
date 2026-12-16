@@ -155,16 +155,15 @@ cohérente avec l'affichage ou avec un autre calculateur.
 Initialisation : inchangée. Les huit commandes actuelles restent, avec le
 minimum de `voltage` à 250.
 
-### Ajouts sur le BMS (`DB`)
+### `kwh_charged` : écarté
 
-| Commande | Clé | Équation | Min | Max | Relevé 2026 | Source du décodage | Fiabilité |
-|---|---|---|---|---|---|---|---|
-| `229243` | `kwh_charged` | `0.001*INT32(A:B:C:D)` | 0 | 1000000 | `000FEC6F` = 1 043,57 kWh | OBDb Captur, CanZE Zoe Ph2 (« Cumulated energy in charge ») | Probable, pas mesuré sur une charge |
-
-`229243` : 1 043,6 kWh pour 5 136 km font 20,3 kWh aux 100 km, pertes de
-charge comprises, et `DADA 223061` lisait 1 041 au même moment. L'unité
-attendue par ABRP pour `kwh_charged` est incertaine (voir `soe`) : si la valeur
-affichée est mille fois trop petite, retirer le `0.001`.
+`DADB 229243` est très probablement l'énergie chargée cumulée (OBDb Captur,
+CanZE Zoe Ph2 « Cumulated energy in charge » ; 1 043,57 kWh au scan, soit
+20,3 kWh aux 100 km, et `DADA 223061` lisait 1 041). Mais rien n'établit ce
+qu'ABRP attend sous `kwh_charged` : la clé est absente de la documentation de
+l'API Telemetry, et les seules listes officielles qui l'emploient (Zoe et Zoe
+Ph2) y placent `2291C8`, l'énergie disponible, bornée à 60 kWh. Attribuer un
+cumul à vie à cette clé serait un pari sur son sens. Elle n'est pas attribuée.
 
 ### Ajouts sur le superviseur (`DA`)
 
@@ -172,7 +171,7 @@ Boucle complète :
 
 ```
 ATSHDADBF1, ATCRA18DAF1DB, ATFCSH18DADBF1,
-2291C8, 229003, 229012, 229013, 229014, 229006, 229284, 229002, 229243,
+2291C8, 229003, 229012, 229013, 229014, 229006, 229284, 229002,
 ATSHDADAF1, ATCRA18DAF1DA, ATFCSH18DADAF1,
 22F4A6, 22F40D, 22F446
 ```
@@ -207,15 +206,14 @@ l'écraser.
 
 Règle retenue par le propriétaire : l'équation doit refléter la nature de la
 valeur renvoyée. `SIGNED` est réservé aux grandeurs signées, donc au courant.
-L'odomètre et l'énergie cumulée sont non signés et s'écrivent
-`INT32(A:B:C:D)`. Cette forme sans `SIGNED` est déduite des équations en
+L'odomètre est non signé et s'écrit `INT32(A:B:C:D)`. Cette forme sans `SIGNED` est déduite des équations en
 place ; si l'application la refuse, l'écriture arithmétique du README,
 `A*16777216+B*65536+C*256+D`, a le même sens.
 
 La tension `229006` est elle aussi non signée. Son équation actuelle porte un
 `SIGNED` sans effet (octet `A` à `00`) ; elle passera à
-`0.0009765625*INT32(A:B:C:D)` une fois la forme non signée validée sur les
-deux nouvelles clés.
+`0.0009765625*INT32(A:B:C:D)` une fois la forme non signée validée sur
+l'odomètre.
 
 ### Non couvert
 
@@ -228,14 +226,11 @@ avec les relevés en charge du protocole d'essais.
 1. Odomètre : comparer `odometer` au compteur.
 2. Signe du courant : confirmé en roulage (positif en traction, négatif en
    régénération). À revoir en charge, où il doit être négatif.
-3. `kwh_charged` : noter la valeur avant et après une charge et comparer à
-   l'énergie annoncée par la borne (la valeur est côté batterie, donc un peu
-   plus faible).
-4. Bascule vers `DA` : les valeurs du BMS doivent continuer à remonter une
+3. Bascule vers `DA` : les valeurs du BMS doivent continuer à remonter une
    fois les blocs AT en place.
-5. `ext_temp` : comparer à l'affichage du tableau de bord, à deux moments de la
+4. `ext_temp` : comparer à l'affichage du tableau de bord, à deux moments de la
    journée.
-6. `vehicle_reported_speed` : comparer au compteur à allure stabilisée.
+5. `vehicle_reported_speed` : comparer au compteur à allure stabilisée.
 
 Ne pas soumettre la configuration à ABRP avant ces vérifications, et prévenir
 l'équipe OBDb au préalable (voir `AGENTS.md`).
