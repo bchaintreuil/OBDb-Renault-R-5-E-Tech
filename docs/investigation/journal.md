@@ -178,6 +178,22 @@ Laissé de côté, à reprendre :
   (puissance de charge maximale). Il manque aussi vitesse, puissance, état de
   charge en cours et prise branchée, à chercher côté `DA` et `DD`.
 
+## Configuration ABRP (16/12/2026)
+
+Détail dans [abrp.md](abrp.md).
+
+- ABRP peut interroger plusieurs calculateurs : la liste officielle de la Zoe
+  Ph2 place `ATSH`, `ATCRA` et `ATFCSH` dans la boucle de commandes. À vérifier
+  dans l'éditeur de l'application.
+- La configuration actuelle du propriétaire (BMS `DB`, sept commandes) est
+  cohérente : initialisation, commandes et clés sont justes. Ses équations
+  restent à relever.
+- Proposition : ajouter `22925F` (odomètre) et `229243` (énergie chargée), puis
+  dans un second temps `DADA 22F40D` (vitesse) et `22F446` (température
+  extérieure).
+- Le courant s'écrit `-0.001*(Signed(B)*65536+C*256+D)` faute de 32 bits signés
+  dans ABRP. Signe toujours à confirmer en roulage et en charge.
+
 ## Questions ouvertes
 
 - Qui est le fournisseur `e2cad` du BMS, et à quoi correspondent les codes `A427`, `A701`, `D807`, `U2F`, `255414`, `B408` ?
@@ -195,3 +211,4 @@ Laissé de côté, à reprendre :
 | 16/12/2026 | Tri des DIDs 29 bits et liste d'adresses 11 bits livrés par les autres fils, recoupement des trois |
 | 16/12/2026 | Protocole d'essais statiques, en charge et sur route rédigé |
 | 16/12/2026 | Signaux batterie `DADB` validés pour 2026, formules `229005` et `229006` corrigées, odomètre ajouté, 142 tests 2026 |
+| 16/12/2026 | Configuration ABRP analysée et proposée (`abrp.md`) |
