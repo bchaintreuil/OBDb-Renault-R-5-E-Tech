@@ -120,7 +120,7 @@ répond en session par défaut). CAN 29 bits à 500 kbit/s, priorité `18`, BMS
 | `229013` | `batt_temp_min` | `INT16(A:B)/16-40` | -40 | 80 | `0387` = 16,4 °C | Fork OBDb R5, CanZE | Validé |
 | `229014` | `batt_temp_max` | `INT16(A:B)/16-40` | -40 | 80 | `0397` = 17,4 °C | Fork OBDb R5, CanZE | Validé |
 | `229006` | `voltage` | `0.0009765625*INT32(SIGNED(A):B:C:D)` | 300 | 480 | `000594E0` = 357,2 V | Fork OBDb R5, corrigé d'après le scan (somme des cellules, /1024) | Validé |
-| `229284` | `current` | `0.001*INT32(SIGNED(A):B:C:D)*-1` | -2000 | 2000 | `FFFFF75E` = 2,21 A | Fork OBDb R5, OBDb Nissan Ariya | Échelle validée, signe probable |
+| `229284` | `current` | `0.001*INT32(SIGNED(A):B:C:D)*-1` | -2000 | 2000 | `FFFFF75E` = 2,21 A | Fork OBDb R5, OBDb Nissan Ariya | Validé, signe confirmé en roulage |
 | `229002` | `soc` | `0.01*INT16(A:B)` | -5 | 105 | `1763` = 59,87 % (60 % affichés) | Fork OBDb R5, CanZE | Validé |
 
 « Validé » : la commande répond sur la voiture 2026 et la valeur décodée est
@@ -140,9 +140,11 @@ cohérente avec l'affichage ou avec un autre calculateur.
   un pack de 92 cellules en fin de décharge (276 V à 3,0 V par cellule). 250 V
   est plus sûr.
 - Courant. ABRP attend un courant positif quand la batterie débite. Le brut
-  du BMS est de signe inverse, d'où le `*-1`. Indice : voiture branchée, charge
-  terminée, le convertisseur 12 V tirait environ 1 A et le courant décodé était
-  positif (1,6 à 7,8 A). Ce n'est pas une preuve.
+  du BMS est de signe inverse, d'où le `*-1`. Signe confirmé en roulage par le
+  propriétaire (16/12/2026) : avec cette équation, la puissance affichée par
+  ABRP est positive en traction et devient négative au lever de pied. Cela
+  concorde avec le relevé à l'arrêt (convertisseur 12 V alimenté, courant
+  décodé positif). Reste à voir le signe négatif en charge.
 - Puissance. Aucune commande du BMS ne la donne. ABRP l'affiche sans que la
   clé `power` soit attribuée : il la calcule à partir de `voltage` et
   `current`. Un signe de courant faux fausserait aussi la consommation
@@ -216,8 +218,8 @@ avec les relevés en charge du protocole d'essais.
 ## Vérifications à faire sur la voiture
 
 1. Odomètre : comparer `odometer` au compteur.
-2. Signe du courant : en roulant à vitesse stabilisée, `current` et la
-   puissance doivent être positifs ; en charge et en régénération, négatifs.
+2. Signe du courant : confirmé en roulage (positif en traction, négatif en
+   régénération). À revoir en charge, où il doit être négatif.
 3. `kwh_charged` : noter la valeur avant et après une charge et comparer à
    l'énergie annoncée par la borne (la valeur est côté batterie, donc un peu
    plus faible).

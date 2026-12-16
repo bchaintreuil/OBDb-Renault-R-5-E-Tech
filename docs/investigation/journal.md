@@ -192,7 +192,10 @@ Détail dans [abrp.md](abrp.md).
   dans un second temps `DADA 22F40D` (vitesse) et `22F446` (température
   extérieure).
 - Le courant s'écrit `-0.001*(Signed(B)*65536+C*256+D)` faute de 32 bits signés
-  dans ABRP. Signe toujours à confirmer en roulage et en charge.
+  dans ABRP ; l'application offre en fait `INT32(SIGNED(A):B:C:D)`.
+- Signe du courant `229284` confirmé en roulage par le propriétaire : avec
+  `-brut/1000`, la puissance calculée par ABRP est positive en traction et
+  négative au lever de pied. Reste à le voir négatif en charge.
 
 ## Questions ouvertes
 
