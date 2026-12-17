@@ -26,7 +26,7 @@ reprise de charge AC à environ 3 kW.
 | `229003` | État de santé (SOH) | u16 / 100, % | Probable 4 | 99,87 %. | Plausible à environ 5 000 km ; même DID que la Zoe. Aucune référence indépendante. |
 | `229005` | Tension du pack | u16 / 10, V | Identifié | Environ 357 V, égale à la somme des cellules. | Le /100 du dépôt d'origine donnait 35,7 V : corrigé. |
 | `229006` | Somme des tensions de cellules | u32 / 1024, V | Identifié | 357 V, soit 3,88 V par cellule sur 92 cellules ; égale à la somme des tensions lues cellule par cellule. | |
-| `229284` | Courant du pack | s32 / 1000, A ; positif en charge à l'état brut | Identifié | Après inversion du signe : positif en traction, négatif au lever de pied ; environ 3 kW en charge AC une fois multiplié par la tension. | Échelle en mA non comparée à une référence à forte puissance. Signe en charge établi indirectement (puissance calculée par une application tierce), pas lu directement. |
+| `229284` | Courant du pack | s32 / 1000, A ; positif en charge à l'état brut | Identifié | Après inversion du signe : positif en traction, négatif au lever de pied (confirmé sur un trajet de 35 km, de -45 à +65 kW) ; environ 3 kW en charge AC une fois multiplié par la tension. | Échelle en mA non comparée à une référence à forte puissance. Signe en charge établi indirectement (puissance calculée par une application tierce), pas lu directement. |
 | `229012` | Température moyenne du pack | u16 / 16 - 40, °C | Identifié | Égale à la moyenne tronquée des 12 sondes (`229131` à `22913C`). | |
 | `229013`, `229014` | Température minimale, maximale | u16 / 16 - 40, °C | Probable 4 | 17 et 18 °C encadrent la moyenne de 17,6 °C. | Minimum et maximum des sondes d'après les noms Zoe ; non démontré, l'écart entre sondes étant trop faible pour trancher. |
 | `22925F` | Odomètre vu par le BMS | u32 / 100, km | Identifié | 5 136,31 km, égal à l'odomètre du superviseur. | |
@@ -78,8 +78,26 @@ GPS). L'export ne contient pas de série temporelle.
   pour un trajet à 31 km/h de moyenne.
 - La lecture alternée des deux calculateurs (`DB` puis `DA`) a tenu pendant
   tout le trajet.
-- Non couvert par ce résumé : vitesse `22F40D`, température extérieure
-  `22F446`, courant et tension en roulage.
+
+Graphiques du même trajet dans l'application (lecture visuelle, sans
+valeurs numériques exportées) :
+
+- Puissance (tension `229006` x courant `229284`) : positive en traction,
+  avec des pointes d'environ 65 kW, négative en décélération jusqu'à environ
+  -45 kW, nulle à l'arrêt. Le signe du courant est donc confirmé en roulage
+  sur toute la plage, et l'ordre de grandeur est cohérent avec un moteur de
+  110 kW. L'échelle reste non comparée à une référence.
+- Les phases de régénération n'ont pas été comptées comme une recharge
+  (résumé : « sans recharge », 0 kWh ajouté).
+- Température extérieure `22F446` : courbe en paliers de 1 °C, de 13 °C au
+  départ à 9 ou 10 °C, avec des remontées à 11 et 12 °C. La valeur vit donc
+  en roulant et ses paliers entiers correspondent au codage sur un octet.
+  Pas de comparaison avec le tableau de bord sur ce trajet.
+- SOC `229002` : descente régulière de 59,5 à 50 %, plus rapide sur les
+  portions à plus de 100 km/h, avec de légères remontées en descente.
+- Vitesse : courbe plausible (paliers vers 105 km/h), mais l'application ne
+  dit pas si elle trace la vitesse du GPS ou `22F40D`. Ce DID reste donc
+  non vérifié en roulant.
 
 ## Règles retenues
 
