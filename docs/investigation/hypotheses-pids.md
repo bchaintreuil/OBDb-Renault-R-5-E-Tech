@@ -64,6 +64,23 @@ Piège établi : `DA` et `DF` répondent à des numéros de DID connus sur la
 Zoe Ph2, mais avec d'autres longueurs et d'autres valeurs. Les noms Zoe ne
 se transposent que sur le BMS (`DB`, `DC`).
 
+## Trajet du 17/12/2026
+
+Résumé de trajet exporté par l'application de planification utilisée par le
+propriétaire, alimentée par les DIDs ci-dessus (67 min, 35 km mesurés par
+GPS). L'export ne contient pas de série temporelle.
+
+- Odomètre `DADA 22F4A6` : 5 136 km au départ, 5 172 km à l'arrivée, soit
+  36 km pour 35 km au GPS. La valeur de départ est celle lue la veille à
+  l'arrêt (5 136,3 km). L'odomètre suit donc bien en roulant.
+- SOC `DADB 229002` : 59,0 % au départ, 49,84 % à l'arrivée, soit 9,2 points,
+  environ 4,8 kWh sur 52 kWh et 13,6 kWh/100 km. Ordre de grandeur plausible
+  pour un trajet à 31 km/h de moyenne.
+- La lecture alternée des deux calculateurs (`DB` puis `DA`) a tenu pendant
+  tout le trajet.
+- Non couvert par ce résumé : vitesse `22F40D`, température extérieure
+  `22F446`, courant et tension en roulage.
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour
