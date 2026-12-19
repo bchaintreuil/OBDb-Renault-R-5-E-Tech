@@ -346,6 +346,36 @@ la charge rapide voiture éveillée (`22012C` = 1). Les deux dernières lignes
 peuvent donc tenir au contact coupé plutôt qu'au type de charge ; il faut un
 relevé contact coupé sans charge, ou un arrêt de charge annoncé, pour trancher.
 
+## Charge en courant alternatif du 19/12/2026 (chargeur `DD`)
+
+Premier suivi en direct du chargeur : relevé Car Scanner de 10 min, 131 DIDs,
+un tour toutes les 4 s. Séquence annoncée : charge en cours (3,4 kW au
+tableau de bord, prise de 16 A), arrêt de la charge, débranchement, trappe
+refermée puis rouverte, rebranchement, reprise de la charge. Les annonces
+précèdent l'enregistrement de 15 à 25 s. 80 DIDs sont constants, 51 varient.
+
+| DID | Lecture | En charge | Charge arrêtée ou débranché | Statut |
+| --- | --- | --- | --- | --- |
+| `225000`, `225002` | Tension du secteur, /10 V | 222,0 V | 0,7 V, même câble branché sans charge | Confirmé |
+| `225024` | Fréquence du secteur, /10 Hz | 50,0 | 0 | Confirmé |
+| `223002`, `223032`, `225008`, `225036` | Tension haute tension, /10 V | 345 V | 344 V | Confirmé (344,3 à 345,4 V au PID normalisé) |
+| `223004` | Tension du réseau 14 V, /1000 V | 15,00 V | 13,45 V | Confirmé (14,9 puis 13,4 V mesurés par l'adaptateur) |
+| `223010`, `223023` | Autres mesures du réseau 14 V, /1000 V | 14,89 et 14,66 V | 13,38 et 13,17 V | Probable |
+| `223005` | Courant de sortie du convertisseur 14 V, /10 A | 34 puis 17 A | 19 A | Probable |
+| `225032` | Courant maximal autorisé, /10 A | 16,0 A | 0 débranché ; 16,7 A câble branché sans charge | Probable (prise de 16 A ; 3 550 W sous 222 V = 16,0 A) |
+| `225009` | Courant de sortie haute tension du chargeur, /100 A | 9,75 A | 0,04 A | Probable (la batterie reçoit 8,8 à 9,2 A) |
+| `225011` | Puissance, (brut - 30 000) W | 3 550 W | 0 | Probable (3,4 kW au tableau de bord) |
+| `225005`, `225006`, `225003`, `225004`, `225010`, `22500A` | Suivent la charge | 796 et 802 au-dessus de 32 768 ; 56 ; 75 ; 7 100 ; 7 530 | 0 ou proche | Hypothèse, échelle inconnue |
+| `225001` | État du chargeur | 131 | 133 arrêté ou débranché, 134 branché en attente, 132 en transition | Probable |
+| `225015`, `225020` | Charge en cours | 1 | 0 | Probable |
+| `225030`, `22500B`, `225029`, `223020`, `223021`, `223015` | États liés à la charge | 1 ; 5 ; 2 206 ; 132 ; 133 ; 250 | 4 ; 3 ; 2 046 ; 52 ; 116 ; 270 | Hypothèse |
+| `223007`, `223030`, `223033`, `223034` | Réinitialisation au branchement | 6, 3, 1, 1 | Passent par 11 puis 1, et par 0, pendant 13 s au rebranchement | Hypothèse |
+
+Corrections : `223006` reste à 3 650 quelle que soit la charge du convertisseur,
+ce n'est donc pas sa puissance de sortie. Aucun DID du chargeur ne réagit à
+la trappe de charge. `225025` (230) et `225017` (500) sont constants :
+valeurs nominales plutôt que mesures.
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour
