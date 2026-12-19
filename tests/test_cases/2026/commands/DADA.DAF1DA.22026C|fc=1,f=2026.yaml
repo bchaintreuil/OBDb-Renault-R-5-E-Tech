@@ -1,0 +1,5 @@
+command_id: DADA.DAF1DA.22026C|fc=1,f=2026
+test_cases:
+- expected_values:
+    R5_UNK_DA_026C: 20000
+  response: 18DAF1DA0562026C4E20

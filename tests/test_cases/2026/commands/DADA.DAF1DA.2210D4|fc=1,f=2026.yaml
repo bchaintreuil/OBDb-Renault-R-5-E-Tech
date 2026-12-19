@@ -1,0 +1,5 @@
+command_id: DADA.DAF1DA.2210D4|fc=1,f=2026
+test_cases:
+- expected_values:
+    R5_UNK_DA_10D4: 3500
+  response: 18DAF1DA056210D40DAC

@@ -1,5 +1,0 @@
-command_id: DADF.DAF1DF.22701E|fc=1,f=2026
-test_cases:
-- expected_values:
-    R5_UNK_DF_701E: 0
-  response: 18DAF1DF0562701E0000

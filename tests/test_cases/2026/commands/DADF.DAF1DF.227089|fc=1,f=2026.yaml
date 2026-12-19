@@ -1,5 +1,0 @@
-command_id: DADF.DAF1DF.227089|fc=1,f=2026
-test_cases:
-- expected_values:
-    R5_UNK_DF_7089: 4294967274
-  response: 18DAF1DF07627089FFFFFFEA
