@@ -15,6 +15,7 @@ Dernière mise à jour : 16/12/2026, après recoupement des trois fils et rédac
 | [adresses-11-bits.md](adresses-11-bits.md) | Adresses 11 bits supplémentaires à scanner, par lots |
 | [pids-29bits/](pids-29bits/README.md) | Tri des 2761 DIDs 29 bits par calculateur, avec indice de certitude |
 | [hypotheses-pids.md](hypotheses-pids.md) | Hypothèses et déductions sur les PIDs confrontés à la voiture : constaté, supposé, indice de certitude, questions ouvertes |
+| [signaux-provisoires.csv](signaux-provisoires.csv) | Liste des 239 DIDs suivis en roulant comme signaux provisoires, avec leur valeur à l'arrêt |
 | [protocole-essais.md](protocole-essais.md) | Protocole des essais statiques, en charge et sur route : états, manœuvres, plages à relever, valeurs à noter |
 
 Les données brutes (scans Pelican, logs CarScanner) restent hors du dépôt : elles contiennent le VIN et des numéros de série.
@@ -98,6 +99,19 @@ Le protocole est dans [protocole-essais.md](protocole-essais.md). Points qui eng
 - Les essais statiques passent avant la route : ils retirent de la liste tout ce qui ne change dans aucun état.
 - M2 demande des signaux provisoires dans le `default.json` de la branche par défaut du fork, seule branche que Pelican charge. À décider avec le propriétaire, la branche de travail n'étant pas fusionnée dans `main`.
 - Les fichiers bruts des essais restent hors du dépôt (VIN dans la table `ZSESSION`).
+
+## Signaux provisoires pour le suivi en roulant (19/12/2026)
+
+Le propriétaire a retenu la méthode M2 du protocole : des signaux provisoires dans `signalsets/v3/default.json`, que Pelican lit en boucle pendant les trajets. La liste est dans [signaux-provisoires.csv](signaux-provisoires.csv).
+
+- 239 commandes ajoutées, une par DID, limitées à l'année 2026 (`filter` `years`), valeur brute non signée, identifiant `R5_UNK_<calculateur>_<DID>`. Aucune formule n'est supposée : le dépouillement se fait sur les valeurs brutes.
+- Onduleur `DF`, 155 DIDs : tous les DIDs de 2 et 4 octets de `70xx` (66), tous ceux de 4 octets de `E0xx` et `E1xx` (55, candidats flottants de P19), ceux de 2 octets de `E0xx` et `E1xx` qui variaient à l'arrêt (34).
+- Superviseur `DA`, 78 DIDs : tous les DIDs de 2 et 4 octets de `E1xx` (73), plus `019D`, `019F`, `01EB`, `1153`, `30DC` qui variaient à l'arrêt.
+- Repères, 6 DIDs : `DA` `F449` (pédale d'accélérateur), `F461` (couple demandé), `F4A4` (rapport), `2D` `4B04` (vitesse), `4B07` (accélération longitudinale), `4B0E` (pression de freinage). Hypothèses du tri, non vérifiées : ils restent provisoires eux aussi.
+- Cadence demandée : 0,25 à 0,5 s pour les repères, 1 s pour les DIDs qui variaient à l'arrêt, 2 s pour les autres. Elle ne sera pas tenue : avec les quelque 150 commandes déjà actives en 2026 et environ 10 lectures par seconde, un tour complet prend de l'ordre de 40 s. Un palier doit donc durer 1 min 30.
+- Écartés de cette première vague : les DIDs d'un octet (états, configuration), les plages `01xx` à `04xx` et `30xx`, `31xx` du superviseur (772 DIDs) et `FDxx` de l'onduleur, à trier d'abord par instantanés à l'arrêt (méthode M1).
+- Chaque commande a un cas de test 2026 tiré du scan du 16/12 (valeur brute). 551 tests passent, schéma valide.
+- Ces signaux sont un outil d'investigation. Ils sont à retirer ou à remplacer par des signaux nommés avant toute proposition au dépôt OBDb.
 
 ## Recoupement des trois fils (16/12/2026)
 
@@ -216,3 +230,4 @@ Détail dans [abrp.md](abrp.md).
 | 16/12/2026 | Protocole d'essais statiques, en charge et sur route rédigé |
 | 16/12/2026 | Signaux batterie `DADB` validés pour 2026, formules `229005` et `229006` corrigées, odomètre ajouté, 142 tests 2026 |
 | 16/12/2026 | Configuration ABRP analysée et proposée (`abrp.md`) |
+| 19/12/2026 | 239 signaux provisoires `R5_UNK_` ajoutés au signalset pour le suivi en roulant (`DF`, `DA`, repères `2D`) |

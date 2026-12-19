@@ -1,0 +1,5 @@
+command_id: DA2D.DAF12D.224B07|fc=1,f=2026
+test_cases:
+- expected_values:
+    R5_UNK_2D_4B07: 123
+  response: 18DAF12D04624B077B

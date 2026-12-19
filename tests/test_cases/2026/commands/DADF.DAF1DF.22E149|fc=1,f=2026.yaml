@@ -1,0 +1,5 @@
+command_id: DADF.DAF1DF.22E149|fc=1,f=2026
+test_cases:
+- expected_values:
+    R5_UNK_DF_E149: 1052475579
+  response: 18DAF1DF0762E1493EBB80BB
