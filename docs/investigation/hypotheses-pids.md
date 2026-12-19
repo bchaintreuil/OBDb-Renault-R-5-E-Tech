@@ -317,6 +317,35 @@ La formule signée `SIGNED(A)*256+B` fonctionne dans Car Scanner (`2230DC`).
 Non exercés sur ce relevé : marche arrière, température extérieure comparée
 au tableau de bord (11 puis 10 °C lus).
 
+## Charge en courant alternatif du 19/12/2026 (superviseur `DA`)
+
+Relevé Car Scanner de 30 min pendant une charge à domicile (3,1 kW, 9,1 A
+côté batterie, contact coupé, aucune action), avec la liste complète : 1 037
+DIDs lus de 7 à 16 fois chacun. Comparaison avec la charge rapide en courant
+continu du même jour et avec les relevés hors charge. 135 DIDs prennent une
+valeur jamais vue hors charge ; les plus lisibles :
+
+| DID | Hors charge | Charge alternative | Charge rapide | Lecture proposée | Statut |
+| --- | --- | --- | --- | --- | --- |
+| `22304B`, `223050`, `223058`, `223076`, `223083`, `223089`, `22E177` | 0 | 1 | 1 | Charge en cours | Probable |
+| `2230A2`, `223056`, `22E141`, `22E149`, `223075` | 0 | 3, 5, 20 000, 10 000, 43 689 | identiques | Liés à la charge, quel que soit le type | Hypothèse |
+| `220116` | 0 à 28 | 257 | 256 ou 257 | État de la chaîne de traction : 257 = en charge | Probable |
+| `22305A` | 0 | 1 | 2 | Type de charge : 1 alternatif, 2 continu | Probable |
+| `223185` | 0 ou 4 | 2 | 1 | Type de charge, codage inverse | Hypothèse |
+| `220256` | 0 ou 170 | 85 | 43 | État combiné (170 prêt à rouler, 85 et 43 en charge) | Hypothèse |
+| `223048` | 0 | 3 | 18 à 26 | Puissance de charge en kW | Confirmé |
+| `22304E` | 0 | 219 | 0 | Tension du secteur en V | Hypothèse |
+| `223052`, `223053`, `223055`, `2230A3` | 0 | 15, 3, 26, 4 | 0, 0, 5, 0 | Grandeurs du côté alternatif (courant disponible ?) | Hypothèse |
+| `22502C`, `22502D` | 0 | 70 | 470 à 530, environ 600 | Suivent le niveau de courant, échelle non comprise | Hypothèse |
+| `22E187` | 0 ou 10 000 | 2 670 | 531 | Non interprété | Hypothèse |
+| `22032D`, `22032E`, `2203E2`, `2203E3`, `2203E4`, `2203E7`, `2203FA`, `220408`, `223087` | 0 | 4, 8, puis 1 | 0 | Propres à la charge alternative, ou à l'état contact coupé | Hypothèse |
+| `22012F`, `220265`, `22308B` | 4, 1, 15 | 0 | 4, 1, 15 | Idem, sens inverse | Hypothèse |
+
+Réserve : la charge alternative s'est faite contact coupé (`22012C` = 0),
+la charge rapide voiture éveillée (`22012C` = 1). Les deux dernières lignes
+peuvent donc tenir au contact coupé plutôt qu'au type de charge ; il faut un
+relevé contact coupé sans charge, ou un arrêt de charge annoncé, pour trancher.
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour
