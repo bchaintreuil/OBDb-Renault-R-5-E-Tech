@@ -310,7 +310,7 @@ en parallèle, annonces vocales de la fin du trajet (en avance de 39 s).
 | `223011` | État de charge « réel » (/2) | 5 points au-dessus de l'état de charge normalisé (53 à 50 contre 48,6 à 45,1). | Hypothèse |
 | `22E14D`, `22E150` | Véhicule immobile | Accord de 85 % seulement avec la vitesse nulle. | Écarté sous cette forme |
 | `22E10F`, `22E138` | Liés au contact | Reviennent à leur valeur de repos 30 s après la coupure du contact. | Hypothèse |
-| `2202D2` | Feux de détresse | Une impulsion de 3 s avant le départ, sans action annoncée. | Hypothèse |
+| `2202D2` | Feux de détresse allumés (1) | Une impulsion de 3 s avant le départ : le propriétaire confirme avoir activé les feux de détresse à cet instant. Avec l'extinction du relevé précédent, deux occurrences concordantes. | Probable |
 | `220401`, `223072`, `22E157` face à `220186`, `22018F` | Climatisation | Les trois premiers suivent le contact et s'interrompent, les deux autres restent à 6 : peut-être fonctionnement effectif contre demande. Aucune action annoncée. | Hypothèse |
 
 La formule signée `SIGNED(A)*256+B` fonctionne dans Car Scanner (`2230DC`).
