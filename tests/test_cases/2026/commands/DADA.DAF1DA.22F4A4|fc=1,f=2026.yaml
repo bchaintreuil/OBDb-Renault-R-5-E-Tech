@@ -1,5 +1,0 @@
-command_id: DADA.DAF1DA.22F4A4|fc=1,f=2026
-test_cases:
-- expected_values:
-    R5_UNK_DA_F4A4: 16777216
-  response: 18DAF1DA0762F4A401000000
