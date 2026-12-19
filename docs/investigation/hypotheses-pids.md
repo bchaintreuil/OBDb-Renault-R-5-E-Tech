@@ -214,6 +214,36 @@ comme attendu.
 Bilan énergétique du relevé : 2,38 kWh nets côté batterie (dont 0,70 kWh
 régénérés) pour 18,7 km, soit 12,7 kWh/100 km ; SOC affiché de 60 à 55 %.
 
+## Essai à l'arrêt du 19/12/2026 : états du superviseur `DA`
+
+Relevé Car Scanner à l'arrêt, 85 DIDs d'état lus toutes les 3,4 s, actions
+annoncées à la voix. Recalage sur un repère (appui franc sur le frein) :
+les annonces précèdent l'enregistrement de 25 s environ, écart retrouvé sur
+toutes les actions suivantes à 3 s près.
+
+| DID | État | Valeurs | Statut | Constaté |
+| --- | --- | --- | --- | --- |
+| `2201F3`, `22026B`, `22E10B` | Pédale de frein enfoncée | 0 relâchée, 1 enfoncée | Identifié | Les huit appuis et relâchements annoncés sont retrouvés un à un, plus l'appui nécessaire au desserrage du frein de parking. Second relevé cohérent. |
+| `22026A`, `2203F5`, `2203F7`, `220390` | Pédale de frein enfoncée | 1 relâchée ; 4, 4, 2 et 36 864 enfoncée | Identifié | Mêmes instants. `22026A` passe brièvement par 2 et `220390` par 32 768 : états intermédiaires non interprétés. |
+| `22020D` | Position du sélecteur | 2 = R, 3 = N, 4 = D | Identifié | Les quatre manœuvres annoncées (N-R, R-N, N-D, D-N) sont retrouvées, après les trois du second relevé. |
+| `22020F` | Position du sélecteur | 1 = R, 2 = N, 3 = D | Identifié | Mêmes instants. |
+| `220215`, `22E175` | Marche arrière sélectionnée | 1 et 8 192 en R ; 3 et 0 sinon | Identifié | En R seulement, sur les deux relevés. |
+| `22309B`, `22309C`, `225001` | Rapport engagé (R ou D) | 1, 0, 1 000 engagé ; 0, 1, 0 en N | Identifié | Basculent aux quatre manœuvres. |
+| `220296` | Frein de parking serré | 1 = serré | Identifié | Desserrage puis serrage manuels retrouvés ; second relevé cohérent (desserrage au départ, serrage à l'arrivée). |
+| `220330` | Champ de bits | 16 = frein de parking serré, 2 = marche arrière | Probable 4 | 16, 18 en R, 0 frein de parking desserré. |
+| `22012C` | État d'éveil | 0 en veille, 1 contact mis, 3 prêt à rouler | Probable 3 | Passe de 1 à 3 à la mise en route pied sur le frein. Au second relevé, le passage à 3 avait eu lieu au premier appui sur le frein suivi d'un rapport. |
+| `220193`, `2201BA`, `220219`, `220256`, `220319`, `220349`, `2202C5` | Prêt à rouler | 0, puis 4, 1, 1, 170, 1, 2, 1 | Probable 3 | Basculent avec `22012C` à la mise en route et retombent après la coupure du contact (second relevé). |
+| `22032F` | État combiné | 16 ou 17 repos, 21 frein enfoncé, 5 rapport engagé, 1 en roulant | Probable 2 | Suit à la fois le frein et le sélecteur. |
+
+Non trouvés dans ces 85 DIDs : la coupure et la remise du maintien
+automatique (auto hold) et les niveaux de régénération 1, 2 et 3. Limite de
+la méthode : la liste réduite ne contient que les DIDs qui avaient varié au
+premier relevé, pendant lequel ni la régénération, ni l'auto hold, ni le
+mode de conduite n'avaient changé. Ces réglages peuvent donc se trouver
+parmi les 746 DIDs écartés comme constants. À reprendre avec la liste
+complète, par paliers d'une minute et demie (un tour complet prend 73 s).
+Non essayés : modes de conduite, chauffage, coupure du contact.
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour

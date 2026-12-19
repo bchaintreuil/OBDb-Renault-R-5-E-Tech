@@ -245,3 +245,4 @@ Détail dans [abrp.md](abrp.md).
 | 19/12/2026 | Signaux provisoires `R5_UNK_` ajoutés au signalset pour le suivi en roulant, puis recentrés sur le superviseur et étendus à tous ses DIDs scannés : 1 034 DIDs de `DA` et 3 repères `2D` |
 | 19/12/2026 | Pelican ne charge pas le fork : bascule sur les capteurs personnalisés de Car Scanner. Premier relevé complet du superviseur (arrêt, route, charge rapide) : 746 constants, 291 variables, premières correspondances |
 | 19/12/2026 | Second relevé du superviseur avec actions annoncées : vitesse et odomètre `F4xx` confirmés, premiers états nommés (sélecteur, frein, frein de parking, climatisation) |
+| 19/12/2026 | Essai à l'arrêt sur 85 états du superviseur : pédale de frein, sélecteur, marche arrière, rapport engagé et frein de parking identifiés ; régénération et auto hold à rechercher dans la liste complète |
