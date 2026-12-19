@@ -109,6 +109,7 @@ Le propriétaire a retenu la méthode M2 du protocole : des signaux provisoires 
 - Superviseur `DA`, 78 DIDs : tous les DIDs de 2 et 4 octets de `E1xx` (73), plus `019D`, `019F`, `01EB`, `1153`, `30DC` qui variaient à l'arrêt.
 - Repères, 6 DIDs : `DA` `F449` (pédale d'accélérateur), `F461` (couple demandé), `F4A4` (rapport), `2D` `4B04` (vitesse), `4B07` (accélération longitudinale), `4B0E` (pression de freinage). Hypothèses du tri, non vérifiées : ils restent provisoires eux aussi.
 - Cadence demandée : 0,25 à 0,5 s pour les repères, 1 s pour les DIDs qui variaient à l'arrêt, 2 s pour les autres. Elle ne sera pas tenue : avec les quelque 150 commandes déjà actives en 2026 et environ 10 lectures par seconde, un tour complet prend de l'ordre de 40 s. Un palier doit donc durer 1 min 30.
+- Sur le fork, les 96 tensions de cellules (`229021` à `229080`) passent d'une lecture par seconde à une par minute, à la demande du propriétaire, pour laisser du débit aux signaux provisoires. À rétablir ou à discuter avant toute proposition au dépôt OBDb.
 - Écartés de cette première vague : les DIDs d'un octet (états, configuration), les plages `01xx` à `04xx` et `30xx`, `31xx` du superviseur (772 DIDs) et `FDxx` de l'onduleur, à trier d'abord par instantanés à l'arrêt (méthode M1).
 - Chaque commande a un cas de test 2026 tiré du scan du 16/12 (valeur brute). 551 tests passent, schéma valide.
 - Ces signaux sont un outil d'investigation. Ils sont à retirer ou à remplacer par des signaux nommés avant toute proposition au dépôt OBDb.
