@@ -278,6 +278,45 @@ de régénération et l'auto hold sont probablement portés par un autre
 calculateur (frein `2D` pour l'auto hold) ; à défaut, un essai à l'arrêt en D
 avec des paliers de 1 min 30 lèverait le doute sur les 231 DIDs non couverts.
 
+## Relevé de validation du 19/12/2026 : capteurs nommés du superviseur `DA`
+
+Relevé Car Scanner de 30 min (attente, trajet de 8,1 km, arrivée, début de
+charge en courant alternatif) limité aux 91 capteurs auxquels une fonction a
+été attribuée, lus toutes les 4 s et convertis en unité réelle. Références :
+vitesse du calculateur de frein (`2D 4B04`), PIDs normalisés du Mode 01 lus
+en parallèle, annonces vocales de la fin du trajet (en avance de 39 s).
+
+| DID | Fonction | Constat sur ce relevé | Statut |
+| --- | --- | --- | --- |
+| `22F40D`, `2201F0`, `2230CE`, `2211C8` | Vitesse en km/h (brut, /100, /100, /10) | Pentes de 0,996 à 1,006 face à `2D 4B04`, r de 0,998 à 0,999. | Confirmé |
+| `22F4A6`, `22F817`, `22F0D0`, `22017D` | Kilométrage (/10), distance (/10), km entiers, pas de 10 m | +8,1 km, +8,1 km, +8 km, +816 pas pour 8,2 km intégrés sur la vitesse. | Confirmé |
+| `22019D`, `2230DC` | Régime moteur en tr/min (décalé de 32 768 ; signé 16 bits) | 84,1 et 84,3 tr/min par km/h, les deux se superposent. | Confirmé |
+| `2230C7`, `2230C8` | Régime de roue en tr/min | 8,19 tr/min par km/h, soit 2,03 m par tour. | Confirmé |
+| `2202C1` | Tension du pack (/10) | Écart moyen de 0,5 V avec le PID normalisé de tension. | Confirmé |
+| `2202BE`, `2202BF` | Tension de cellule minimale et maximale (/100) | À 0,005 V près de la tension du pack divisée par 92. | Confirmé |
+| `22F45B`, `22026F`, `2201B9` | État de charge en % | Écart moyen de 0,4 à 0,6 point avec le PID normalisé ; `2201B9` descend de 49 à 45 par pas entiers. | Confirmé |
+| `22F449`, `22F44A` | Pédale d'accélérateur en % (/2,55) | Suivent le PID normalisé de position de pédale (pente 0,99). | Confirmé |
+| `2201EB`, `2201EC` | Pistes 1 et 2 de la pédale | La piste 2 vaut la moitié de la piste 1 (pente 0,496, r 0,9996). | Confirmé |
+| Compteurs `22015B`, `220430`, `2230DF`, `2230E2`, `22318A`, `22318B`, `22F0D3` | Temps en secondes, et en minutes pour `22F0D3` | +1 par seconde ; +30 en 29,5 min. | Confirmé |
+| `22E16A`, `2201E8`, `2231A7`, `2202C5` | Contact mis (1) | Passent à 1 puis à 0 aux deux instants du contact, comme au relevé précédent. `2202C5` était classé à tort « prêt à rouler ». | Confirmé |
+| `220106`, `22033E` | Contact coupé (7 et 1) | Inverses des précédents, mêmes instants. | Confirmé |
+| `22012C`, `220193`, `2201BA`, `220219`, `220256`, `220319`, `220349` | Prêt à rouler | Basculent ensemble 2 min 40 après le contact, sélecteur encore en N : l'état ne dépend pas de la position D. En charge, `220256` vaut 85 et `220319` vaut 1. | Confirmé |
+| `220296`, `220330` | Frein de parking serré | Desserrage au départ, serrage retrouvé à l'instant annoncé. | Confirmé |
+| `22020D`, `22020F`, `22309B`, `22309C`, `225001` | Sélecteur et rapport engagé | N vers D au départ, D vers N à l'instant annoncé. | Confirmé |
+| Pédale de frein (`2201F3` et les six autres) | Enfoncée ou non | Les sept capteurs s'accordent entre eux à plus de 96 %. | Confirmé |
+| `223048` | Puissance de charge en kW | 3 en charge alternative, pour 3,1 kW au PID normalisé. | Confirmé (alternatif et continu) |
+| `223049`, `225023`, `225029`, `225028` | Courants et consigne de charge | Restent à 0 en charge alternative : propres à la charge rapide en courant continu. | Précisé |
+| `22502D` | Courant de charge (/10) | 7,1 en charge alternative alors que la batterie reçoit 9,1 A : grandeur non comprise. | Hypothèse |
+| `223011` | État de charge « réel » (/2) | 5 points au-dessus de l'état de charge normalisé (53 à 50 contre 48,6 à 45,1). | Hypothèse |
+| `22E14D`, `22E150` | Véhicule immobile | Accord de 85 % seulement avec la vitesse nulle. | Écarté sous cette forme |
+| `22E10F`, `22E138` | Liés au contact | Reviennent à leur valeur de repos 30 s après la coupure du contact. | Hypothèse |
+| `2202D2` | Feux de détresse | Une impulsion de 3 s avant le départ, sans action annoncée. | Hypothèse |
+| `220401`, `223072`, `22E157` face à `220186`, `22018F` | Climatisation | Les trois premiers suivent le contact et s'interrompent, les deux autres restent à 6 : peut-être fonctionnement effectif contre demande. Aucune action annoncée. | Hypothèse |
+
+La formule signée `SIGNED(A)*256+B` fonctionne dans Car Scanner (`2230DC`).
+Non exercés sur ce relevé : marche arrière, température extérieure comparée
+au tableau de bord (11 puis 10 °C lus).
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour
