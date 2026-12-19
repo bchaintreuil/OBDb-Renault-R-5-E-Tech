@@ -1,0 +1,5 @@
+command_id: DADA.DAF1DA.22F480|fc=1,f=2026
+test_cases:
+- expected_values:
+    R5_UNK_DA_F480: 64
+  response: 18DAF1DA0762F48000000040

@@ -1,0 +1,5 @@
+command_id: DADA.DAF1DA.220186|fc=1,f=2026
+test_cases:
+- expected_values:
+    R5_UNK_DA_0186: 6
+  response: 18DAF1DA0462018606

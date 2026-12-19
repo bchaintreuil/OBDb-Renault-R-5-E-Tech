@@ -15,7 +15,7 @@ Dernière mise à jour : 16/12/2026, après recoupement des trois fils et rédac
 | [adresses-11-bits.md](adresses-11-bits.md) | Adresses 11 bits supplémentaires à scanner, par lots |
 | [pids-29bits/](pids-29bits/README.md) | Tri des 2761 DIDs 29 bits par calculateur, avec indice de certitude |
 | [hypotheses-pids.md](hypotheses-pids.md) | Hypothèses et déductions sur les PIDs confrontés à la voiture : constaté, supposé, indice de certitude, questions ouvertes |
-| [signaux-provisoires.csv](signaux-provisoires.csv) | Liste des 348 DIDs suivis en roulant comme signaux provisoires, avec leur valeur à l'arrêt |
+| [signaux-provisoires.csv](signaux-provisoires.csv) | Liste des 1 037 DIDs suivis en roulant comme signaux provisoires, avec leur valeur à l'arrêt |
 | [protocole-essais.md](protocole-essais.md) | Protocole des essais statiques, en charge et sur route : états, manœuvres, plages à relever, valeurs à noter |
 
 Les données brutes (scans Pelican, logs CarScanner) restent hors du dépôt : elles contiennent le VIN et des numéros de série.
@@ -105,13 +105,13 @@ Le protocole est dans [protocole-essais.md](protocole-essais.md). Points qui eng
 Le propriétaire a retenu la méthode M2 du protocole : des signaux provisoires dans `signalsets/v3/default.json`, que Pelican lit en boucle pendant les trajets. La liste est dans [signaux-provisoires.csv](signaux-provisoires.csv).
 
 - Décision du propriétaire le 19/12/2026 : le travail est découpé par calculateur, en commençant par le superviseur `DA`. La première liste (239 DIDs, dont 155 de l'onduleur `DF`) est remplacée le jour même par une liste centrée sur `DA`. Les DIDs de l'onduleur reviendront à son tour.
-- 348 commandes, une par DID, limitées à l'année 2026 (`filter` `years`), valeur brute non signée, identifiant `R5_UNK_<calculateur>_<DID>`. Aucune formule n'est supposée : le dépouillement se fait sur les valeurs brutes.
-- Superviseur `DA`, 342 DIDs : tous les DIDs de 2 et 4 octets non identifiés des plages `01xx` à `04xx` (184), `10xx` à `12xx` (8), `30xx`, `31xx` et `34xx` (66), `50xx` (11) et `E1xx` (73). Les DIDs classés « probable » y sont aussi, pour confirmation.
-- Repères, 6 DIDs : `DA` `F449` (pédale d'accélérateur), `F461` (couple demandé), `F4A4` (rapport), `2D` `4B04` (vitesse), `4B07` (accélération longitudinale), `4B0E` (pression de freinage). Hypothèses du tri, non vérifiées : ils restent provisoires eux aussi.
-- Cadence demandée : 0,25 à 0,5 s pour les repères, 1 s pour les 21 DIDs qui variaient à l'arrêt, 2 s pour les autres. Elle ne sera pas tenue : à environ 10 lectures par seconde, un tour complet prend de l'ordre de 45 s. Un palier doit donc durer 1 min 30 au moins.
+- Seconde décision le même jour : couvrir tous les DIDs scannés du superviseur, y compris ceux dont le rôle est connu. La liste passe à 1 037 commandes, une par DID, limitées à l'année 2026 (`filter` `years`), identifiant `R5_UNK_<calculateur>_<DID>`, valeur brute non signée. Aucune formule n'est supposée : le dépouillement se fait sur les réponses brutes du journal Pelican.
+- Superviseur `DA` : 1 034 des 1 040 DIDs. Les trois signaux déjà nommés (`F40D`, `F446`, `F4A6`) gardent leur commande. Trois DIDs sont exclus : `F190` et `F802` (VIN, que le schéma OBDb interdit de lire) et `F18C` (numéro de série).
+- Repères hors superviseur : `2D` `4B04` (vitesse), `4B07` (accélération longitudinale), `4B0E` (pression de freinage). Sur `DA`, `F449` (pédale), `F461` (couple demandé) et `F4A4` (rapport) sont lus en priorité. Hypothèses du tri, non vérifiées.
+- Pour les 178 réponses de plus de 4 octets (tables, historiques, chaînes), le signal ne porte que les 4 premiers octets : il sert à faire lire le DID, la réponse entière est dans le journal brut.
+- Cadence demandée, par lot : repères 0,25 à 1 s ; 2 et 4 octets qui variaient à l'arrêt 1 s (20) ; autres 2 et 4 octets 2 s (326) ; 1 et 3 octets 5 s (451) ; tables 5 min (178) ; identification et masques 1 h (56). Elle ne sera pas tenue : à environ 10 lectures par seconde, un tour des quelque 800 DIDs courts prend de l'ordre de 1 min 30. Un palier doit donc durer 3 min, ou être répété.
 - Sur le fork, les 96 tensions de cellules (`229021` à `229083`) passent d'une lecture par seconde à une par minute, à la demande du propriétaire, pour laisser du débit aux signaux provisoires. À rétablir ou à discuter avant toute proposition au dépôt OBDb.
-- Écartés de cette vague : les 453 DIDs d'un octet du superviseur (états, configuration, températures) et ses réponses longues (tables, historiques), à trier par instantanés à l'arrêt (méthode M1). C'est parmi les DIDs d'un octet que se trouvent probablement les états (sélecteur, charge en cours, prise branchée).
-- Chaque commande a un cas de test 2026 tiré du scan du 16/12 (valeur brute). 660 tests passent, schéma valide.
+- Les 821 commandes à réponse courte ont un cas de test 2026 tiré du scan du 16/12 (valeur brute). Pas de cas de test pour les réponses longues, pour ne pas publier leur contenu. 1 133 tests passent, schéma valide.
 - Ces signaux sont un outil d'investigation. Ils sont à retirer ou à remplacer par des signaux nommés avant toute proposition au dépôt OBDb.
 
 ## Recoupement des trois fils (16/12/2026)
@@ -231,4 +231,4 @@ Détail dans [abrp.md](abrp.md).
 | 16/12/2026 | Protocole d'essais statiques, en charge et sur route rédigé |
 | 16/12/2026 | Signaux batterie `DADB` validés pour 2026, formules `229005` et `229006` corrigées, odomètre ajouté, 142 tests 2026 |
 | 16/12/2026 | Configuration ABRP analysée et proposée (`abrp.md`) |
-| 19/12/2026 | Signaux provisoires `R5_UNK_` ajoutés au signalset pour le suivi en roulant, puis recentrés sur le superviseur : 342 DIDs de `DA` et 6 repères |
+| 19/12/2026 | Signaux provisoires `R5_UNK_` ajoutés au signalset pour le suivi en roulant, puis recentrés sur le superviseur et étendus à tous ses DIDs scannés : 1 034 DIDs de `DA` et 3 repères `2D` |
