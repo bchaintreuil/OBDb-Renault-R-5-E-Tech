@@ -244,6 +244,40 @@ parmi les 746 DIDs écartés comme constants. À reprendre avec la liste
 complète, par paliers d'une minute et demie (un tour complet prend 73 s).
 Non essayés : modes de conduite, chauffage, coupure du contact.
 
+## Rebalayage complet du 19/12/2026 : réglages de conduite (superviseur `DA`)
+
+Relevé Car Scanner de 22 min (arrêt, trajet, arrêt) avec les 1 040 DIDs du
+superviseur, actions annoncées à la voix. Cadence réelle : 19 DIDs toutes les
+9 s, les autres DIDs courts toutes les 32 s environ. Les annonces précèdent
+l'enregistrement de 30 s environ (appui sur le frein, frein de parking,
+arrêt du véhicule). Sur ce relevé, 852 DIDs sont constants et 188 varient.
+
+Méthode : pour chaque réglage, on cherche les DIDs stables sur chaque palier
+annoncé et dont la valeur suit la séquence (par exemple 3, 2, 1, 3 pour la
+régénération).
+
+| Recherche | Résultat | Statut |
+| --- | --- | --- |
+| Niveau de régénération (3, 2, 1, puis 3, en roulant) | Aucun DID ne suit la séquence. 809 DIDs ont au moins une lecture sur chaque palier et sont écartés ; 231 n'ont pas été lus sur tous les paliers (paliers de 40 à 45 s pour un tour de 32 s), dont 226 constants sur tout le relevé. | Non trouvé sur `DA` |
+| Auto hold coupé puis remis (en roulant) | Aucun DID d'état ne suit la séquence (seuls `22E17D` et `22E17E`, qui oscillent en permanence, y répondent par hasard). Même couverture. | Non trouvé sur `DA` |
+| Climatisation coupée puis remise | `220401` (40 / 10), `223072` (245 / 25) et `22E157` (9 599 / 999) confirmés ; nouveaux : `220186` et `22018F` (6 active, 1 coupée ; `22018F` repasse par 2). | Probable |
+| Mise du contact (voiture déjà éveillée) | `22E16A` passe de 0 à 1 et revient à 0 à la coupure du contact. Changent aussi une seule fois à cet instant : `220106` (7 à 0), `2201E8` (0 à 1), `2231A7` (0 à 1), `22E10F` (18 à 16), `22E138` (6 à 5), `22033E` (1 à 0). | `22E16A` probable, les autres hypothèses |
+| Feux de détresse coupés | `2202D2` passe de 1 à 0 à l'instant annoncé et ne change plus. Une seule transition observée. | Hypothèse |
+| Véhicule immobile | `22E14D` et `22E150` valent 1 à l'arrêt et 0 en roulant (deux transitions). | Hypothèse |
+
+Corrections apportées par ce relevé :
+
+- `22012C` valait déjà 1 voiture éveillée sans contact, et ne change pas à la
+  mise du contact : 1 signifie « éveillé », pas « contact mis ». Il passe à 3
+  en même temps que le sélecteur passe en D (prêt à rouler).
+- `220116` enchaîne 1, 0, 4, 8, 12, 8, 26 au fil du démarrage puis 12 et 0 à
+  l'arrêt : état de la chaîne de traction, non interprété.
+
+Non essayés : One Pedal, modes de conduite, chauffage au maximum. Le niveau
+de régénération et l'auto hold sont probablement portés par un autre
+calculateur (frein `2D` pour l'auto hold) ; à défaut, un essai à l'arrêt en D
+avec des paliers de 1 min 30 lèverait le doute sur les 231 DIDs non couverts.
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour

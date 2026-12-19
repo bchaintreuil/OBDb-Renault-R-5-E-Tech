@@ -246,3 +246,4 @@ Détail dans [abrp.md](abrp.md).
 | 19/12/2026 | Pelican ne charge pas le fork : bascule sur les capteurs personnalisés de Car Scanner. Premier relevé complet du superviseur (arrêt, route, charge rapide) : 746 constants, 291 variables, premières correspondances |
 | 19/12/2026 | Second relevé du superviseur avec actions annoncées : vitesse et odomètre `F4xx` confirmés, premiers états nommés (sélecteur, frein, frein de parking, climatisation) |
 | 19/12/2026 | Essai à l'arrêt sur 85 états du superviseur : pédale de frein, sélecteur, marche arrière, rapport engagé et frein de parking identifiés ; régénération et auto hold à rechercher dans la liste complète |
+| 19/12/2026 | Rebalayage complet du superviseur (1 040 DIDs) avec changements de régénération, d'auto hold et de climatisation en roulant : ni la régénération ni l'auto hold ne sont trouvés sur `DA` ; contact (`22E16A`) et climatisation (`220186`, `22018F`) ajoutés aux candidats |
