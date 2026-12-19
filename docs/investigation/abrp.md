@@ -393,6 +393,61 @@ Déduit ou supposé :
 | `kwh_charged` | En attente | `DADB 229243` candidat (voir [hypotheses-pids.md](hypotheses-pids.md)). |
 | `soc_bms`, `soc_factor` | Ne pas attribuer | Présentes dans l'éditeur, dans aucune liste officielle ; rôle inconnu. |
 
+## Recoupement avec les relevés du 19/12/2026
+
+Les relevés Car Scanner du 19/12/2026 (superviseur `DA`, chargeur `DD`, PIDs
+normalisés du Mode 01 lus en parallèle ; voir
+[bilan-2026-12-19.md](bilan-2026-12-19.md)) permettent de revoir chaque clé de
+la configuration. ABRP lui-même n'a pas été observé ce jour-là : ce qui suit
+porte sur les DIDs, pas sur le comportement de l'application.
+
+### Clés attribuées
+
+| Clé | DID | Constat du 19/12 | Verdict |
+| --- | --- | --- | --- |
+| `odometer` | `DADA 22F4A6` | +8,1, +18,6 et +8,1 km sur trois trajets, comme la distance intégrée sur la vitesse et comme le compteur. | Confirmé en roulage |
+| `vehicle_reported_speed` | `DADA 22F40D` | Pente de 0,996 face à la vitesse du calculateur de frein (r 0,998 à 0,9999), jusqu'à 107 km/h ; résolution de 1 km/h. | Confirmé en roulage (la comparaison au compteur du tableau de bord reste à faire) |
+| `ext_temp` | `DADA 22F446` | 10 à 11 °C lus ; pas de relevé du tableau de bord au même moment. | Inchangé, toujours à comparer |
+| `voltage` | `DADB 229006` | Non relu directement. La tension du BMS affichée par Car Scanner, le PID normalisé et `DADA 2202C1` concordent à 0,2 V près (356,4 à 356,6 V). | Cohérent |
+| `current` | `DADB 229284` | Non relu directement. Le courant normalisé du Mode 01 est positif en traction, négatif en régénération, négatif en charge alternative (-9,1 A) et en charge rapide (-46 à -80 A) : même convention que la clé. | Signe confirmé indirectement, y compris en charge rapide |
+| `soc` | `DADB 229002` | Non relu directement. L'état de charge affiché (`DADA 2201B9`, entier) et celui du PID normalisé (`DADA 22F45B`) concordent à 0,6 point près. | Cohérent |
+| `soe`, `soh`, `batt_temp`, `batt_temp_min`, `batt_temp_max` | `DADB 2291C8`, `229003`, `229012` à `229014` | Non relus. Car Scanner affiche pour le BMS 29,6 kWh d'énergie, 99,87 % d'état de santé et 9,4 à 11,4 °C. | Rien de contraire |
+
+Aucune clé attribuée n'est contredite.
+
+Point d'attention sur `soc` : Car Scanner affiche pour le BMS un état de
+charge de 62,7 % quand le tableau de bord indique 58 %. Il s'agit de l'état
+de charge réel (`DADB 229001`, que `DADA 223011` / 2 reproduit : 63), alors
+qu'ABRP lit `229002`, l'état de charge utilisateur, proche de l'affichage.
+Le choix de `229002` reste le bon ; l'écart de 4 à 5 points entre les deux
+grandeurs est normal.
+
+### Clés non attribuées : candidats apparus
+
+| Clé | Candidat | Constat | Avis |
+| --- | --- | --- | --- |
+| `is_charging` | `DADA 22304B` (ou `223050`, `223058`, `223076`, `223083`, `223089`, `22E177`), équation `A` | 1 pendant la charge rapide et pendant la charge alternative, 0 sur tous les autres relevés. Deux charges observées, début de charge vu une fois. | Candidat probable. ABRP détecte déjà la charge seul : attribution utile mais non nécessaire. |
+| `is_dcfc` | `DADA 22305A`, bit 1 (`{A:1}`) | 2 en charge rapide, 1 en charge alternative, 0 hors charge. Une seule charge rapide observée. | Hypothèse à confirmer sur une seconde charge rapide. |
+| `is_parked` | `DADA 220296`, équation `A` | Frein de parking serré, confirmé sur quatre relevés. | La voiture n'a pas de position P : le frein de parking n'est qu'une approximation de « garé ». À ne retenir que comme contournement explicite. |
+| `kwh_charged` | `DADB 229243` (candidat du 16/12) | Le superviseur tient un compteur voisin, `DADA 223061` (brut - 0x80000000, kWh entiers) : 1 041 le 16/12 contre 1 043,6 au BMS ; +2 pendant la charge rapide de 2,5 kWh, +1 ensuite en charge alternative. | Les deux compteurs se recoupent, ce qui conforte `229243` comme énergie chargée cumulée. La réserve du propriétaire (énergie consommée à la prise hors charge) n'est pas levée. |
+| `power`, `speed`, `capacity`, `soc_bms`, `soc_factor` | Aucun | `DADA 223048` donne la puissance de charge en kW entiers, trop grossière et limitée à la charge. | Ne pas attribuer. |
+
+### Vérifications : état au 19/12/2026
+
+1. `vehicle_reported_speed` : fait face au calculateur de frein ; reste la
+   comparaison au compteur.
+2. `ext_temp` : reste à faire.
+3. Régénération non comptée comme recharge : fait le 17/12.
+4. Charge complète (tension à 100 %, `229243`, `229210`, `229215`) : reste à
+   faire ; relever aussi `DADA 223061` avant et après.
+5. Charge rapide : signe du courant confirmé par le PID normalisé ; le
+   comportement d'ABRP pendant une charge rapide reste à observer.
+
+Le texte de la contribution (`renault/README.md` du dépôt `ev-obd-pids`)
+pourrait être mis à jour sur deux lignes : la vérification de
+`vehicle_reported_speed` (« 0 km/h à l'arrêt ») et la mention « aucun DID
+identifié » pour `is_charging` et `is_dcfc`.
+
 ## Vérifications à faire sur la voiture
 
 Fait le 16/12/2026 : bascule vers `DA`, odomètre, signe du courant en
