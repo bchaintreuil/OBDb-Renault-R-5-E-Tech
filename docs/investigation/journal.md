@@ -250,3 +250,4 @@ Détail dans [abrp.md](abrp.md).
 | 19/12/2026 | Relevé de validation des 91 capteurs nommés du superviseur (trajet de 8 km et début de charge alternative) : vitesse, kilométrage, régime, tensions, état de charge, pédales, contact, prêt à rouler, sélecteur et frein de parking confirmés face aux PIDs normalisés |
 | 19/12/2026 | Relevé complet du superviseur pendant une charge alternative, comparé à la charge rapide : indicateurs « charge en cours », type de charge (`22305A`) et candidats du côté alternatif (`22304E` vers 219) |
 | 19/12/2026 | Premier suivi en direct du chargeur `DD` (arrêt, débranchement, reprise d'une charge alternative) : tension et fréquence du secteur, haute tension et réseau 14 V confirmés ; courant autorisé, courant de sortie, puissance et état du chargeur proposés |
+| 19/12/2026 | Bilan de la session recoupé avec l'inventaire du 16/12 (`bilan-2026-12-19.md`) : attributions confirmées, contredites et nouvelles pour `DA` et `DD` |
