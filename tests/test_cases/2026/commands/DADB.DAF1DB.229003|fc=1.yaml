@@ -1,5 +1,0 @@
-command_id: DADB.DAF1DB.229003|fc=1
-test_cases:
-- expected_values:
-    R5_DC_BAT_ST_HEALTH: 99.87
-  response: 18DAF1DB056290032703

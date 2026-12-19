@@ -96,30 +96,6 @@
   "signals": [
     {"id": "R5_FLI_DISPLAYED", "path": "Fuel", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "liters" }, "name": "Fuel level displayed"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "015B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_015B", "path": "Control", "fmt": { "len": 32, "max": 2147483647, "unit": "scalar" }, "name": "Unknown DA 015B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019D"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_019D", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 019D"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019F"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_019F", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 019F"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01EB"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_01EB", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 01EB"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02BE"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_02BE", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 02BE"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "1153"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_1153", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 1153"}
-  ]},
 { "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "2003"}, "freq": 0.25,
   "signals": [
     {"id": "R5_VSS", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
@@ -132,73 +108,9 @@
   "signals": [
     {"id": "R5_DC_BAT_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 500, "min": -15883, "mul": -1, "div": 4, "add": 500, "unit": "amps" }, "name": "DC battery current"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30DC"}, "freq": 1,
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F449"}, "freq": 1,
   "signals": [
-    {"id": "R5_UNK_DA_30DC", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 30DC"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E11B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E11B", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E11B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E13B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E13B", "path": "Control", "fmt": { "len": 32, "max": 2147483647, "unit": "scalar" }, "name": "Unknown DA E13B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E13F"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E13F", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E13F"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E140"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E140", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E140"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E142"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E142", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E142"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E144"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E144", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E144"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E145"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E145", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E145"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17A"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17A", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17A"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17B", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17D"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17D", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17D"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17E"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17E", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17E"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E185"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E185", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E185"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E187"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E187", "path": "Control", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E187"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F449"}, "freq": 0.25,
-  "signals": [
-    {"id": "R5_UNK_DA_F449", "path": "Control", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Unknown DA F449 (accelerator pedal position D?)"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F461"}, "freq": 0.25,
-  "signals": [
-    {"id": "R5_UNK_DA_F461", "path": "Control", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Unknown DA F461 (driver demand torque?)"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F4A4"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_F4A4", "path": "Control", "fmt": { "len": 32, "max": 2147483647, "unit": "scalar" }, "name": "Unknown DA F4A4 (engaged gear?)"}
+    {"id": "R5_DADA_F449_RAW", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Supervisor F449, raw"}
   ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [

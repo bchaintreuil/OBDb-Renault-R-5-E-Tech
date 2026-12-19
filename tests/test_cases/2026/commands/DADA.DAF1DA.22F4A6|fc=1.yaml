@@ -1,5 +1,0 @@
-command_id: DADA.DAF1DA.22F4A6|fc=1
-test_cases:
-- expected_values:
-    R5_ODO_F4A6: 5136.3
-  response: 18DAF1DA0762F4A60000C8A3

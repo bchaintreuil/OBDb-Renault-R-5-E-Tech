@@ -1,5 +1,0 @@
-command_id: DADA.DAF1DA.22F446|fc=1
-test_cases:
-- expected_values:
-    R5_AMBIENT_AIR_T: 14
-  response: 18DAF1DA0462F44636

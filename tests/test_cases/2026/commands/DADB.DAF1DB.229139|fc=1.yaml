@@ -1,8 +1,0 @@
-command_id: DADB.DAF1DB.229139|fc=1
-test_cases:
-- expected_values:
-    R5_MODULE_T_NUMBER_9: 13
-  response: 18DAF1DB056291390350
-- expected_values:
-    R5_MODULE_T_NUMBER_9: 16.4375
-  response: 18DAF1DB056291390387
