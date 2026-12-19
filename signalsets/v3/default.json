@@ -96,555 +96,451 @@
   "signals": [
     {"id": "R5_FLI_DISPLAYED", "path": "Fuel", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "liters" }, "name": "Fuel level displayed"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "015B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_015B", "path": "ECU", "fmt": { "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "Unknown DA 015B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019D"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_019D", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 019D"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "019F"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_019F", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 019F"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "01EB"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_01EB", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 01EB"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "02BE"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_02BE", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 02BE"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "1153"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_1153", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 1153"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "2003"}, "freq": 0.25, "filter": { "to": 2025 },
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "2003"}, "freq": 0.25,
   "signals": [
     {"id": "R5_VSS", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "20FE"}, "freq": 5, "filter": { "to": 2025 },
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "20FE"}, "freq": 5,
   "signals": [
     {"id": "R5_DC_BAT_V", "path": "Battery", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "volts" }, "name": "DC battery voltage"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "21CC"}, "freq": 1, "filter": { "to": 2025 },
+{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "21CC"}, "freq": 1,
   "signals": [
     {"id": "R5_DC_BAT_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 500, "min": -15883, "mul": -1, "div": 4, "add": 500, "unit": "amps" }, "name": "DC battery current"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "30DC"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_30DC", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA 30DC"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E11B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E11B", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E11B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E13B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E13B", "path": "ECU", "fmt": { "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "Unknown DA E13B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E13F"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E13F", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E13F"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E140"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E140", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E140"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E142"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E142", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E142"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E144"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E144", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E144"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E145"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E145", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E145"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17A"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17A", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17A"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17B"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17B", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17B"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17D"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17D", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17D"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E17E"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E17E", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E17E"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E185"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E185", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E185"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "E187"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_E187", "path": "ECU", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Unknown DA E187"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F40D"}, "freq": 0.25, "dbgfilter": { "to": 2025, "from": 2027 },
-  "signals": [
-    {"id": "R5_VSS_F40D", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "kilometersPerHour" }, "name": "Vehicle speed (supervisor)"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F446"}, "freq": 60, "dbgfilter": { "to": 2025, "from": 2027 },
-  "signals": [
-    {"id": "R5_AMBIENT_AIR_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Ambient air temperature"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F449"}, "freq": 0.25,
-  "signals": [
-    {"id": "R5_UNK_DA_F449", "path": "ECU", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Unknown DA F449 (accelerator pedal position D?)"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F461"}, "freq": 0.25,
-  "signals": [
-    {"id": "R5_UNK_DA_F461", "path": "ECU", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Unknown DA F461 (driver demand torque?)"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F4A4"}, "freq": 1,
-  "signals": [
-    {"id": "R5_UNK_DA_F4A4", "path": "ECU", "fmt": { "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "Unknown DA F4A4 (engaged gear?)"}
-  ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "cmd": {"22": "F4A6"}, "freq": 60, "dbgfilter": { "to": 2025, "from": 2027 },
-  "signals": [
-    {"id": "R5_ODO_F4A6", "path": "Trips", "fmt": { "len": 32, "max": 429496729, "div": 10, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
-  ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_SOC", "path": "Battery", "fmt": { "len": 16, "max": 652, "min": -3, "div": 100, "add": -3, "unit": "percent" }, "name": "Traction battery state of charge"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9002"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9002"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
-    {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of charge", "suggestedMetric": "stateOfCharge"}
+    {"id": "R5_DC_BAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of charge"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9003"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
-    {"id": "R5_DC_BAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of health", "suggestedMetric": "stateOfHealth"}
+    {"id": "R5_DC_BAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "percent" }, "name": "DC battery state of health"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9005"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9005"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
-    {"id": "R5_OPEN_CIRCUIT_V", "path": "Battery", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "volts" }, "name": "Open circuit voltage", "suggestedMetric": "tractionBatteryVoltage"}
+    {"id": "R5_OPEN_CIRCUIT_V", "path": "Battery", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "volts" }, "name": "Open circuit voltage"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9006"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9006"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
-    {"id": "R5_CELL_V_SUM", "path": "Battery", "fmt": { "len": 32, "max": 1000, "div": 1024, "unit": "volts" }, "name": "Sum of cell voltages"}
+    {"id": "R5_AVG_V_CELLS", "path": "Battery", "fmt": { "len": 32, "max": 30840, "min": -30840, "div": 69632, "sign": true, "unit": "volts" }, "name": "Average voltage of cells"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9007"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9007"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_HIGHEST_CELL_V_LEVEL", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Highest cell voltage level"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9008"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9008"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_CELL_HIGHEST_V", "path": "Battery", "fmt": { "len": 8, "max": 256, "add": 1, "unit": "scalar" }, "name": "Cell with the highest voltage"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9009"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9009"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_LOWEST_CELL_V_LEVEL", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Lowest cell voltage level"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "900A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "900A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_CELL_LOWEST_V", "path": "Battery", "fmt": { "len": 8, "max": 256, "add": 1, "unit": "scalar" }, "name": "Cell with the lowest voltage"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9011"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9011"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_COMPUTER_POWER_SUP", "path": "Engine", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Computer power supply"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9012"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9012"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_T", "path": "Battery", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Traction battery compartment temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9013"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9013"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_MIN_T", "path": "Battery", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Traction battery minimum temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9014"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9014"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_MAX_T", "path": "Battery", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Traction battery max temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9021"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9021"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_1", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9022"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9022"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_2", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 2"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9023"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9023"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_3", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 3"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9024"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9024"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_4", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 4"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9025"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9025"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_5", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 5"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9026"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9026"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_6", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 6"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9027"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9027"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_7", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 7"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9028"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9028"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_8", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 8"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9029"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9029"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_9", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 9"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902A"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_10", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 10"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902B"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902B"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_11", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 11"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902C"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902C"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_12", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 12"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902D"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902D"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_13", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 13"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902E"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902E"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_14", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 14"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902F"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "902F"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_15", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 15"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9030"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9030"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_16", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 16"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9031"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9031"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_17", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 17"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9032"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9032"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_18", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 18"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9033"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9033"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_19", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 19"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9034"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9034"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_20", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 20"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9035"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9035"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_21", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 21"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9036"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9036"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_22", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 22"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9037"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9037"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_23", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 23"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9038"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9038"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_24", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 24"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9039"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9039"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_25", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 25"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903A"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_26", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 26"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903B"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903B"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_27", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 27"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903C"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903C"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_28", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 28"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903D"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903D"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_29", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 29"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903E"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903E"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_30", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 30"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903F"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "903F"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_31", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 31"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9041"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9041"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_32", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 32"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9042"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9042"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_33", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 33"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9043"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9043"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_34", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 34"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9044"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9044"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_35", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 35"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9045"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9045"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_36", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 36"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9046"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9046"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_37", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 37"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9047"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9047"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_38", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 38"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9048"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9048"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_39", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 39"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9049"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9049"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_40", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 40"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904A"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_41", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 41"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904B"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904B"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_42", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 42"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904C"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904C"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_43", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 43"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904D"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904D"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_44", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 44"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904E"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904E"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_45", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 45"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904F"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "904F"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_46", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 46"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9050"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9050"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_47", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 47"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9051"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9051"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_48", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 48"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9052"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9052"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_49", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 49"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9053"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9053"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_50", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 50"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9054"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9054"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_51", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 51"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9055"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9055"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_52", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 52"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9056"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9056"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_53", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 53"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9057"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9057"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_54", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 54"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9058"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9058"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_55", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 55"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9059"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9059"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_56", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 56"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905A"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_57", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 57"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905B"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905B"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_58", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 58"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905C"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905C"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_59", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 59"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905D"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905D"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_60", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 60"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905E"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905E"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_61", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 61"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905F"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "905F"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_62", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 62"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9061"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9061"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_63", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 63"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9062"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9062"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_64", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 64"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9063"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9063"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_65", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 65"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9064"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9064"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_66", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 66"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9065"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9065"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_67", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 67"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9066"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9066"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_68", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 68"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9067"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9067"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_69", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 69"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9068"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9068"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_70", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 70"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9069"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9069"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_71", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 71"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906A"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_72", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 72"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906B"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906B"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_73", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 73"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906C"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906C"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_74", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 74"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906D"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906D"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_75", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 75"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906E"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906E"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_76", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 76"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906F"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "906F"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_77", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 77"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9070"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9070"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_78", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 78"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9071"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9071"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_79", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 79"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9072"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9072"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_80", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 80"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9073"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9073"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_81", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 81"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9074"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9074"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_82", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 82"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9075"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9075"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_83", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 83"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9076"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9076"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_84", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 84"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9077"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9077"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_85", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 85"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9078"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9078"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_86", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 86"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9079"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9079"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_87", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 87"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907A"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907A"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_88", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 88"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907B"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907B"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_89", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 89"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907C"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907C"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_90", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 90"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907D"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907D"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_91", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 91"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907E"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907E"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_92", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 92"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907F"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "907F"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_93", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 93"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9081"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9081"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_94", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 94"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9082"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9082"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_95", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 95"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9083"}, "freq": 60, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9083"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BAT_CELL_V_NO_96", "path": "Battery", "fmt": { "len": 16, "max": 63.99, "mul": 0.000976563, "unit": "volts" }, "name": "Battery cell voltage no. 96"}
   ]},
@@ -663,11 +559,11 @@
     {"id": "R5_SECONDARY_BMS_NO_2",  "path": "Engine", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Secondary battery controller no. 2"},
     {"id": "R5_SECONDARY_BMS_NO_1",  "path": "Engine", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Secondary battery controller no. 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "912E"}, "freq": 0.25, "filter": { "to": 2025 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "912E"}, "freq": 0.25,
   "signals": [
     {"id": "R5_FAN_SPD", "path": "Movement", "fmt": { "len": 8, "max": 8160, "mul": 32, "unit": "rpm" }, "name": "Fan speed"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "912F"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "912F"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_T_SENS_MODULE_N_12", "path": "Engine", "fmt": {"bix": 20, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #12"},
     {"id": "R5_T_SENS_MODULE_N_11", "path": "Engine", "fmt": {"bix": 21, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #11"},
@@ -682,59 +578,59 @@
     {"id": "R5_T_SENS_MODULE_N_2",  "path": "Engine", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #2"},
     {"id": "R5_T_SENS_MODULE_N_1",  "path": "Engine", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Temperature sensor module #1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9131"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9131"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_1", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9132"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9132"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_2", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 2"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9133"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9133"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_3", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 3"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9134"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9134"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_4", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 4"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9135"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9135"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_5", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 5"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9136"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9136"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_6", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 6"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9137"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9137"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_7", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 7"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9138"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9138"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_8", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 8"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9139"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9139"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_9", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 9"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "913A"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "913A"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_10", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 10"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "913B"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "913B"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_11", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 11"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "913C"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "913C"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_T_NUMBER_12", "path": "Engine", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Module temperature number 12"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91C8"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91C8"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_DC_BAT_CAP", "path": "Battery", "fmt": { "len": 24, "max": 16777, "div": 1000, "unit": "kilowattHours" }, "name": "DC battery capacity"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91C9"}, "freq": 1, "filter": { "to": 2025 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91C9"}, "freq": 1,
   "signals": [
     {"id": "R5_MOTOR_DRIVEN_FAN", "path": "Engine", "fmt": { "len": 8, "max": 127, "div": 2, "unit": "percent" }, "name": "Motor-driven fan unit request"}
   ]},
@@ -753,74 +649,74 @@
     {"id": "R5_BUSBAR_NO_2",  "path": "Engine", "fmt": {"bix": 30, "len": 1, "max": 1, "unit": "scalar" }, "name": "Bus bar no. 2"},
     {"id": "R5_BUSBAR_NO_1",  "path": "Engine", "fmt": {"bix": 31, "len": 1, "max": 1, "unit": "scalar" }, "name": "Bus bar no. 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CD"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CD"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_INPUT_T", "path": "Battery", "fmt": { "len": 16, "max": 4055, "min": -40, "div": 16, "add": -40, "unit": "celsius" }, "name": "Traction battery input water temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91CF"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_TOT", "path": "Battery", "fmt": { "len": 32, "max": 134217727, "div": 32, "add": 67108864, "sign": true, "unit": "kilometers" }, "name": "Traction battery total mileage"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91EF"}, "freq": 1, "filter": { "to": 2025 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91EF"}, "freq": 1,
   "signals": [
     {"id": "R5_FAN_UNIT", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "Fan unit"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91F0"}, "freq": 0.25, "filter": { "to": 2025 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "91F0"}, "freq": 0.25,
   "signals": [
     {"id": "R5_FAN_SPD_DADB", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Fan speed"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F6"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F6"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_SERVICE", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery service plug interlock"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F7"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "91F7"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_INTERLOCK", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Traction battery interlock"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9216"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT",             "path": "Battery", "fmt": {          "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery overheating"},
     {"id": "R5_CELLS_OVERVOLAGE",         "path": "Engine",  "fmt": {"bix": 1, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too high"},
     {"id": "R5_TRACTION_BAT_OVERCURRENT", "path": "Battery", "fmt": {"bix": 2, "len": 1, "max": 1, "unit": "scalar" }, "name": "Traction battery, current too high"},
     {"id": "R5_CELLS_UNDERVOLTAGE",       "path": "Battery", "fmt": {"bix": 3, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cells, voltage too low"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9221"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9221"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_1", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9222"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9222"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_2", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 2"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9223"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9223"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_3", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 3"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9224"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9224"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_4", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 4"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9225"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9225"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_5", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 5"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9226"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9226"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_6", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 6"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9227"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9227"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_7", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 7"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9228"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9228"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_BUSBAR_V_NO_8", "path": "Battery", "fmt": { "len": 16, "max": 31.99, "min": -32, "mul": 0.000976563, "sign": true, "unit": "volts" }, "name": "Bus bar voltage no. 8"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9242"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9242"}, "freq": 5, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_MODULE_MIN_T", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Module with, minimum temperature"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9245"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9245"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_CUM_ENERGY", "path": "Engine", "fmt": { "len": 32, "max": 2147483, "min": -2147483, "div": 1000, "sign": true, "unit": "kilowattHours" }, "name": "Cumulative energy when discharging"}
   ]},
@@ -922,15 +818,11 @@
     {"id": "R5_CELL_NUMBER_2",  "path": "Engine", "fmt": {"bix": 254, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cell, number 2"},
     {"id": "R5_CELL_NUMBER_1",  "path": "Engine", "fmt": {"bix": 255, "len": 1, "max": 1, "unit": "scalar" }, "name": "Cell, number 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "925A"}, "freq": 1, "filter": { "to": 2025 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "dbg": true, "cmd": {"22": "925A"}, "freq": 1,
   "signals": [
     {"id": "R5_FAN_UNIT_FEED", "path": "Engine", "fmt": { "len": 8, "max": 1020, "mul": 4, "unit": "hertz" }, "name": "Fan unit feed"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "925F"}, "freq": 60, "dbgfilter": { "to": 2025, "from": 2027 },
-  "signals": [
-    {"id": "R5_ODO", "path": "Trips", "fmt": { "len": 32, "max": 42949672, "div": 100, "unit": "kilometers" }, "name": "Odometer (battery management system)"}
-  ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9261"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9261"}, "freq": 30, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_ABS_TIME_SINCE_FIRST", "path": "Engine", "fmt": { "len": 24, "max": 16777215, "unit": "minutes" }, "name": "Absolute time since first ignition"}
   ]},
@@ -1033,11 +925,11 @@
     {"id": "R5_SOH_CELL_2",  "path": "Engine", "fmt": {"bix": 254, "len": 1, "max": 1, "unit": "scalar" }, "name": "State of health cell 2"},
     {"id": "R5_SOH_CELL_1",  "path": "Engine", "fmt": {"bix": 255, "len": 1, "max": 1, "unit": "scalar" }, "name": "State of health cell 1"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9284"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9284"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
-    {"id": "R5_TRACTION_BAT_CURRENT", "path": "Battery", "fmt": { "len": 32, "max": 2147483, "min": -2147483, "mul": -1, "div": 1000, "sign": true, "unit": "amps" }, "name": "Traction battery, current", "suggestedMetric": "tractionBatteryCurrent"}
+    {"id": "R5_TRACTION_BAT_CURRENT", "path": "Battery", "fmt": { "len": 32, "max": 2147483, "min": -2147483, "mul": -1, "div": 1000, "sign": true, "unit": "amps" }, "name": "Traction battery, current"}
   ]},
-{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2027 },
+{ "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "F1A0"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_FAULT_FINDING", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Fault finding version"}
   ]}
