@@ -2,14 +2,39 @@
 
 Requête `18DADAF1`, réponse `18DAF1DA`, service 22. Fournisseur ou base de diagnostic : Bosch (RBOSCHEVC3).
 
-1040 PIDs répondent : 40 identifié, 14 probable fort (4-5), 27 probable moyen (3), 31 probable faible (1-2), 928 inconnu.
+1040 PIDs répondent : 95 identifié, 15 probable fort (4-5), 40 probable moyen (3), 60 probable faible (1-2), 830 inconnu.
 
 Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dernière lecture du scan, coupée à 12 octets ; « varie » signale deux lectures différentes à quelques secondes d'écart.
 
-## Identifiés (40)
+## Identifiés (95)
 
 | DID | Oct. | Valeur brute | Indice | Signification | Décodage et valeur lue | Source ou raison |
 |---|---|---|---|---|---|---|
+| 015A | 4 | `FF830CE6` | 5/5 | Temps absolu depuis la 1re mise sous tension (min) | raw-0xFF800000 = 199910 min | Même DID sur l'onduleur avec 206 min de plus, soit l'écart entre les deux scans ; cohérent avec DADB 229261 ; +1 par minute (19/12/2026) |
+| 015B | 4 | `80B705ED` | 5/5 | Temps absolu depuis la 1re mise sous tension (s) | raw-0x80000000 = 11994605 s | S'incrémente de 1 par seconde entre deux lectures ; même DID sur l'onduleur avec l'écart de temps attendu ; varie entre deux lectures ; +1 par seconde sur 30 min de relevé (19/12/2026) |
+| 01B9 | 1 | `3C` | 5/5 | État de charge affiché (%, entier) | raw | Relevés Car Scanner du 19/12/2026 : 55 puis 60 pendant la charge rapide, 49 à 45 sur un trajet, comme le tableau de bord ; l'ancienne piste « température » est écartée |
+| 01F0 | 2 | `0000` | 5/5 | Vitesse véhicule (km/h) | raw/100 | Relevés Car Scanner du 19/12/2026 : pentes de 1,004 et 1,006 face à la vitesse du calculateur de frein (r 0,998 à 0,999) |
+| 01F3 | 1 | `00` | 5/5 | Pédale de frein enfoncée | 0 relâchée, 1 enfoncée | Relevés Car Scanner du 19/12/2026 : tous les appuis annoncés retrouvés sur quatre relevés |
+| 020D | 1 | `03` | 5/5 | Position du sélecteur | 2 = R, 3 = N, 4 = D | Relevés Car Scanner du 19/12/2026 : toutes les manœuvres annoncées retrouvées sur quatre relevés |
+| 020F | 1 | `02` | 5/5 | Position du sélecteur | 1 = R, 2 = N, 3 = D | Relevés Car Scanner du 19/12/2026 : mêmes instants que 22020D |
+| 0215 | 1 | `03` | 5/5 | Marche arrière sélectionnée | 1 en R, 3 sinon | Relevés Car Scanner du 19/12/2026 : en R seulement, sur deux relevés |
+| 026A | 1 | `01` | 5/5 | Pédale de frein enfoncée | 1 relâchée, 4 enfoncée | Relevés Car Scanner du 19/12/2026 : mêmes instants que 2201F3 (accord supérieur à 96 %) |
+| 026B | 1 | `00` | 5/5 | Pédale de frein enfoncée | 0 relâchée, 1 enfoncée | Relevés Car Scanner du 19/12/2026 : tous les appuis annoncés retrouvés sur quatre relevés |
+| 0296 | 1 | `01` | 5/5 | Frein de parking serré | 1 serré, 0 desserré | Relevés Car Scanner du 19/12/2026 : serrages et desserrages annoncés retrouvés sur quatre relevés |
+| 02BE | 2 | `0185` | 5/5 | Tension cellule mini (V) | raw/100 = 3.89 V | 3,88 V ; BMS : mini 3,878 V ; varie entre deux lectures ; égales à la tension du pack divisée par 92, à 0,005 V près (19/12/2026) |
+| 02BF | 2 | `0186` | 5/5 | Tension cellule maxi (V) | raw/100 = 3.9 V | 3,90 V ; BMS : maxi 3,889 V ; égales à la tension du pack divisée par 92, à 0,005 V près (19/12/2026) |
+| 02C1 | 2 | `0DFD` | 5/5 | Tension HT batterie (V) | raw/10 = 358.1 V | 358,1 V pour 356,5 à 358,7 V lus sur le BMS pendant le scan ; 0,5 V d'écart moyen avec la tension du Mode 01 en roulage et en charge (19/12/2026) |
+| 0390 | 2 | `0000` | 5/5 | Pédale de frein enfoncée | 0 relâchée, 36 864 enfoncée (32 768 et 45 056 transitoires) | Relevés Car Scanner du 19/12/2026 : mêmes instants que 2201F3 ; 4 096 en charge contact coupé |
+| 03F5 | 1 | `01` | 5/5 | Pédale de frein enfoncée | 1 relâchée, 4 enfoncée | Relevés Car Scanner du 19/12/2026 : mêmes instants que 2201F3 (accord supérieur à 96 %) |
+| 03F7 | 1 | `01` | 5/5 | Pédale de frein enfoncée | 1 relâchée, 2 enfoncée | Relevés Car Scanner du 19/12/2026 : mêmes instants que 2201F3 |
+| 11C8 | 2 | `0000` | 5/5 | Vitesse véhicule (km/h) | raw/10 | Relevés Car Scanner du 19/12/2026 : pente de 1,004 face à la vitesse du calculateur de frein (r 0,998) |
+| 309B | 1 | `00` | 5/5 | Rapport engagé (R ou D) | 1 engagé, 0 en N | Relevés Car Scanner du 19/12/2026 : bascule à chaque manœuvre du sélecteur |
+| 309C | 1 | `01` | 5/5 | Rapport engagé (R ou D), inversé | 0 engagé, 1 en N | Relevés Car Scanner du 19/12/2026 : bascule à chaque manœuvre du sélecteur |
+| 30CE | 2 | `0000` | 5/5 | Vitesse véhicule (km/h) | raw/100 | Relevés Car Scanner du 19/12/2026 : pentes de 1,004 et 1,006 face à la vitesse du calculateur de frein (r 0,998 à 0,999) |
+| 5001 | 2 | `0000` | 5/5 | Rapport engagé (R ou D) | 1 000 engagé, 0 en N | Relevés Car Scanner du 19/12/2026 : bascule à chaque manœuvre du sélecteur |
+| E10B | 1 | `00` | 5/5 | Pédale de frein enfoncée | 0 relâchée, 1 enfoncée | Relevés Car Scanner du 19/12/2026 : tous les appuis annoncés retrouvés sur quatre relevés |
+| E175 | 2 | `0000` | 5/5 | Marche arrière sélectionnée | 8 192 en R, 0 sinon | Relevés Car Scanner du 19/12/2026 : en R seulement, sur deux relevés |
+| F0D0 | 3 | `001410` | 5/5 | Kilométrage véhicule (km entiers) | raw | Relevés Car Scanner du 19/12/2026 : suit l'odomètre 22F4A6 sur trois trajets |
 | F182 | 10 | `015F81FFFFFFFF110526` | 5/5 | applicationDataIdentification | ._.......& | DID normalisé ISO 14229 |
 | F187 | 10 | `32333744343039373652` | 5/5 | vehicleManufacturerSparePartNumber (référence pièce) | 237D40976R | DID normalisé ISO 14229 |
 | F188 | 10 | `32333744353232383852` | 5/5 | vehicleManufacturerECUSoftwareNumber | 237D52288R | DID normalisé ISO 14229 |
@@ -22,26 +47,56 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | F195 | 32 | `393831312020202020202020…` | 5/5 | systemSupplierECUSoftwareVersionNumber | 9811 | DID normalisé ISO 14229 |
 | F196 | 10 | `484D4C47543730323852` | 5/5 | exhaustRegulationOrTypeApprovalNumber | HMLGT7028R | DID normalisé ISO 14229 |
 | F197 | 32 | `4850434D2D48796272696450…` | 5/5 | systemNameOrEngineType | HPCM-HybridPtCtrl............... | DID normalisé ISO 14229 |
+| F40D | 1 | `00` | 5/5 | PID OBD $0D : Vitesse véhicule (km/h) | 0 km/h | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; confirmé en roulage le 19/12/2026 (pente 0,996 face à la vitesse du calculateur de frein, jusqu'à 107 km/h) |
+| F442 | 2 | `33E0` | 5/5 | PID OBD $42 : Tension du calculateur (V, raw/1000) | 13.28 V | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; 13,2 V au repos, 14,6 V en charge rapide, 14,9 V en charge alternative, comme la tension vue par l'adaptateur (19/12/2026) |
+| F446 | 1 | `36` | 5/5 | PID OBD $46 : Température d'air ambiant (°C, raw-40) | 14 °C | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; 10 à 11 °C lus le 19/12/2026, non comparés au tableau de bord |
+| F449 | 1 | `25` | 5/5 | PID OBD $49 : Position pédale d'accélérateur D (%, raw/2.55) | 14.5 % | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; suit le PID normalisé de position de pédale en roulage (19/12/2026) |
+| F44A | 1 | `25` | 5/5 | PID OBD $4A : Position pédale d'accélérateur E (%, raw/2.55) | 14.5 % | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; suit le PID normalisé de position de pédale en roulage (19/12/2026) |
+| F45B | 1 | `99` | 5/5 | PID OBD $5B : Charge restante batterie hybride/VE (%, raw/2.55) | 60.0 % | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; 0,6 point d'écart moyen avec le Mode 01 en roulage (19/12/2026) |
+| F49A | 6 | `0E0059600000` | 5/5 | PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64) | tension HT = 357.5 V | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
+| F4A6 | 4 | `0000C8A3` | 5/5 | PID OBD $A6 : Odomètre (km, raw/10) | 5136.3 km | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs ; confirmé sur trois trajets le 19/12/2026 |
+| 0106 | 1 | `00` | 4/5 | Contact coupé | 7 coupé, 0 mis | Relevés Car Scanner du 19/12/2026 : inverse de 22E16A, mêmes instants |
+| 0129 | 2 | `0530` | 4/5 | Tension réseau 12 V (V) | raw/100 = 13.28 V | 13,28 V, identique au PID OBD F442 (13,28 V) ; même DID sur l'onduleur ; 13,2 V au repos, 14,6 V en charge rapide, 14,9 V en charge alternative, comme 22F442 et l'adaptateur (19/12/2026) |
+| 012C | 1 | `01` | 4/5 | État d'éveil du véhicule | 0 veille (y compris en charge contact coupé), 1 éveillé, 3 prêt à rouler | Relevés Car Scanner du 19/12/2026 : le passage à 3 ne dépend pas de la position D |
+| 0159 | 2 | `0530` | 4/5 | Tension réseau 12 V, 2e mesure (V) | raw/100 = 13.28 V | Même valeur que 0129 ; même DID sur l'onduleur ; 13,2 V au repos, 14,6 V en charge rapide, 14,9 V en charge alternative, comme 22F442 et l'adaptateur (19/12/2026) |
+| 017D | 4 | `F84831F2` | 4/5 | Compteur de distance par pas de 10 m | raw, grand décalage | Relevés Car Scanner du 19/12/2026 : +816 pas pour 8,1 km, +1 863 pour 18,7 km |
+| 0193 | 1 | `00` | 4/5 | Prêt à rouler | 4 prêt, 0 sinon | Relevés Car Scanner du 19/12/2026 : bascule avec 22012C sur trois relevés |
+| 019D | 2 | `7FFF` | 4/5 | Régime moteur (tr/min) | raw-32768 | Relevés Car Scanner du 19/12/2026 : 84,1 tr/min par km/h (r 0,9995), négatif en marche arrière |
+| 01BA | 1 | `00` | 4/5 | Prêt à rouler | 1 prêt, 0 sinon | Relevés Car Scanner du 19/12/2026 : bascule avec 22012C ; 220319 vaut aussi 1 en charge |
+| 01E8 | 1 | `01` | 4/5 | Contact mis | 1 mis, 0 coupé | Relevés Car Scanner du 19/12/2026 : mise et coupure du contact retrouvées sur deux relevés |
+| 01EB | 2 | `02D8` | 4/5 | Pédale d'accélérateur, piste 1 (brut, mV ?) | raw | Relevés Car Scanner du 19/12/2026 : suit 22F449 ; 729 au repos, 2 284 au maximum relevé |
+| 01EC | 2 | `016D` | 4/5 | Pédale d'accélérateur, piste 2 (brut, mV ?) | raw | Relevés Car Scanner du 19/12/2026 : vaut la moitié de la piste 1 (pente 0,496, r 0,9996) |
+| 0219 | 1 | `00` | 4/5 | Prêt à rouler | 1 prêt, 0 sinon | Relevés Car Scanner du 19/12/2026 : bascule avec 22012C ; 220319 vaut aussi 1 en charge |
+| 0256 | 1 | `55` | 4/5 | État combiné : prêt à rouler ou charge | 170 prêt à rouler, 85 charge alternative, 43 charge rapide, 0 sinon | Relevés Car Scanner du 19/12/2026 : bascule avec 22012C et avec les deux charges |
+| 026F | 2 | `9A92` | 4/5 | État de charge (%) | raw x 100 / 65 535 | Relevés Car Scanner du 19/12/2026 : 0,6 point d'écart moyen avec le Mode 01, comme 22F45B |
+| 02C5 | 1 | `01` | 4/5 | Contact mis | 1 mis, 0 coupé | Relevés Car Scanner du 19/12/2026 : mise et coupure du contact retrouvées sur deux relevés |
+| 0319 | 1 | `01` | 4/5 | Prêt à rouler | 1 prêt, 0 sinon | Relevés Car Scanner du 19/12/2026 : bascule avec 22012C ; 220319 vaut aussi 1 en charge |
+| 033E | 1 | `00` | 4/5 | Contact coupé | 1 coupé, 0 mis ; 3 en charge contact coupé | Relevés Car Scanner du 19/12/2026 : inverse de 22E16A, mêmes instants |
+| 0349 | 1 | `00` | 4/5 | Prêt à rouler | 2 prêt, 0 sinon | Relevés Car Scanner du 19/12/2026 : bascule avec 22012C |
+| 0430 | 4 | `801FE3D7` | 4/5 | Compteur de temps (s) | raw, grand décalage | Relevés Car Scanner du 19/12/2026 : +1 par seconde |
+| 3048 | 2 | `0000` | 4/5 | Puissance de charge (kW entiers) | raw | Relevés Car Scanner du 19/12/2026 : 18 à 26 en charge rapide, 3 en charge alternative (3,1 kW au Mode 01), 0 hors charge |
+| 30C7 | 2 | `0000` | 4/5 | Régime de roue (tr/min) | raw | Relevés Car Scanner du 19/12/2026 : 8,19 tr/min par km/h, soit 2,03 m par tour de roue |
+| 30C8 | 2 | `0000` | 4/5 | Régime de roue (tr/min) | raw | Relevés Car Scanner du 19/12/2026 : 8,19 tr/min par km/h, soit 2,03 m par tour de roue |
+| 30DC | 2 | `FFF6` | 4/5 | Régime moteur (tr/min), signé | signé 16 bits | Relevés Car Scanner du 19/12/2026 : 84,3 tr/min par km/h, se superpose à 22019D |
+| 30DF | 4 | `801FE647` | 4/5 | Compteur de temps (s) | raw, grand décalage | Relevés Car Scanner du 19/12/2026 : +1 par seconde |
+| 30E2 | 4 | `801FE648` | 4/5 | Compteur de temps (s) | raw, grand décalage | Relevés Car Scanner du 19/12/2026 : +1 par seconde |
+| 318A | 4 | `801FE9A1` | 4/5 | Compteur de temps (s) | raw, grand décalage | Relevés Car Scanner du 19/12/2026 : +1 par seconde |
+| 318B | 4 | `801FEB18` | 4/5 | Compteur de temps (s) | raw, grand décalage | Relevés Car Scanner du 19/12/2026 : +1 par seconde |
+| 31A7 | 1 | `01` | 4/5 | Contact mis | 1 mis, 0 coupé | Relevés Car Scanner du 19/12/2026 : mise et coupure du contact retrouvées sur deux relevés |
+| E16A | 1 | `01` | 4/5 | Contact mis | 1 mis, 0 coupé | Relevés Car Scanner du 19/12/2026 : mise et coupure du contact retrouvées sur deux relevés |
+| F0D3 | 3 | `030D16` | 4/5 | Compteur de temps (min) | raw | Relevés Car Scanner du 19/12/2026 : +30 en 29,5 min ; l'ancienne attribution « Display_Temperature », reprise d'une autre base, est écartée |
 | F400 | 4 | `00000001` | 4/5 | PID OBD $00 : PIDs supportés 01-20 |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F403 | 2 | `0000` | 4/5 | PID OBD $03 : État du système carburant |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F40D | 1 | `00` | 5/5 | PID OBD $0D : Vitesse véhicule (km/h) | 0 km/h | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
 | F41F | 2 | `0000` | 4/5 | PID OBD $1F : Temps depuis le démarrage (s) |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F420 | 4 | `00000001` | 4/5 | PID OBD $20 : PIDs supportés 21-40 |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F440 | 4 | `00008001` | 4/5 | PID OBD $40 : PIDs supportés 41-60 |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F442 | 2 | `33E0` | 5/5 | PID OBD $42 : Tension du calculateur (V, raw/1000) | 13.28 V | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
-| F446 | 1 | `36` | 5/5 | PID OBD $46 : Température d'air ambiant (°C, raw-40) | 14 °C | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
-| F449 | 1 | `25` | 4/5 | PID OBD $49 : Position pédale d'accélérateur D (%, raw/2.55) | 14.5 % | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F44A | 1 | `25` | 4/5 | PID OBD $4A : Position pédale d'accélérateur E (%, raw/2.55) | 14.5 % | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F451 | 1 | `08` | 4/5 | PID OBD $51 : Type d'énergie (8 = électrique) |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F45B | 1 | `99` | 5/5 | PID OBD $5B : Charge restante batterie hybride/VE (%, raw/2.55) | 60.0 % | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
 | F460 | 4 | `00000001` | 4/5 | PID OBD $60 : PIDs supportés 61-80 |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F461 | 1 | `7D` | 4/5 | PID OBD $61 : Couple demandé par le conducteur (%, raw-125) |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
+| F461 | 1 | `7D` | 4/5 | PID OBD $61 : Couple demandé par le conducteur (%, raw-125) |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; constant en roulage et dans toutes les positions du sélecteur (19/12/2026) : présent mais non alimenté |
 | F465 | 2 | `1800` | 4/5 | PID OBD $65 : Entrées/sorties auxiliaires |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F480 | 4 | `00000040` | 4/5 | PID OBD $80 : PIDs supportés 81-A0 |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F49A | 6 | `0E0059600000` | 5/5 | PID OBD $9A : Données système hybride/VE (tension HT = octets 3-4 / 64) | tension HT = 357.5 V | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
 | F4A0 | 4 | `00000000` | 4/5 | PID OBD $A0 : PIDs supportés A1-C0 |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F4A4 | 4 | `01000000` | 4/5 | PID OBD $A4 : Rapport de transmission engagé |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
-| F4A6 | 4 | `0000C8A3` | 5/5 | PID OBD $A6 : Odomètre (km, raw/10) | 5136.3 km | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; valeur cohérente avec les autres calculateurs |
+| F4A4 | 4 | `01000000` | 4/5 | PID OBD $A4 : Rapport de transmission engagé |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 ; constant en roulage et dans toutes les positions du sélecteur (19/12/2026) : présent mais non alimenté |
 | F4C0 | 4 | `00000000` | 4/5 | PID OBD $C0 : PIDs supportés C1-E0 |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F4E0 | 4 | `00000000` | 4/5 | PID OBD $E0 : PIDs supportés E1-FF |  | Miroir UDS (22 F4xx) des PIDs SAE J1979 |
 | F802 | 17 | `(masqué : VIN)` | 4/5 | InfoType OBD $02 : VIN | (masqué) | Miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
@@ -51,42 +106,56 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | F80F | 17 | `00000000000000484D4C4754…` | 4/5 | InfoType OBD $0F : Numéro d'homologation |  | Miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 | F810 | 1 | `01` | 4/5 | InfoType OBD $10 : Identification du protocole |  | Miroir UDS (22 F8xx) des InfoTypes SAE J1979 (service 09) |
 
-## Signification probable (72)
+## Signification probable (115)
 
 | DID | Oct. | Valeur brute | Indice | Signification | Décodage et valeur lue | Source ou raison |
 |---|---|---|---|---|---|---|
-| 015A | 4 | `FF830CE6` | 4/5 | Temps absolu depuis la 1re mise sous tension (min) | raw-0xFF800000 = 199910 min | Même DID sur l'onduleur avec 206 min de plus, soit l'écart entre les deux scans ; cohérent avec DADB 229261 |
-| 015B | 4 | `80B705ED` | 4/5 | Temps absolu depuis la 1re mise sous tension (s) | raw-0x80000000 = 11994605 s | S'incrémente de 1 par seconde entre deux lectures ; même DID sur l'onduleur avec l'écart de temps attendu ; varie entre deux lectures |
+| 0330 | 1 | `10` | 4/5 | Champ de bits : frein de parking et marche arrière | bit 16 = frein de parking serré, bit 2 = R | Relevés Car Scanner du 19/12/2026 : suit 220296 et 220215 |
+| 3061 | 4 | `80000411` | 4/5 | Énergie chargée cumulée (kWh) ? | raw-0x80000000 = 1041 | 1041 pour 1043,6 kWh lus sur le BMS (229243) ; +2 pendant la charge rapide de 2,5 kWh et +1 ensuite en charge alternative (19/12/2026) ; recoupe DADB 229243 |
 | 3063 | 40 | `00030C7B0003095A000303BB…` | 4/5 | Historique des 10 dernières charges : heure de début (min, temps absolu) | 10 x 4 octets : [199803, 199002, 197563, 196123, 194756]… | Suite de temps absolus décroissants ; fin - début = durée lue en 3064 |
 | 3064 | 20 | `000B009D000D00C1005F0027…` | 4/5 | Historique des 10 dernières charges : durée (min) | 10 x 2 octets : [11, 157, 13, 193, 95, 39, 37, 31, 295, 19] | Égal à 3070 - 3063 pour chaque entrée vérifiée |
 | 306E | 40 | `8000141080001410800013E3…` | 4/5 | Historique des 10 dernières charges : kilométrage (km) | 10 x 4 octets, raw-0x80000000 : [5136, 5136, 5091, 5091, 4950]… | Première entrée 5136 km = odomètre actuel |
 | 3070 | 40 | `00030C86000309F7000303C8…` | 4/5 | Historique des 10 dernières charges : heure de fin (min, temps absolu) | 10 x 4 octets : [199814, 199159, 197576, 196316, 194851]… | Fin - début = durée lue en 3064 (11 et 157 min pour les deux dernières) |
+| 502E | 1 | `3C` | 4/5 | Consigne de SOC de fin de charge (%) | raw = 60 % | 60 = limite de charge réglée par le propriétaire (confirmé), et SOC de fin des 4 dernières charges ; 60 sur tous les relevés du 19/12/2026, le tableau de bord annonçant une limite à 60 % |
 | F010 | 16 | `202020202020202020202020…` | 4/5 | Fingerprint (empreinte de programmation) |  | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F011 | 10 | `52424F53434845564333` | 4/5 | IndexSrvData (nom de la base diag du calculateur) | RBOSCHEVC3 | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F012 | 10 | `32333744333232393052` | 4/5 | Numéro de logiciel constructeur (Ref C) | 237D32290R | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| F0D0 | 3 | `001410` | 4/5 | Kilométrage véhicule (km) | raw = 5136 km | 5136 km = odomètre (BMS 22925F : 5136,31 km). OBDb/Renault nomme ce DID « distance à l'apparition du défaut » |
 | F0D1 | 1 | `00` | 4/5 | Nombre de cycles (compteur lié aux défauts) | 00 | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A0 | 1 | `21` | 4/5 | diagnosticVersion (version de diagnostic) | 21 | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A1 | 10 | `32333744343039373652` | 4/5 | Référence pièce (variante Nissan) | 237D40976R | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
 | F1A2 | 10 | `32333744333231303152` | 4/5 | Référence du fichier de configuration | 237D32101R | DID d'identification commun aux calculateurs Renault (nom CanZE Zoe Ph2) |
-| 0129 | 2 | `0530` | 3/5 | Tension réseau 12 V (V) | raw/100 = 13.28 V | 13,28 V, identique au PID OBD F442 (13,28 V) ; même DID sur l'onduleur |
-| 0159 | 2 | `0530` | 3/5 | Tension réseau 12 V, 2e mesure (V) | raw/100 = 13.28 V | Même valeur que 0129 ; même DID sur l'onduleur |
-| 02C1 | 2 | `0DFD` | 3/5 | Tension HT batterie (V) | raw/10 = 358.1 V | 358,1 V pour 356,5 à 358,7 V lus sur le BMS pendant le scan |
+| F817 | 16 | `000007D70000C89900000000…` | 4/5 | InfoType $17 : distances récente et cumulée (0,1 km) | [2007, 51353] → cumul 5135.3 km | Cumul 5135,3 km pour un odomètre à 5136,3 km ; le premier mot (0,1 km) avance comme l'odomètre : +8,1 et +18,6 km (19/12/2026) |
+| 0116 | 2 | `0100` | 3/5 | État de la chaîne de traction | 0 à 28 selon la phase de démarrage et de roulage, 256 ou 257 en charge | Relevés Car Scanner du 19/12/2026 : séquence 1, 0, 4, 8, 12, 26 au démarrage ; 257 dans les deux charges |
+| 012B | 2 | `0541` | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 | Relevés Car Scanner du 19/12/2026 : valeurs rondes : 13,48 au repos, 15,00 à 15,03 en charge, identiques à la sortie lue sur DADD 223004 |
+| 012D | 2 | `0541` | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 | Relevés Car Scanner du 19/12/2026 : valeurs rondes : 13,48 au repos, 15,00 à 15,03 en charge, identiques à la sortie lue sur DADD 223004 |
+| 012E | 2 | `0540` | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 | Relevés Car Scanner du 19/12/2026 : valeurs rondes : 13,48 au repos, 15,00 à 15,03 en charge, identiques à la sortie lue sur DADD 223004 |
+| 0138 | 2 | `0541` | 3/5 | Tension ou consigne du convertisseur 14 V (V) | raw/100 | Relevés Car Scanner du 19/12/2026 : valeurs rondes : 13,48 au repos, 15,00 à 15,03 en charge, identiques à la sortie lue sur DADD 223004 |
+| 0295 | 1 | `01` | 3/5 | Accélérateur relâché | 1 pied levé, 0 sinon | Relevés Car Scanner du 19/12/2026 : accord de 95 % avec la pédale au repos |
+| 02D2 | 1 | `00` | 3/5 | Feux de détresse allumés | 1 allumés, 0 éteints | Relevés Car Scanner du 19/12/2026 : deux occurrences, confirmées par le propriétaire |
+| 3011 | 1 | `80` | 3/5 | État de charge réel (%) | raw/2 | Relevés Car Scanner du 19/12/2026 : 63 quand le BMS donne 62,7 % (DADB 229001), 4 à 5 points au-dessus de l'état de charge affiché |
+| 3049 | 2 | `0000` | 3/5 | Courant de charge rapide (A) | raw | Relevés Car Scanner du 19/12/2026 : 65 à 79 en charge rapide, proche du courant batterie ; 0 en charge alternative |
+| 304B | 1 | `01` | 3/5 | Charge en cours | 1 en charge, 0 sinon | Relevés Car Scanner du 19/12/2026 : 1 pendant la charge rapide et la charge alternative, 0 sur tous les autres relevés |
+| 304E | 2 | `00E8` | 3/5 | Tension du secteur (V) | raw | Relevés Car Scanner du 19/12/2026 : 219 en charge alternative, 0 en charge rapide et hors charge ; le chargeur lit 218 à 223 V (DADD 225000) |
+| 3050 | 1 | `01` | 3/5 | Charge en cours | 1 en charge, 0 sinon | Relevés Car Scanner du 19/12/2026 : 1 pendant la charge rapide et la charge alternative, 0 sur tous les autres relevés |
+| 3058 | 1 | `01` | 3/5 | Charge en cours | 1 en charge, 0 sinon | Relevés Car Scanner du 19/12/2026 : 1 pendant la charge rapide et la charge alternative, 0 sur tous les autres relevés |
+| 305A | 1 | `01` | 3/5 | Type de charge | 0 hors charge, 1 alternatif, 2 continu | Relevés Car Scanner du 19/12/2026 : une charge de chaque type observée |
 | 3065 | 10 | `3B2B3B272F5F4A0E2121` | 3/5 | Historique des 10 dernières charges : SOC au début (%) | 10 x 1 octet : [59, 43, 59, 39, 47, 95, 74, 14, 33, 33] | Valeurs 14 à 95, inférieures à celles de 306D pour la même charge |
 | 306B | 20 | `000400040004000400160004…` | 3/5 | Historique des 10 dernières charges : puissance maximale (kW) | 10 x 2 octets : [4, 4, 4, 4, 22, 4, 105, 106, 0, 0] | 4 et 22 kW en AC, 105 et 106 kW sur deux charges, soit le maximum DC annoncé de la voiture (100 kW) |
 | 306C | 20 | `000400040004000400160004…` | 3/5 | Historique des 10 dernières charges : puissance moyenne (kW) | 10 x 2 octets : [4, 4, 4, 4, 22, 4, 29, 92, 0, 0] | Égale à 306B en AC, inférieure sur les deux charges rapides (29 et 92 kW pour 105 et 106 kW) |
 | 306D | 10 | `3C3C3C3C4F64624F1721` | 3/5 | Historique des 10 dernières charges : SOC à la fin (%) | 10 x 1 octet : [60, 60, 60, 60, 79, 100, 98, 79, 23, 33] | Valeurs 60, 79, 98, 100 ; les 4 dernières charges s'arrêtent à 60 % |
+| 3076 | 1 | `01` | 3/5 | Charge en cours | 1 en charge, 0 sinon | Relevés Car Scanner du 19/12/2026 : 1 pendant la charge rapide et la charge alternative, 0 sur tous les autres relevés |
+| 3083 | 1 | `01` | 3/5 | Charge en cours | 1 en charge, 0 sinon | Relevés Car Scanner du 19/12/2026 : 1 pendant la charge rapide et la charge alternative, 0 sur tous les autres relevés |
+| 3089 | 1 | `01` | 3/5 | Charge en cours | 1 en charge, 0 sinon | Relevés Car Scanner du 19/12/2026 : 1 pendant la charge rapide et la charge alternative, 0 sur tous les autres relevés |
 | 5003 | 40 | `00030C2B00030BD80003095A…` | 3/5 | Historique (10 entrées) : temps absolu (min), évènement de charge ou de préconditionnement | 10 x 4 octets : [199723, 199640, 199002, 198915]… | Valeurs proches du temps absolu courant |
 | 5004 | 40 | `00030C2B0000000000000000…` | 3/5 | Historique (10 entrées) : temps absolu (min) | 10 x 4 octets : [199723, 0, 0, 0]… | Première entrée identique à 5003 |
-| 502E | 1 | `3C` | 3/5 | Consigne de SOC de fin de charge (%) | raw = 60 % | 60 = limite de charge réglée par le propriétaire (confirmé), et SOC de fin des 4 dernières charges |
+| 5023 | 2 | `4E20` | 3/5 | Courant de charge rapide (A) | (raw-20000)/10 | Relevés Car Scanner du 19/12/2026 : 71 à 80 A en charge rapide, suit 223049 ; 0 en charge alternative |
+| E177 | 1 | `01` | 3/5 | Charge en cours | 1 en charge, 0 sinon | Relevés Car Scanner du 19/12/2026 : 1 pendant la charge rapide et la charge alternative, 0 sur tous les autres relevés |
 | F013 | 10 | `20202020202020202020` | 3/5 | Secondary Operational Reference |  | Même DID nommé dans CanZE (ABS-VDC) |
 | F0A5 | 1 | `00` | 3/5 | FOTA cancel counter | 00 | Même DID nommé dans CanZE (LBC2) |
-| F0D3 | 3 | `030D16` | 3/5 | Display_Temperature | 030D16 | Même DID nommé dans CanZE (MIU) |
 | F4B2 | 1 | `FF` | 3/5 | PID OBD $B2 (SAE J1979DA, contenu non décodé) |  | Plage F4xx = miroir des PIDs OBD ; PID absent de ma table de référence |
 | F4B3 | 19 | `010000000000000000000000…` | 3/5 | PID OBD $B3 (SAE J1979DA, contenu non décodé) |  | Plage F4xx = miroir des PIDs OBD ; PID absent de ma table de référence |
 | F4BE | 10 | `01FAFAFFFFFFFFFFFFFF` | 3/5 | PID OBD $BE (SAE J1979DA, contenu non décodé) |  | Plage F4xx = miroir des PIDs OBD ; PID absent de ma table de référence |
 | F816 | 32 | `000002160000021600000000…` | 3/5 | InfoType OBD $16 (compteurs d'usage SAE J1979-2, non décodé) |  | Plage F8xx = miroir des InfoTypes OBD |
-| F817 | 16 | `000007D70000C89900000000…` | 3/5 | InfoType $17 : distances récente et cumulée (0,1 km) | [2007, 51353] → cumul 5135.3 km | Cumul 5135,3 km pour un odomètre à 5136,3 km |
 | F819 | 24 | `000069630008A6C600002C62…` | 3/5 | InfoType OBD $19 (compteurs d'usage SAE J1979-2, non décodé) |  | Plage F8xx = miroir des InfoTypes OBD |
 | F81C | 24 | `000000000000000000000000…` | 3/5 | InfoType OBD $1C (compteurs d'usage SAE J1979-2, non décodé) |  | Plage F8xx = miroir des InfoTypes OBD |
 | F81D | 32 | `00000000FFFFFFFF00001ED1…` | 3/5 | InfoType OBD $1D (compteurs d'usage SAE J1979-2, non décodé) |  | Plage F8xx = miroir des InfoTypes OBD |
@@ -96,46 +165,73 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | F8A5 | 1 | `08` | 3/5 | InfoType OBD $A5 (compteurs d'usage SAE J1979-2, non décodé) |  | Plage F8xx = miroir des InfoTypes OBD |
 | F8A6 | 2 | `0686` | 3/5 | InfoType OBD $A6 (compteurs d'usage SAE J1979-2, non décodé) |  | Plage F8xx = miroir des InfoTypes OBD |
 | F8A7 | 2 | `0004` | 3/5 | InfoType OBD $A7 (compteurs d'usage SAE J1979-2, non décodé) |  | Plage F8xx = miroir des InfoTypes OBD |
-| 012B | 2 | `0541` | 2/5 | Tension réseau 12 V (V) | raw/100 = 13.45 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 012D | 2 | `0541` | 2/5 | Tension réseau 12 V (V) | raw/100 = 13.45 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 012E | 2 | `0540` | 2/5 | Tension réseau 12 V (V) | raw/100 = 13.44 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 0138 | 2 | `0541` | 2/5 | Tension réseau 12 V (V) | raw/100 = 13.45 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 015D | 2 | `051F` | 2/5 | Tension réseau 12 V (V) | raw/100 = 13.11 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| 0196 | 2 | `3953` | 2/5 | Tension réseau 12 V (V) | raw/1000 = 14.675 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 0186 | 1 | `06` | 2/5 | Climatisation demandée ? | 6 active, 1 coupée | Relevés Car Scanner du 19/12/2026 : suit la coupure et la remise annoncées sur un relevé |
+| 018F | 1 | `07` | 2/5 | Climatisation demandée ? | 6 active, 1 coupée | Relevés Car Scanner du 19/12/2026 : suit la coupure et la remise annoncées sur un relevé |
+| 019F | 2 | `2800` | 2/5 | Accélération longitudinale ? | raw, centré vers 10 240 | Relevés Car Scanner du 19/12/2026 : corrélation de 0,86 avec l'accélération du calculateur de frein |
 | 01D3 | 40 | `FF801411FF801411FF8013E4…` | 2/5 | Table de kilométrages (km) | 10 x 4 octets, raw-0xFF800000 : [5137, 5137, 5092, 5092]… | 5137 pour un odomètre à 5136,3 km |
-| 02BE | 2 | `0185` | 2/5 | Tension cellule mini (V) | raw/100 = 3.89 V | 3,88 V ; BMS : mini 3,878 V ; varie entre deux lectures |
-| 02BF | 2 | `0186` | 2/5 | Tension cellule maxi (V) | raw/100 = 3.9 V | 3,90 V ; BMS : maxi 3,889 V |
-| 3061 | 4 | `80000411` | 2/5 | Énergie chargée cumulée (kWh) ? | raw-0x80000000 = 1041 | 1041 pour 1043,6 kWh lus sur le BMS (229243) |
+| 032F | 1 | `11` | 2/5 | Champ de bits : frein et sélecteur | raw | Relevés Car Scanner du 19/12/2026 : valeurs 1, 5, 16, 17, 20, 21 selon frein de parking et sélecteur |
+| 0401 | 1 | `0A` | 2/5 | Climatisation en fonctionnement ? | 40 active, 10 coupée | Relevés Car Scanner du 19/12/2026 : suit la coupure et la remise annoncées, et le contact |
 | 3068 | 10 | `373A393A37494C3E4344` | 2/5 | Historique des 10 dernières charges : température (°C), début ou batterie | 10 x 1 octet, raw-40 : [15, 18, 17, 18, 15, 33, 36, 22, 27, 28] | Plage 15 à 36 °C après retrait de 40 |
 | 3069 | 10 | `383A353B2E3D3B4C2828` | 2/5 | Historique des 10 dernières charges : température (°C), fin ou prise | 10 x 1 octet, raw-40 : [16, 18, 13, 19, 6, 21, 19, 36, 0, 0] | Plage 6 à 36 °C ; 0x28 (0 °C) sur les entrées vides |
-| E179 | 2 | `38DF` | 2/5 | Tension réseau 12 V (V) | raw/1000 = 14.559 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| E17C | 2 | `38EC` | 2/5 | Tension réseau 12 V (V) | raw/1000 = 14.572 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
-| E17E | 2 | `38E5` | 2/5 | Tension réseau 12 V (V) | raw/1000 = 14.565 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve ; varie entre deux lectures |
+| 3072 | 1 | `F2` | 2/5 | Climatisation en fonctionnement ? | 245 active, 25 coupée | Relevés Car Scanner du 19/12/2026 : suit 220401 |
+| 3185 | 1 | `02` | 2/5 | Type de charge, autre codage | 2 alternatif, 1 continu, 0 ou 4 hors charge | Relevés Car Scanner du 19/12/2026 : une charge de chaque type observée |
+| 5029 | 2 | `0000` | 2/5 | Consigne ou limite de courant de charge rapide (A) | raw/10 | Relevés Car Scanner du 19/12/2026 : 210 puis 60 à 70 en charge rapide ; 0 en charge alternative |
+| 502D | 2 | `004A` | 2/5 | Grandeur de courant de charge | raw/10 ? | Relevés Car Scanner du 19/12/2026 : environ 60 en charge rapide, 7 en charge alternative alors que la batterie reçoit 9,1 A : échelle non comprise |
+| E10F | 2 | `0010` | 2/5 | État lié au contact | 18 et 6 au repos, 16 et 5 contact mis | Relevés Car Scanner du 19/12/2026 : reviennent au repos 30 s après la coupure du contact |
+| E138 | 1 | `05` | 2/5 | État lié au contact | 18 et 6 au repos, 16 et 5 contact mis | Relevés Car Scanner du 19/12/2026 : reviennent au repos 30 s après la coupure du contact |
+| E157 | 2 | `251B` | 2/5 | Climatisation en fonctionnement ? | 9 599 active, 999 coupée | Relevés Car Scanner du 19/12/2026 : suit 220401 |
 | F4B7 | 7 | `37373938FF3B00` | 2/5 | PID OBD $B7 : températures (°C) ? | raw-40 par octet : [15, 15, 17, 16, 19, -40] | Octets 0x37 à 0x3B, soit 15 à 19 °C |
-| 01B9 | 1 | `3C` | 1/5 | Température (°C) | raw-40 = 20 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 012F | 1 | `04` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 01A1 | 2 | `1220` | 1/5 | Suit la tension du pack | raw | Relevés Car Scanner du 19/12/2026 : corrélation de 0,975 avec 2202C1, échelle non comprise |
+| 0265 | 1 | `01` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
 | 0324 | 1 | `35` | 1/5 | Température (°C) | raw-40 = 13 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 032D | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 032E | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 03E2 | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 03E3 | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 03E4 | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 03E7 | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 03FA | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 0408 | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 10D4 | 2 | `0DAC` | 1/5 | Seuil ou consigne lié au roulage | raw | Relevés Car Scanner du 19/12/2026 : 3 000 à l'arrêt, 8 000 en roulage, 3 500 en charge |
+| 1153 | 2 | `124F` | 1/5 | Suit la tension du pack | raw | Relevés Car Scanner du 19/12/2026 : corrélation de 0,975 avec 2202C1, échelle non comprise |
 | 304C | 1 | `38` | 1/5 | Température (°C) | raw-40 = 16 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 3052 | 1 | `01` | 1/5 | Grandeur du côté alternatif de la charge | raw | Relevés Car Scanner du 19/12/2026 : 15, 3, 26 et 4 en charge alternative ; 223052 ne vaut pas le courant de 16,0 A lu sur le chargeur |
+| 3053 | 1 | `03` | 1/5 | Grandeur du côté alternatif de la charge | raw | Relevés Car Scanner du 19/12/2026 : 15, 3, 26 et 4 en charge alternative ; 223052 ne vaut pas le courant de 16,0 A lu sur le chargeur |
+| 3055 | 1 | `1A` | 1/5 | Grandeur du côté alternatif de la charge | raw | Relevés Car Scanner du 19/12/2026 : 15, 3, 26 et 4 en charge alternative ; 223052 ne vaut pas le courant de 16,0 A lu sur le chargeur |
+| 3056 | 1 | `05` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : valeur non nulle pendant les deux charges, non interprétée |
 | 306A | 10 | `28282828282828282828` | 1/5 | Historique des 10 dernières charges : température (°C), autre capteur | 10 x 1 octet, raw-40 : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | Tout à 0x28, valeur de repos des tables voisines |
+| 3075 | 2 | `AAA9` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : valeur non nulle pendant les deux charges, non interprétée |
+| 3087 | 1 | `01` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 308B | 1 | `00` | 1/5 | État propre à la charge alternative ou au contact coupé | raw | Relevés Car Scanner du 19/12/2026 : change en charge alternative contact coupé seulement ; à départager par un relevé contact coupé sans charge |
+| 308C | 1 | `23` | 1/5 | Seuil ou consigne lié au roulage | raw | Relevés Car Scanner du 19/12/2026 : 30 à l'arrêt, 80 en roulage, 35 en charge |
 | 3093 | 1 | `38` | 1/5 | Température (°C) | raw-40 = 16 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 30A2 | 1 | `02` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : valeur non nulle pendant les deux charges, non interprétée |
+| 30A3 | 1 | `04` | 1/5 | Grandeur du côté alternatif de la charge | raw | Relevés Car Scanner du 19/12/2026 : 15, 3, 26 et 4 en charge alternative ; 223052 ne vaut pas le courant de 16,0 A lu sur le chargeur |
 | 30B3 | 1 | `39` | 1/5 | Température (°C) | raw-40 = 17 °C | Groupe 30B3 à 30B6, 15 à 18 °C |
 | 30B4 | 1 | `37` | 1/5 | Température (°C) | raw-40 = 15 °C | Groupe 30B3 à 30B6, 15 à 18 °C |
 | 30B6 | 1 | `3A` | 1/5 | Température (°C) | raw-40 = 18 °C | Groupe 30B3 à 30B6, 15 à 18 °C |
-| 30D3 | 2 | `005C` | 1/5 | Nombre de cellules en série ? | raw = 92 | 92, soit le nombre de cellules vues par le BMS |
+| 30BC | 1 | `23` | 1/5 | Seuil ou consigne lié au roulage | raw | Relevés Car Scanner du 19/12/2026 : 30 à l'arrêt, 80 en roulage, 35 en charge |
 | 3145 | 1 | `3A` | 1/5 | Température (°C) | raw-40 = 18 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 31D6 | 4 | `8026F4A8` | 1/5 | Compteur lié à la charge ? | raw | Relevés Car Scanner du 19/12/2026 : avance pendant la charge rapide seulement |
 | 501E | 1 | `38` | 1/5 | Température (°C) | raw-40 = 16 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 501F | 1 | `38` | 1/5 | Température (°C) | raw-40 = 16 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 5025 | 1 | `39` | 1/5 | Température (°C) | raw-40 = 17 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 5026 | 1 | `39` | 1/5 | Température (°C) | raw-40 = 17 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
 | 5027 | 1 | `39` | 1/5 | Température (°C) | raw-40 = 17 | Valeur dans la plage plausible de cette grandeur au moment du scan, sans autre preuve |
+| 5028 | 2 | `0000` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : non nulle en charge seulement, non interprétée |
+| 502C | 2 | `0007` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : non nulle en charge seulement, non interprétée |
+| E10D | 2 | `0DAB` | 1/5 | Seuil ou consigne lié au roulage | raw | Relevés Car Scanner du 19/12/2026 : 3 000 à l'arrêt, 8 000 en roulage, 3 500 en charge |
+| E141 | 4 | `00004E20` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : valeur non nulle pendant les deux charges, non interprétée |
+| E149 | 2 | `2710` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : valeur non nulle pendant les deux charges, non interprétée |
+| E187 | 2 | `0A6F` | 1/5 | Grandeur liée à la charge | raw | Relevés Car Scanner du 19/12/2026 : valeur non nulle pendant les deux charges, non interprétée |
 
-## Inconnus (928)
+## Inconnus (830)
 
 | DID | Oct. | Valeur brute | Remarque |
 |---|---|---|---|
-| 0106 | 1 | `00` | tout à zéro |
 | 0107 | 1 | `0F` |  |
 | 0108 | 1 | `0F` |  |
-| 0116 | 2 | `0100` |  |
 | 0117 | 1 | `00` | tout à zéro |
 | 0118 | 4 | `C0001674` |  |
 | 0119 | 4 | `C0026F82` |  |
@@ -144,8 +240,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 011C | 4 | `C00034B2` |  |
 | 011D | 4 | `C0045364` |  |
 | 012A | 1 | `00` | tout à zéro |
-| 012C | 1 | `01` |  |
-| 012F | 1 | `04` |  |
 | 0130 | 2 | `04B0` |  |
 | 0131 | 1 | `00` | tout à zéro |
 | 0132 | 1 | `00` | tout à zéro |
@@ -160,6 +254,7 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 0155 | 2 | `0000` | tout à zéro |
 | 0158 | 1 | `03` |  |
 | 015C | 2 | `0B91` |  |
+| 015D | 2 | `051F` | constant à 1 311 dans toutes les situations le 19/12/2026 : pas une mesure du réseau 12 V |
 | 015E | 2 | `0CC4` |  |
 | 015F | 2 | `0CC4` |  |
 | 016F | 4 | `FFFDB914` |  |
@@ -170,14 +265,12 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 017A | 1 | `00` | tout à zéro |
 | 017B | 1 | `00` | tout à zéro |
 | 017C | 1 | `00` | tout à zéro |
-| 017D | 4 | `F84831F2` |  |
 | 017E | 1 | `0A` |  |
 | 0181 | 1 | `01` |  |
 | 0182 | 1 | `00` | tout à zéro |
 | 0183 | 1 | `00` | tout à zéro |
 | 0184 | 1 | `00` | tout à zéro |
 | 0185 | 1 | `00` | tout à zéro |
-| 0186 | 1 | `06` |  |
 | 0187 | 1 | `00` | tout à zéro |
 | 0189 | 2 | `0094` |  |
 | 018A | 4 | `FF800000` |  |
@@ -185,23 +278,19 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 018C | 2 | `0000` | tout à zéro |
 | 018D | 2 | `002A` |  |
 | 018E | 2 | `FFFF` | tout à 0xFF |
-| 018F | 1 | `07` |  |
 | 0190 | 1 | `00` | tout à zéro |
 | 0191 | 1 | `01` |  |
 | 0192 | 1 | `01` |  |
-| 0193 | 1 | `00` | tout à zéro |
 | 0194 | 1 | `00` | tout à zéro |
 | 0195 | 1 | `02` |  |
+| 0196 | 2 | `3953` | 13 588 au repos, jusqu'à 16 713 en roulage le 19/12/2026 : pas la tension du réseau 12 V |
 | 0197 | 2 | `2800` |  |
 | 0198 | 2 | `8000` |  |
 | 0199 | 2 | `8000` |  |
 | 019A | 2 | `0FA0` |  |
 | 019B | 2 | `0000` | tout à zéro |
 | 019C | 2 | `2800` |  |
-| 019D | 2 | `7FFF` | varie entre deux lectures |
 | 019E | 2 | `0000` | tout à zéro |
-| 019F | 2 | `2800` | varie entre deux lectures |
-| 01A1 | 2 | `1220` |  |
 | 01A2 | 4 | `FF800001` |  |
 | 01A3 | 1 | `1C` |  |
 | 01A4 | 1 | `01` |  |
@@ -225,7 +314,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 01B6 | 1 | `00` | tout à zéro |
 | 01B7 | 2 | `0000` | tout à zéro |
 | 01B8 | 2 | `0000` | tout à zéro |
-| 01BA | 1 | `00` | tout à zéro |
 | 01BE | 2 | `0400` |  |
 | 01BF | 2 | `8000` |  |
 | 01C2 | 1 | `00` | tout à zéro |
@@ -261,28 +349,19 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 01E5 | 4 | `80051400` |  |
 | 01E6 | 4 | `80817580` |  |
 | 01E7 | 10 | `00000000000000000000` | tout à zéro |
-| 01E8 | 1 | `01` |  |
 | 01E9 | 1 | `00` | tout à zéro |
 | 01EA | 2 | `6338` |  |
-| 01EB | 2 | `02D8` | varie entre deux lectures |
-| 01EC | 2 | `016D` |  |
 | 01ED | 2 | `5DC0` |  |
 | 01EE | 1 | `00` | tout à zéro |
 | 01EF | 1 | `03` |  |
-| 01F0 | 2 | `0000` | tout à zéro |
-| 01F3 | 1 | `00` | tout à zéro |
 | 01F5 | 2 | `0000` | tout à zéro |
 | 01FA | 1 | `00` | tout à zéro |
 | 01FB | 1 | `00` | tout à zéro |
 | 0204 | 1 | `03` |  |
 | 0205 | 1 | `00` | tout à zéro |
 | 020C | 1 | `00` | tout à zéro |
-| 020D | 1 | `03` |  |
-| 020F | 1 | `02` |  |
 | 0210 | 1 | `00` | tout à zéro |
-| 0215 | 1 | `03` |  |
 | 0217 | 1 | `00` | tout à zéro |
-| 0219 | 1 | `00` | tout à zéro |
 | 021B | 1 | `00` | tout à zéro |
 | 021C | 2 | `0000` | tout à zéro |
 | 021D | 2 | `0000` | tout à zéro |
@@ -300,7 +379,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 0247 | 2 | `0000` | tout à zéro |
 | 0249 | 2 | `0000` | tout à zéro |
 | 024A | 2 | `0000` | tout à zéro |
-| 0256 | 1 | `55` |  |
 | 0257 | 4 | `00000000` | tout à zéro |
 | 0258 | 2 | `4650` |  |
 | 0259 | 1 | `41` |  |
@@ -310,16 +388,12 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 0261 | 1 | `19` |  |
 | 0262 | 4 | `FFFFFFFF` | tout à 0xFF |
 | 0264 | 1 | `02` |  |
-| 0265 | 1 | `01` |  |
 | 0266 | 1 | `00` | tout à zéro |
 | 0267 | 2 | `0000` | tout à zéro |
 | 0269 | 4 | `3FFFF540` |  |
-| 026A | 1 | `01` |  |
-| 026B | 1 | `00` | tout à zéro |
 | 026C | 2 | `4E20` |  |
 | 026D | 1 | `01` |  |
 | 026E | 2 | `0000` | tout à zéro |
-| 026F | 2 | `9A92` |  |
 | 0270 | 2 | `0000` | tout à zéro |
 | 0271 | 1 | `01` |  |
 | 0272 | 1 | `03` |  |
@@ -345,8 +419,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 0291 | 1 | `00` | tout à zéro |
 | 0292 | 1 | `64` |  |
 | 0293 | 1 | `64` |  |
-| 0295 | 1 | `01` |  |
-| 0296 | 1 | `01` |  |
 | 0299 | 1 | `00` | tout à zéro |
 | 029D | 2 | `02D7` |  |
 | 029E | 2 | `02D7` |  |
@@ -364,7 +436,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 02C2 | 1 | `00` | tout à zéro |
 | 02C3 | 1 | `01` |  |
 | 02C4 | 1 | `06` |  |
-| 02C5 | 1 | `01` |  |
 | 02C6 | 1 | `00` | tout à zéro |
 | 02C7 | 1 | `64` |  |
 | 02C8 | 1 | `64` |  |
@@ -373,13 +444,11 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 02CD | 1 | `00` | tout à zéro |
 | 02CE | 1 | `FE` |  |
 | 02CF | 1 | `00` | tout à zéro |
-| 02D2 | 1 | `00` | tout à zéro |
 | 02D3 | 1 | `03` |  |
 | 02D4 | 1 | `01` |  |
 | 02D5 | 1 | `00` | tout à zéro |
 | 0317 | 1 | `01` |  |
 | 0318 | 1 | `01` |  |
-| 0319 | 1 | `01` |  |
 | 031A | 1 | `03` |  |
 | 031E | 1 | `00` | tout à zéro |
 | 0323 | 2 | `1F72` |  |
@@ -391,10 +460,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 032A | 2 | `0000` | tout à zéro |
 | 032B | 2 | `0000` | tout à zéro |
 | 032C | 1 | `00` | tout à zéro |
-| 032D | 1 | `00` | tout à zéro |
-| 032E | 1 | `00` | tout à zéro |
-| 032F | 1 | `11` |  |
-| 0330 | 1 | `10` |  |
 | 0331 | 2 | `0000` | tout à zéro |
 | 0332 | 1 | `00` | tout à zéro |
 | 0333 | 2 | `0000` | tout à zéro |
@@ -408,7 +473,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 033B | 1 | `00` | tout à zéro |
 | 033C | 1 | `00` | tout à zéro |
 | 033D | 2 | `0000` | tout à zéro |
-| 033E | 1 | `00` | tout à zéro |
 | 033F | 1 | `00` | tout à zéro |
 | 0341 | 1 | `00` | tout à zéro |
 | 0342 | 1 | `00` | tout à zéro |
@@ -418,7 +482,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 0346 | 1 | `00` | tout à zéro |
 | 0347 | 1 | `00` | tout à zéro |
 | 0348 | 2 | `0000` | tout à zéro |
-| 0349 | 1 | `00` | tout à zéro |
 | 034C | 1 | `00` | tout à zéro |
 | 034D | 1 | `00` | tout à zéro |
 | 034F | 1 | `00` | tout à zéro |
@@ -471,7 +534,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 038D | 4 | `00000000` | tout à zéro |
 | 038E | 2 | `03EC` |  |
 | 038F | 2 | `0064` |  |
-| 0390 | 2 | `0000` | tout à zéro |
 | 0391 | 2 | `0040` |  |
 | 0392 | 1 | `00` | tout à zéro |
 | 0393 | 2 | `001D` |  |
@@ -494,12 +556,8 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 03DE | 84 | `80000000800039D880000000…` | table ou structure de 84 octets |
 | 03DF | 84 | `800000008000134980000000…` | table ou structure de 84 octets |
 | 03E1 | 1 | `00` | tout à zéro |
-| 03E2 | 1 | `00` | tout à zéro |
-| 03E3 | 1 | `00` | tout à zéro |
-| 03E4 | 1 | `00` | tout à zéro |
 | 03E5 | 1 | `00` | tout à zéro |
 | 03E6 | 1 | `00` | tout à zéro |
-| 03E7 | 1 | `00` | tout à zéro |
 | 03E8 | 1 | `00` | tout à zéro |
 | 03E9 | 1 | `00` | tout à zéro |
 | 03EA | 1 | `00` | tout à zéro |
@@ -513,25 +571,20 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 03F2 | 1 | `00` | tout à zéro |
 | 03F3 | 1 | `00` | tout à zéro |
 | 03F4 | 2 | `0000` | tout à zéro |
-| 03F5 | 1 | `01` |  |
 | 03F6 | 1 | `00` | tout à zéro |
-| 03F7 | 1 | `01` |  |
 | 03F8 | 1 | `00` | tout à zéro |
 | 03F9 | 1 | `00` | tout à zéro |
-| 03FA | 1 | `00` | tout à zéro |
 | 03FB | 1 | `00` | tout à zéro |
 | 03FC | 1 | `00` | tout à zéro |
 | 03FD | 1 | `00` | tout à zéro |
 | 03FE | 1 | `00` | tout à zéro |
 | 03FF | 1 | `00` | tout à zéro |
-| 0401 | 1 | `0A` |  |
 | 0402 | 1 | `00` | tout à zéro |
 | 0403 | 1 | `00` | tout à zéro |
 | 0404 | 1 | `00` | tout à zéro |
 | 0405 | 1 | `00` | tout à zéro |
 | 0406 | 1 | `00` | tout à zéro |
 | 0407 | 1 | `00` | tout à zéro |
-| 0408 | 1 | `00` | tout à zéro |
 | 0409 | 46 | `000000000000000000000000…` | table ou structure de 46 octets |
 | 040A | 1 | `00` | tout à zéro |
 | 040B | 1 | `03` |  |
@@ -543,7 +596,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 0419 | 28 | `800000008000000080003B6E…` | table ou structure de 28 octets |
 | 041B | 8 | `3F3F3F3F3F3F3F3F` |  |
 | 041C | 2 | `0000` | tout à zéro |
-| 0430 | 4 | `801FE3D7` |  |
 | 0431 | 2 | `0000` | tout à zéro |
 | 0432 | 4 | `8003EFC5` |  |
 | 0433 | 4 | `00000F70` |  |
@@ -565,9 +617,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 045F | 2 | `0240` |  |
 | 1086 | 1 | `00` | tout à zéro |
 | 1087 | 2 | `FFFF` | tout à 0xFF |
-| 10D4 | 2 | `0DAC` |  |
-| 1153 | 2 | `124F` | varie entre deux lectures |
-| 11C8 | 2 | `0000` | tout à zéro |
 | 11CD | 1 | `00` | tout à zéro |
 | 11F4 | 1 | `00` | tout à zéro |
 | 123F | 1 | `00` | tout à zéro |
@@ -577,7 +626,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 1246 | 4 | `80000000` |  |
 | 3006 | 1 | `00` | tout à zéro |
 | 3007 | 1 | `00` | tout à zéro |
-| 3011 | 1 | `80` |  |
 | 3031 | 1 | `00` | tout à zéro |
 | 303B | 1 | `01` |  |
 | 303C | 1 | `00` | tout à zéro |
@@ -588,24 +636,13 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 3045 | 1 | `00` | tout à zéro |
 | 3046 | 1 | `01` |  |
 | 3047 | 1 | `00` | tout à zéro |
-| 3048 | 2 | `0000` | tout à zéro |
-| 3049 | 2 | `0000` | tout à zéro |
 | 304A | 1 | `00` | tout à zéro |
-| 304B | 1 | `01` |  |
 | 304D | 1 | `01` |  |
-| 304E | 2 | `00E8` |  |
 | 304F | 1 | `00` | tout à zéro |
-| 3050 | 1 | `01` |  |
 | 3051 | 1 | `00` | tout à zéro |
-| 3052 | 1 | `01` |  |
-| 3053 | 1 | `03` |  |
 | 3054 | 1 | `07` |  |
-| 3055 | 1 | `1A` |  |
-| 3056 | 1 | `05` |  |
 | 3057 | 1 | `03` |  |
-| 3058 | 1 | `01` |  |
 | 3059 | 1 | `00` | tout à zéro |
-| 305A | 1 | `01` |  |
 | 305B | 1 | `00` | tout à zéro |
 | 305C | 1 | `01` |  |
 | 305D | 1 | `01` |  |
@@ -614,11 +651,8 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 3066 | 2 | `0000` | tout à zéro |
 | 306F | 10 | `00000000000000000000` | tout à zéro |
 | 3071 | 1 | `0F` |  |
-| 3072 | 1 | `F2` |  |
 | 3073 | 1 | `00` | tout à zéro |
 | 3074 | 1 | `7F` |  |
-| 3075 | 2 | `AAA9` |  |
-| 3076 | 1 | `01` |  |
 | 3077 | 1 | `00` | tout à zéro |
 | 3078 | 1 | `00` | tout à zéro |
 | 3079 | 1 | `00` | tout à zéro |
@@ -630,16 +664,11 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 307F | 1 | `00` | tout à zéro |
 | 3081 | 1 | `00` | tout à zéro |
 | 3082 | 1 | `00` | tout à zéro |
-| 3083 | 1 | `01` |  |
 | 3084 | 1 | `00` | tout à zéro |
 | 3085 | 1 | `00` | tout à zéro |
 | 3086 | 1 | `00` | tout à zéro |
-| 3087 | 1 | `01` |  |
 | 3088 | 1 | `00` | tout à zéro |
-| 3089 | 1 | `01` |  |
 | 308A | 1 | `00` | tout à zéro |
-| 308B | 1 | `00` | tout à zéro |
-| 308C | 1 | `23` |  |
 | 308D | 10 | `01010101010101080302` | table ou structure de 10 octets |
 | 308E | 1 | `00` | tout à zéro |
 | 308F | 2 | `0000` | tout à zéro |
@@ -652,13 +681,9 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 3098 | 1 | `01` |  |
 | 3099 | 1 | `00` | tout à zéro |
 | 309A | 2 | `0000` | tout à zéro |
-| 309B | 1 | `00` | tout à zéro |
-| 309C | 1 | `01` |  |
 | 309D | 1 | `12` |  |
 | 309E | 1 | `00` | tout à zéro |
 | 309F | 1 | `01` |  |
-| 30A2 | 1 | `02` |  |
-| 30A3 | 1 | `04` |  |
 | 30A4 | 1 | `01` |  |
 | 30A5 | 2 | `002C` |  |
 | 30AE | 1 | `00` | tout à zéro |
@@ -672,26 +697,20 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 30B9 | 1 | `01` |  |
 | 30BA | 1 | `41` |  |
 | 30BB | 2 | `0000` | tout à zéro |
-| 30BC | 1 | `23` |  |
 | 30BD | 16 | `800003E48000065580000674…` | table ou structure de 16 octets |
 | 30BE | 1 | `01` |  |
 | 30C4 | 10 | `01010101010102020000` | table ou structure de 10 octets |
-| 30C7 | 2 | `0000` | tout à zéro |
-| 30C8 | 2 | `0000` | tout à zéro |
 | 30CB | 1 | `01` |  |
 | 30CC | 1 | `01` |  |
-| 30CE | 2 | `0000` | tout à zéro |
 | 30CF | 2 | `000A` |  |
 | 30D0 | 2 | `000A` |  |
 | 30D1 | 1 | `00` | tout à zéro |
+| 30D3 | 2 | `005C` | 92 le 16/12, puis 96, 97 et 98 le 19/12/2026 : pas un nombre de cellules |
 | 30D4 | 2 | `0000` | tout à zéro |
 | 30D5 | 1 | `00` | tout à zéro |
 | 30D6 | 1 | `00` | tout à zéro |
 | 30DA | 2 | `0000` | tout à zéro |
-| 30DC | 2 | `FFF6` | varie entre deux lectures |
-| 30DF | 4 | `801FE647` |  |
 | 30E1 | 1 | `01` |  |
-| 30E2 | 4 | `801FE648` |  |
 | 30E3 | 1 | `00` | tout à zéro |
 | 30E4 | 1 | `00` | tout à zéro |
 | 30E5 | 1 | `00` | tout à zéro |
@@ -775,7 +794,7 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 3141 | 1 | `00` | tout à zéro |
 | 3142 | 2 | `0000` | tout à zéro |
 | 3144 | 1 | `00` | tout à zéro |
-| 3146 | 3 | `800000…` | réponse tronquée, à relire |
+| 3146 | 3 | `800000<TRUNC>` | réponse tronquée, à relire |
 | 3147 | 80 | `800000008000000080000000…` | table ou structure de 80 octets |
 | 3148 | 80 | `80017C798000000080000000…` | table ou structure de 80 octets |
 | 314A | 1 | `14` |  |
@@ -831,10 +850,7 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 3182 | 20 | `000000000000000000000000…` | tout à zéro |
 | 3183 | 5 | `0000000000` | tout à zéro |
 | 3184 | 5 | `0000000000` | tout à zéro |
-| 3185 | 1 | `02` |  |
 | 3186 | 1 | `14` |  |
-| 318A | 4 | `801FE9A1` |  |
-| 318B | 4 | `801FEB18` |  |
 | 3190 | 2 | `0000` | tout à zéro |
 | 3191 | 2 | `0000` | tout à zéro |
 | 3192 | 2 | `0000` | tout à zéro |
@@ -856,7 +872,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 31A3 | 4 | `80000000` |  |
 | 31A4 | 4 | `80040000` |  |
 | 31A5 | 4 | `00000000` | tout à zéro |
-| 31A7 | 1 | `01` |  |
 | 31A8 | 20 | `040000000000000000000000…` | table ou structure de 20 octets |
 | 31A9 | 20 | `140000000000000000000000…` | table ou structure de 20 octets |
 | 31AA | 5 | `0000000000` | tout à zéro |
@@ -871,7 +886,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 31D3 | 4 | `8B424A10` |  |
 | 31D4 | 4 | `9C70E700` |  |
 | 31D5 | 4 | `8777CBE8` |  |
-| 31D6 | 4 | `8026F4A8` |  |
 | 31D7 | 2 | `0000` | tout à zéro |
 | 31D8 | 2 | `024D` |  |
 | 31D9 | 4 | `80000114` |  |
@@ -883,7 +897,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 31F9 | 2 | `0000` | tout à zéro |
 | 3236 | 1 | `03` |  |
 | 3481 | 2 | `07FF` |  |
-| 5001 | 2 | `0000` | tout à zéro |
 | 5002 | 10 | `01010101010101010101` | table ou structure de 10 octets |
 | 5005 | 20 | `0001000400040004000B0004…` | table ou structure de 20 octets |
 | 5006 | 20 | `001D00320011003900190021…` | table ou structure de 20 octets |
@@ -910,38 +923,30 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | 501D | 1 | `00` | tout à zéro |
 | 5021 | 2 | `5AA0` |  |
 | 5022 | 2 | `019C` |  |
-| 5023 | 2 | `4E20` |  |
 | 5024 | 2 | `0000` | tout à zéro |
-| 5028 | 2 | `0000` | tout à zéro |
-| 5029 | 2 | `0000` | tout à zéro |
 | 502A | 2 | `0000` | tout à zéro |
 | 502B | 2 | `0000` | tout à zéro |
-| 502C | 2 | `0007` |  |
-| 502D | 2 | `004A` |  |
 | 5038 | 1 | `01` |  |
 | 506F | 1 | `01` |  |
 | 7028 | 1 | `01` |  |
 | 7029 | 1 | `00` | tout à zéro |
-| A147 | 3 | `000000…` | réponse tronquée, à relire, tout à zéro |
-| A148 | 3 | `000000…` | réponse tronquée, à relire, tout à zéro |
-| A149 | 3 | `000000…` | réponse tronquée, à relire, tout à zéro |
-| A14A | 3 | `000000…` | réponse tronquée, à relire, tout à zéro |
-| A152 | 3 | `000001…` | réponse tronquée, à relire |
-| A159 | 3 | `590001…` | réponse tronquée, à relire |
-| A163 | 3 | `630003…` | réponse tronquée, à relire |
-| A165 | 3 | `650001…` | réponse tronquée, à relire |
-| A167 | 3 | `670001…` | réponse tronquée, à relire |
-| A168 | 3 | `680001…` | réponse tronquée, à relire |
-| A16A | 3 | `000000…` | réponse tronquée, à relire, tout à zéro |
-| A16B | 3 | `6B0001…` | réponse tronquée, à relire |
+| A147 | 3 | `000000<TRUNC>` | réponse tronquée, à relire, tout à zéro |
+| A148 | 3 | `000000<TRUNC>` | réponse tronquée, à relire, tout à zéro |
+| A149 | 3 | `000000<TRUNC>` | réponse tronquée, à relire, tout à zéro |
+| A14A | 3 | `000000<TRUNC>` | réponse tronquée, à relire, tout à zéro |
+| A152 | 3 | `000001<TRUNC>` | réponse tronquée, à relire |
+| A159 | 3 | `590001<TRUNC>` | réponse tronquée, à relire |
+| A163 | 3 | `630003<TRUNC>` | réponse tronquée, à relire |
+| A165 | 3 | `650001<TRUNC>` | réponse tronquée, à relire |
+| A167 | 3 | `670001<TRUNC>` | réponse tronquée, à relire |
+| A168 | 3 | `680001<TRUNC>` | réponse tronquée, à relire |
+| A16A | 3 | `000000<TRUNC>` | réponse tronquée, à relire, tout à zéro |
+| A16B | 3 | `6B0001<TRUNC>` | réponse tronquée, à relire |
 | E107 | 4 | `0000001F` |  |
 | E108 | 2 | `0A14` |  |
 | E109 | 2 | `2710` |  |
 | E10A | 2 | `0298` |  |
-| E10B | 1 | `00` | tout à zéro |
-| E10D | 2 | `0DAB` |  |
 | E10E | 2 | `0000` | tout à zéro |
-| E10F | 2 | `0010` |  |
 | E110 | 1 | `00` | tout à zéro |
 | E111 | 2 | `0E10` |  |
 | E112 | 1 | `03` |  |
@@ -966,8 +971,7 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | E131 | 2 | `14FE` |  |
 | E132 | 2 | `1E89` |  |
 | E133 | 2 | `0B96` |  |
-| E137 | 3 | `100000…` | réponse tronquée, à relire |
-| E138 | 1 | `05` |  |
+| E137 | 3 | `100000<TRUNC>` | réponse tronquée, à relire |
 | E139 | 2 | `0000` | tout à zéro |
 | E13A | 1 | `01` |  |
 | E13B | 4 | `001232B8` | varie entre deux lectures |
@@ -976,7 +980,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | E13E | 2 | `5897` |  |
 | E13F | 2 | `5879` | varie entre deux lectures |
 | E140 | 2 | `5897` | varie entre deux lectures |
-| E141 | 4 | `00004E20` |  |
 | E142 | 2 | `3056` | varie entre deux lectures |
 | E143 | 2 | `5867` |  |
 | E144 | 2 | `5867` | varie entre deux lectures |
@@ -984,21 +987,19 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | E146 | 2 | `2000` |  |
 | E147 | 2 | `2710` |  |
 | E148 | 2 | `0000` | tout à zéro |
-| E149 | 2 | `2710` |  |
 | E14A | 1 | `00` | tout à zéro |
 | E14B | 2 | `0000` | tout à zéro |
 | E14C | 2 | `0000` | tout à zéro |
-| E14D | 1 | `01` |  |
+| E14D | 1 | `01` | 1 à l'arrêt et 0 en roulage sur un relevé, mais 85 % d'accord seulement avec la vitesse nulle (19/12/2026) |
 | E14E | 2 | `0000` | tout à zéro |
 | E14F | 2 | `0000` | tout à zéro |
-| E150 | 1 | `01` |  |
+| E150 | 1 | `01` | 1 à l'arrêt et 0 en roulage sur un relevé, mais 85 % d'accord seulement avec la vitesse nulle (19/12/2026) |
 | E151 | 2 | `0000` | tout à zéro |
 | E152 | 2 | `0000` | tout à zéro |
 | E153 | 2 | `0000` | tout à zéro |
 | E154 | 2 | `0000` | tout à zéro |
 | E155 | 2 | `0000` | tout à zéro |
 | E156 | 2 | `0000` | tout à zéro |
-| E157 | 2 | `251B` |  |
 | E158 | 2 | `0000` | tout à zéro |
 | E159 | 2 | `0000` | tout à zéro |
 | E15A | 4 | `00000000` | tout à zéro |
@@ -1015,7 +1016,6 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | E166 | 1 | `00` | tout à zéro |
 | E168 | 1 | `00` | tout à zéro |
 | E169 | 1 | `00` | tout à zéro |
-| E16A | 1 | `01` |  |
 | E16B | 1 | `01` |  |
 | E16C | 1 | `00` | tout à zéro |
 | E16D | 2 | `0000` | tout à zéro |
@@ -1026,13 +1026,14 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | E172 | 2 | `0000` | tout à zéro |
 | E173 | 2 | `0000` | tout à zéro |
 | E174 | 2 | `0000` | tout à zéro |
-| E175 | 2 | `0000` | tout à zéro |
 | E176 | 2 | `27C6` |  |
-| E177 | 1 | `01` |  |
 | E178 | 1 | `00` | tout à zéro |
+| E179 | 2 | `38DF` | vers 14 550 hors charge, 14 170 en charge alternative alors que le réseau 12 V monte le 19/12/2026 : pas sa tension |
 | E17A | 2 | `1D1D` | varie entre deux lectures |
 | E17B | 2 | `1D30` | varie entre deux lectures |
+| E17C | 2 | `38EC` | vers 14 550 hors charge, 14 170 en charge alternative alors que le réseau 12 V monte le 19/12/2026 : pas sa tension |
 | E17D | 2 | `1D2A` | varie entre deux lectures |
+| E17E | 2 | `38E5` | vers 14 550 hors charge, 14 170 en charge alternative alors que le réseau 12 V monte le 19/12/2026 : pas sa tension |
 | E180 | 2 | `0000` | tout à zéro |
 | E181 | 1 | `01` |  |
 | E182 | 1 | `00` | tout à zéro |
@@ -1040,13 +1041,12 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | E184 | 1 | `00` | tout à zéro |
 | E185 | 2 | `4050` | varie entre deux lectures |
 | E186 | 2 | `0000` | tout à zéro |
-| E187 | 2 | `0A6F` | varie entre deux lectures |
 | E18C | 36 | `000000000000000000000000…` | tout à zéro |
-| E18D | 3 | `000000…` | réponse tronquée, à relire, tout à zéro |
+| E18D | 3 | `000000<TRUNC>` | réponse tronquée, à relire, tout à zéro |
 | E18E | 192 | `000000000000000000000000…` | tout à zéro |
 | E18F | 104 | `000000000000000000000000…` | tout à zéro |
 | E190 | 36 | `000000000000000000000000…` | tout à zéro |
-| E191 | 3 | `000000…` | réponse tronquée, à relire, tout à zéro |
+| E191 | 3 | `000000<TRUNC>` | réponse tronquée, à relire, tout à zéro |
 | E192 | 192 | `000000000000000000000000…` | tout à zéro |
 | E193 | 104 | `000000000000000000000000…` | tout à zéro |
 | F054 | 6 | `000000000000` | tout à zéro |
@@ -1055,8 +1055,8 @@ Colonnes : l'indice va de 1 (piste) à 5 (certain) ; la valeur brute est la dern
 | F080 | 75 | `32333744333231303152002A…` | table ou structure de 75 octets |
 | F0AA | 6 | `FFFF00000000` |  |
 | F0AB | 6 | `03E700000000` |  |
-| FD00 | 3 | `673952…` | réponse tronquée, à relire |
+| FD00 | 3 | `673952<TRUNC>` | réponse tronquée, à relire |
 | FD01 | 256 | `(masqué : bloc opaque)` | bloc opaque (signature ou certificat ?) |
-| FD02 | 3 | `52B7BE…` | réponse tronquée, à relire |
-| FD03 | 3 | `83CFE7…` | réponse tronquée, à relire |
-| FD04 | 3 | `95EBD1…` | réponse tronquée, à relire |
+| FD02 | 3 | `52B7BE<TRUNC>` | réponse tronquée, à relire |
+| FD03 | 3 | `83CFE7<TRUNC>` | réponse tronquée, à relire |
+| FD04 | 3 | `95EBD1<TRUNC>` | réponse tronquée, à relire |

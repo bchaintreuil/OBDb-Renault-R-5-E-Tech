@@ -3,6 +3,14 @@
 Renault 5 E-Tech 2026, finition techno, batterie 52 kWh. Classement du scan
 bruteforce Pelican PID Detector du 16/12/2026 (`Scan OBD 29 bits.zip`).
 
+Mise à jour du 19/12/2026 : les lignes du superviseur (`DA`) et du chargeur
+(`DD`) intègrent les relevés en direct faits avec Car Scanner (roulage, états
+annoncés, charge rapide et charge alternative). Les attributions confirmées,
+corrigées ou retirées sont détaillées dans
+[../bilan-2026-12-19.md](../bilan-2026-12-19.md) ; la colonne « Source ou
+raison » de chaque ligne modifiée cite ces relevés. Les six autres
+calculateurs en sont restés au scan à l'arrêt du 16/12/2026.
+
 Ce document ne modifie pas `signalsets/v3/default.json`. Il sert à orienter la
 suite de l'investigation : quoi publier tel quel, quoi vérifier en roulage, quoi
 chercher.
@@ -16,13 +24,13 @@ Le service 21 est refusé partout (NRC 0x11, service non supporté).
 |---|---|---|---|---|---|---|---|---|
 | DB | BMS batterie de traction (LBC) | 428 | 306 | 6 | 16 | 11 | 89 | [ecu-db-bms-lbc.md](ecu-db-bms-lbc.md) |
 | DC | BMS secondaire, isolement (LBC2) | 93 | 56 | 6 | 7 | 1 | 23 | [ecu-dc-bms-lbc2.md](ecu-dc-bms-lbc2.md) |
-| DA | Superviseur VE (HEVC, Bosch) | 1 040 | 40 | 14 | 27 | 31 | 928 | [ecu-da-hevc.md](ecu-da-hevc.md) |
-| DD | Chargeur + DC/DC (BCCM, EVTECH) | 133 | 22 | 8 | 15 | 19 | 69 | [ecu-dd-chargeur-dcdc.md](ecu-dd-chargeur-dcdc.md) |
+| DA | Superviseur VE (HEVC, Bosch) | 1 040 | 95 | 15 | 40 | 60 | 830 | [ecu-da-hevc.md](ecu-da-hevc.md) |
+| DD | Chargeur + DC/DC (BCCM, EVTECH) | 133 | 30 | 9 | 12 | 31 | 51 | [ecu-dd-chargeur-dcdc.md](ecu-dd-chargeur-dcdc.md) |
 | DF | Onduleur / moteur (Vitesco) | 663 | 170 | 10 | 11 | 21 | 451 | [ecu-df-onduleur.md](ecu-df-onduleur.md) |
 | 2D | ABS / ESC (Continental MK C2) | 204 | 10 | 141 | 10 | 3 | 40 | [ecu-2d-abs-esc.md](ecu-2d-abs-esc.md) |
 | 98 | HVAC2, second calculateur thermique (Denso probable) | 82 | 15 | 8 | 1 | 15 | 43 | [ecu-98-hvac2.md](ecu-98-hvac2.md) |
 | D4 | Passerelle sécurisée (Bosch S-GW) | 118 | 15 | 10 | 2 | 2 | 89 | [ecu-d4-passerelle.md](ecu-d4-passerelle.md) |
-| | Total | 2 761 | 634 | 203 | 89 | 103 | 1 732 | [pids-29bits.csv](pids-29bits.csv) |
+| | Total | 2 761 | 697 | 205 | 99 | 144 | 1 616 | [pids-29bits.csv](pids-29bits.csv) |
 
 Sur l'onduleur, 135 des 170 identifiés sont des masques « DIDs supportés », sans
 valeur métier. Le fichier CSV reprend toutes les lignes pour tri et filtrage.
@@ -69,7 +77,7 @@ valeur métier. Le fichier CSV reprend toutes les lignes pour tri et filtrage.
 | SOC affiché (OBD) | `DADA 22F45B` ou mode 01 PID 5B | raw/2,55 % | 60,0 % | Identifié |
 | SOH | `DADB 229003` | raw/100 % | 99,87 % | Identifié |
 | Tension HT | `DADB 229005` | raw/10 V | 357,2 V | Identifié, formule du fork à corriger |
-| Courant HT | `DADB 229284` | -(raw signé)/1000 A | -0,5 à +7,8 A | Identifié, signe à confirmer |
+| Courant HT | `DADB 229284` | -(raw signé)/1000 A | -0,5 à +7,8 A | Identifié, signe confirmé en roulage et en charge |
 | Courant HT, autre mesure | `DADB 22900D` | (raw - 48000) x 0,025 A | 0,175 A | Identifié (CanZE) |
 | Énergie disponible | `DADB 2291C8` | raw/1000 kWh | 31,44 kWh | Identifié |
 | Puissance de charge max admise | `DADB 229018` | raw/100 kW | 43,48 kW | Identifié (CanZE) |
@@ -82,12 +90,14 @@ valeur métier. Le fichier CSV reprend toutes les lignes pour tri et filtrage.
 | Odomètre (OBD) | `DADA 22F4A6` | raw/10 km | 5 136,3 km | Identifié |
 | Énergie chargée, déchargée, régénérée (cumul) | `DADB 229243`, `229245`, `229247` | raw/1000 kWh | 1 043,6 / 1 266,7 / 331,8 kWh | Identifié |
 | Température extérieure | `DADA 22F446` | raw - 40 °C | 14 °C | Identifié (PID OBD) |
-| Vitesse véhicule | `DA2D 224B04` | raw/100 km/h | 0 | Probable 4/5, à vérifier en roulage |
+| Vitesse véhicule | `DA2D 224B04` | raw/100 km/h | 0 | Confirmé en roulage le 19/12/2026 (distance intégrée égale au compteur) |
+| Vitesse véhicule (OBD) | `DADA 22F40D` | raw km/h | 0 | Identifié, confirmé en roulage le 19/12/2026 |
 | Vitesses des 4 roues | `DA2D 224B00` à `224B03` | raw/100 km/h | 0 | Probable 4/5 |
 | Tension 12 V | `DADB 229011` | raw/1024 V | 12,92 V | Identifié |
-| Sortie DC/DC : tension, courant, puissance | `DADD 223004`, `223005`, `223006` | raw/1000 V, raw/10 A, raw/10 W | 13,45 V / 26,5 A / 365 W | Probable 3/5 |
-| Tension secteur, voiture branchée en AC | `DADD 225000` | raw/10 V | 230,5 V | Probable 4/5 |
-| Consigne de SOC de fin de charge | `DADA 22502E` | raw % | 60 % | Probable 3/5 |
+| Sortie DC/DC : tension, courant | `DADD 223004`, `223005` | raw/1000 V, raw/10 A | 13,45 V / 26,5 A | Tension identifiée le 19/12/2026, courant probable 3/5 ; `223006` n'est pas la puissance |
+| Tension secteur, en charge alternative | `DADD 225000` | raw/10 V | 230,5 V | Identifié le 19/12/2026 (0 hors charge) |
+| Charge en cours, type de charge | `DADA 22304B`, `DADA 22305A` | 1 en charge ; 1 alternatif, 2 continu | 0 | Probable 3/5 |
+| Consigne de SOC de fin de charge | `DADA 22502E` | raw % | 60 % | Probable 4/5 |
 | Historique des 10 dernières charges | `DADA 223063` à `223070` | tables de 10 valeurs | voir le fichier DA | Probable 3 à 4/5 |
 
 Il manque encore, pour ABRP : la puissance et le couple moteur, le régime,
