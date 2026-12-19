@@ -331,3 +331,14 @@ Les journaux Pelican contiennent le VIN (table `ZSESSION`) et certains identifia
 - Charges : comparaison aux valeurs de la borne et à l'historique des charges du superviseur.
 
 Un identifiant n'est proposé pour `signalsets/v3/default.json` que s'il a été vu dans au moins deux situations indépendantes et qu'il colle à une valeur affichée ou calculée. Les résultats iront dans `pids-29bits/` (statut et indice de certitude) et dans le journal.
+
+## Méthode M3 : capteurs personnalisés de Car Scanner (19/12/2026)
+
+Retenue le 19/12/2026, Pelican ne chargeant pas le signalset du fork (voir le [journal](journal.md)).
+
+- Un fichier d'import (`.csp`, un tableau JSON) est généré depuis [signaux-provisoires.csv](signaux-provisoires.csv) : un capteur par DID, en-tête `DADAF1` (ou `DA2DF1` pour les repères du frein), commande `22` + DID, formule en valeur brute non signée sur 4 octets au plus, sans unité.
+- Nom des capteurs : `ECU` + adresse du calculateur + DID (`ECUDA F449`), pour filtrer l'affichage sur un calculateur. Désactiver le profil de base de l'application : sinon ses quelque 150 capteurs sont lus à chaque cycle.
+- Cadence : le champ `SkipCycles` du fichier vaut N - 1 pour la priorité 1/N de l'éditeur. Repères à chaque cycle, mesures sur 2 et 4 octets 1/4, octets seuls 1/10, tables 1/50, identification 1/100.
+- Débit mesuré avec l'adaptateur du propriétaire : 14 à 22 lectures par seconde. Premier tour des 1 037 DIDs en 73 s, puis les repères toutes les 2,5 s environ.
+- L'enregistrement s'exporte en CSV (`SECONDS`, `PID`, `VALUE`, `UNITS`), l'heure en secondes depuis minuit. Arrêter l'enregistrement avant de quitter l'application.
+- Lecture seule : uniquement des requêtes `22`.

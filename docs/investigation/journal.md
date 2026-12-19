@@ -115,6 +115,15 @@ Le propriétaire a retenu la méthode M2 du protocole : des signaux provisoires 
 - Les 821 commandes à réponse courte ont un cas de test 2026 tiré du scan du 16/12 (valeur brute). Pas de cas de test pour les réponses longues, pour ne pas publier leur contenu. 1 133 tests passent, schéma valide.
 - Ces signaux sont un outil d'investigation. Ils sont à retirer ou à remplacer par des signaux nommés avant toute proposition au dépôt OBDb.
 
+## Suivi en roulant par Car Scanner (19/12/2026)
+
+- Pelican n'a jamais chargé le signalset du fork. Trois sessions exportées le montrent : aucun évènement de chargement, aucune requête `22` propre à Renault, seulement les PIDs standard. Essais successifs sur `main` du fork : 1 037 signaux, 23 signaux, un seul signal ajouté au fichier d'origine (avec puis sans cas de test, puis en candidat `dbg` comme le fait le dépôt d'origine). Cause non trouvée ; la question est à poser au développeur de Pelican par le propriétaire. `main` du fork est revenu à l'identique du dépôt OBDb ; l'état intermédiaire est gardé dans la branche `backup/main-2026-12-19`.
+- Méthode de remplacement (M3 du [protocole](protocole-essais.md)) : capteurs personnalisés de Car Scanner, importés depuis un fichier généré à partir de [signaux-provisoires.csv](signaux-provisoires.csv). Les en-têtes 29 bits passent, le débit est de 14 à 22 lectures par seconde, et l'enregistrement s'exporte en CSV, une ligne par lecture.
+- Premier relevé complet du superviseur le 19/12/2026 : arrêt, 14 min de route, charge rapide. 746 DIDs constants, 291 variables. Les correspondances trouvées (régime moteur, régime de roue, pédale, SOC, odomètre, courant et puissance de charge) sont dans [hypotheses-pids.md](hypotheses-pids.md), le tri complet dans [essais/2026-12-19-tri-da.csv](essais/2026-12-19-tri-da.csv).
+- Oubli corrigé : `F40D`, `F446` et `F4A6`, déjà nommés dans le signalset, manquaient à la liste provisoire. Ils sont dans la liste réduite du relevé suivant (296 capteurs).
+- Suite : essai à l'arrêt, une action à la fois, pour nommer les états ; second trajet avec la liste réduite ; même relevé en charge AC ; puis le calculateur suivant.
+- Les enregistrements bruts et les exports de l'application de suivi (qui contiennent des positions) restent hors du dépôt.
+
 ## Recoupement des trois fils (16/12/2026)
 
 Relecture croisée de `ecus.md`, `adresses-11-bits.md` et `pids-29bits/`, vérifiée sur les données brutes.
@@ -233,3 +242,4 @@ Détail dans [abrp.md](abrp.md).
 | 16/12/2026 | Signaux batterie `DADB` validés pour 2026, formules `229005` et `229006` corrigées, odomètre ajouté, 142 tests 2026 |
 | 16/12/2026 | Configuration ABRP analysée et proposée (`abrp.md`) |
 | 19/12/2026 | Signaux provisoires `R5_UNK_` ajoutés au signalset pour le suivi en roulant, puis recentrés sur le superviseur et étendus à tous ses DIDs scannés : 1 034 DIDs de `DA` et 3 repères `2D` |
+| 19/12/2026 | Pelican ne charge pas le fork : bascule sur les capteurs personnalisés de Car Scanner. Premier relevé complet du superviseur (arrêt, route, charge rapide) : 746 constants, 291 variables, premières correspondances |

@@ -99,6 +99,67 @@ valeurs numériques exportées) :
   dit pas si elle trace la vitesse du GPS ou `22F40D`. Ce DID reste donc
   non vérifié en roulant.
 
+## Trajet et charge rapide du 19/12/2026 (superviseur `DA`)
+
+Relevé Car Scanner de 31 min 30 : 7 min 30 à l'arrêt, 14 min de route
+(pointe à 107 km/h, avec un court passage en marche arrière d'après le signe du régime moteur), puis une charge
+rapide en courant continu d'environ 6 min 30 (55 à 78 A, 20 à 28 kW, de 55 à
+60 %). Les 1 037 DIDs de la liste provisoire ont été lus en valeur brute
+(méthode M3 du [protocole](protocole-essais.md)). Références : vitesse
+`2D` `224B04`, pédale `22F449`, tension, courant et SOC lus au même moment
+par le profil standard de l'application, et les relevés d'une application
+de suivi de trajet (compteur, énergie avant et après la charge).
+
+Bilan : 746 DIDs constants, 291 variables, dont 123 prennent plus de 5
+valeurs. Parmi les variables, 83 ne bougent qu'en route, 79 en route et en
+charge, 50 seulement en charge, 79 seulement aux transitions. Détail par
+DID : [essais/2026-12-19-tri-da.csv](essais/2026-12-19-tri-da.csv). Un DID
+constant sur ce relevé peut varier dans un état non essayé (charge AC,
+autre mode de conduite).
+
+Un seul relevé : aucun statut ne dépasse Probable 4. La corrélation est
+calculée après interpolation de la référence aux instants de lecture.
+
+| DID | Grandeur supposée | Formule supposée | Statut | Constaté |
+| --- | --- | --- | --- | --- |
+| `2D` `224B04` | Vitesse du véhicule | u16 / 100, km/h | Probable 4 | Intégrée sur le relevé : 8,13 km, contre 8,15 km au compteur de l'application de suivi. |
+| `22F449` | Position de la pédale d'accélérateur | u8 / 2,55, % | Probable 4 | 37 au repos, soit 14,5 %, valeur identique au PID normalisé 49 lu au même moment ; 37 à 117 en route. |
+| `22F0D0` | Odomètre | u16 ou plus, km entiers | Probable 4 | 5 209 puis 5 217, contre 5 209,03 et 5 217,19 km pour l'application de suivi. |
+| `22017D` | Compteur de distance | pas de 10 m, grand décalage | Probable 3 | +812 sur le relevé, pour 8,13 km. |
+| `22F817` | Distance, compteur partiel ? | u16 / 10, km | Probable 2 | 72,8 puis 80,9, soit +8,1 km. Origine du compteur inconnue. |
+| `22F0D3` | Compteur de temps | minutes | Probable 3 | +1 par minute (204 245 au départ). |
+| `22019D` | Régime du moteur électrique | u16 - 32768, tr/min | Probable 4 | r = 0,998 avec la vitesse ; 84,5 tr/min par km/h ; négatif en marche arrière. |
+| `2230DC` | Régime du moteur électrique | s16, tr/min | Probable 4 | Même valeur que `22019D` sans le décalage (-430 à 8 840). |
+| `2230C7`, `2230C8` | Régime de roue (ou d'arbre de sortie) | u16, tr/min | Probable 3 | r = 0,99 ; 833 à 103 km/h, soit 2,06 m par tour, la circonférence d'un pneu. Rapport avec le régime moteur : environ 10. |
+| `2201F0`, `2230CE` | Vitesse | u16 / 100, km/h environ | Probable 3 | r = 0,99 ; pentes de 1/105 et 1/103, donc 3 à 5 % sous la vitesse du frein. Consigne, vitesse affichée ou autre source : non tranché. |
+| `2211C8` | Vitesse | u16 / 10, km/h environ | Probable 3 | r = 0,99 ; 1 030 à 103 km/h. |
+| `2201EB` | Pédale d'accélérateur, piste 1 | u16, mV ? | Probable 3 | r = 0,993 avec `22F449` ; 728 au repos, 2 301 au maximum atteint. |
+| `2201EC` | Pédale d'accélérateur, piste 2 | u16, mV ? | Probable 3 | 356 à 1 079, la moitié de la piste 1, comme sur une pédale à deux pistes. |
+| `22F44A` | Position de la pédale, capteur E | u8 / 2,55, % | Probable 3 | 37 à 152 ; miroir supposé du PID normalisé 4A. Lu rarement (75 points). |
+| `2202C1` | Tension du pack | u16 / 10, V | Probable 3 | r = 0,92 avec la tension ; 3 399 à 3 676 pour 338 à 368 V. |
+| `2202BE`, `2202BF` | Tension de cellule (minimum, maximum ?) | u16 / 100, V | Probable 3 | r = 0,99 et 0,92 ; 363 à 399 et 370 à 400, soit la tension du pack divisée par 92. |
+| `221153`, `2201A1` | Suivent la tension du pack | inconnue | Probable 1 | r = 0,99 et 0,90 ; 4 380 à 4 831. Échelle non identifiée. |
+| `22026F` | SOC | u16 x 100 / 65535, % | Probable 4 | r = 0,97 ; 54,8 à 60,3 %, comme le SOC normalisé. |
+| `22F45B` | SOC | u8 / 2,55, % | Probable 4 | 140 à 154, soit 54,9 à 60,4 % ; miroir du PID normalisé 5B. |
+| `2201B9` | SOC affiché | u8, % | Probable 4 | 55 avant la charge, 60 après, les deux valeurs lues par le propriétaire. Le tri initial le donnait pour une température : à corriger. |
+| `223011` | SOC réel ? | u8 / 2, % | Probable 2 | 120 à 128, soit 60 à 64 %, au-dessus du SOC affiché comme le SOC réel du BMS. |
+| `223048` | Puissance de charge | u8, kW | Probable 3 | 0 hors charge ; 19, puis 22, puis 26 pendant la charge (20 à 28 kW calculés côté batterie). |
+| `223049` | Courant de charge | u8, A | Probable 3 | 0 hors charge ; 65 à 79 pendant la charge (55 à 78 A côté batterie). |
+| `225023` | Courant de charge | (u16 - 20000) / 10, A | Probable 3 | 20 000 hors charge ; 71,4 à 80,2 A pendant la charge, comme `223049`. |
+| `225029` | Consigne ou limite de courant de charge | u16 / 10, A | Probable 3 | 0 hors charge ; 210 au début, descend par paliers jusqu'à 60, puis remonte à 70. |
+| `22502D` | Courant de charge mesuré | u16 / 10, A | Probable 3 | Suit `225029` à 1 A près. |
+| `22502C`, `225028` | Propres à la charge | inconnue | Probable 1 | 508 à 586 ; 320 puis 82 à 96. |
+| `2231D6` | Compteur lié à la charge | inconnue | Probable 1 | N'avance que pendant la charge. |
+| `22015B`, `220430`, `2230DF`, `2230E2`, `22318A`, `22318B` | Compteurs de temps | secondes, décalage 0x80000000 | Probable 3 | Croissent comme le temps (r = 1,00) ; `22015B` avance d'une unité par seconde. |
+| `22F461`, `22F4A4` | (couple demandé, rapport engagé) | | Non confirmé | Constants sur tout le relevé (125 et 0x01000000) : l'hypothèse du tri n'est pas vérifiée pour `F461`. |
+
+Énergie de la charge : 2,48 kWh en intégrant tension x courant côté
+batterie, contre +2,52 kWh d'énergie disponible et 2,9 kWh délivrés selon
+l'application de suivi.
+
+Rien sur le superviseur ne correspond à l'autonomie ni à l'énergie
+disponible : cohérent avec la règle qui les lit sur le BMS.
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour
@@ -117,6 +178,7 @@ valeurs numériques exportées) :
 3. `229243`, `229210`, `229215` avant et après une charge.
 4. Origine du retard de 103 km de `2291CF`.
 5. Courant `229284` en charge rapide et à forte puissance.
-6. DID d'état (charge en cours, prise branchée, position du sélecteur) :
+6. Nommer les états du superviseur (79 DIDs ne changent qu'aux transitions) par un essai à l'arrêt, une action à la fois ; refaire le relevé en charge AC.
+7. DID d'état (charge en cours, prise branchée, position du sélecteur) :
    aucun identifié ; à chercher par un scan de `DA` et `DD` en charge active.
-7. Relevés manquants : voiture débranchée, et en charge active.
+8. Relevés manquants : voiture débranchée, et en charge active.
