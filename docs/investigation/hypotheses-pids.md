@@ -160,6 +160,60 @@ l'application de suivi.
 Rien sur le superviseur ne correspond à l'autonomie ni à l'énergie
 disponible : cohérent avec la règle qui les lit sur le BMS.
 
+## Second relevé du 19/12/2026 : actions annoncées (superviseur `DA`)
+
+Relevé Car Scanner de 26 min avec la liste réduite (296 DIDs), 18,7 km dont
+un tronçon d'autoroute (pointe à 118 km/h). Le propriétaire a annoncé
+chaque action à la voix ; les annonces sont horodatées par leur heure de
+réception. Recalage : les départs et arrêts annoncés précèdent de 34 à 42 s
+les mêmes évènements dans l'enregistrement (vitesse du frein) ; un décalage
+de 37 s est appliqué à toutes les annonces. Les DIDs d'état n'étaient lus
+que toutes les 30 s : une action isolée est attribuée à 30 s près, et deux
+actions rapprochées ne se distinguent pas.
+
+Confirmations de grandeurs déjà proposées :
+
+| DID | Grandeur | Formule | Statut | Constaté |
+| --- | --- | --- | --- | --- |
+| `22F40D` | Vitesse du véhicule | u8, km/h | Identifié | 486 points en roulant : pente 0,996 et r = 0,9999 face à `2D` `224B04` / 100 ; maximum 118. |
+| `22F4A6` | Odomètre | u32 / 10, km | Identifié | 5 217,3 puis 5 235,9 km ; tableau de bord 5 217 puis 5 235 km. |
+| `22F0D0` | Odomètre arrondi | km entiers | Probable 4 | 5 217 puis 5 236 : arrondi au plus proche, alors que le tableau de bord tronque. |
+| `22F817` | Distance | u16 / 10, km | Probable 3 | +18,6 km, contre +18,7 km au compteur partiel du tableau de bord ; reprend à 81,0 km, valeur de fin du relevé précédent. Origine du compteur inconnue. |
+| `22017D` | Compteur de distance | pas de 10 m | Probable 4 | +1 863, soit 18,63 km. |
+| `2D` `224B04` | Vitesse | u16 / 100, km/h | Identifié | 18,7 km intégrés, égal au compteur partiel. |
+| `2202C1` | Tension du pack | u16 / 10, V | Probable 4 | 3 584 quand le profil standard lit 358,4 V. |
+| `2202BE`, `2202BF` | Tension de cellule minimale, maximale | u16 / 100, V | Probable 3 | 3,89 et 3,90 V pour 358,4 V sur 92 cellules (3,896 V). |
+| `2201B9` | SOC affiché, arrondi | u8, % | Probable 4 | 60 puis 56 ; tableau de bord 60 puis 55 % (`22F45B` donne 55,7 %). |
+| `223011` | SOC réel ? | u8 / 2, % | Probable 2 | 64 puis 59 %, par pas de 1 %. |
+| `22F0D3` | Compteur de temps | minutes | Probable 4 | +1 toutes les 60 s, contact mis ou non. |
+| `22F446` | Température extérieure | u8 - 40, °C | Probable 4 | 10 °C pendant tout le relevé (9 °C selon l'application de suivi une heure plus tôt). |
+
+États reliés à une action annoncée :
+
+| DID | État supposé | Valeurs | Statut | Constaté |
+| --- | --- | --- | --- | --- |
+| `22020D` | Position du sélecteur | 2 = R, 3 = N, 4 = D | Probable 3 | Change aux trois manœuvres annoncées (N vers R, R vers D, D vers N) et à aucun autre moment. P non essayé (pas de position P sur la voiture). |
+| `22020F` | Position du sélecteur | 1 = R, 2 = N, 3 = D | Probable 3 | Mêmes instants que `22020D`. |
+| `220215` | Marche arrière | 1 en R, 3 sinon | Probable 3 | Passe à 1 pendant la marche arrière seulement. |
+| `22309B`, `22309C`, `225001` | Rapport engagé | 1, 0 et 1 000 en R ou D ; 0, 1 et 0 en N | Probable 3 | Basculent au passage de N à R et au retour de D à N. |
+| `2201F3`, `22026A`, `22026B`, `220390`, `2203F5`, `2203F7` | Pédale de frein enfoncée | 1 (ou 4, 36 864, 2) pédale enfoncée | Probable 3 | À 1 aux quatre lectures faites pied sur le frein (avant le départ, freinage au péage, arrêt final), à 0 après chaque relâchement annoncé. À 1 aussi contact coupé. |
+| `22E10B` | Freinage | 1 pendant un freinage | Probable 2 | Comme le groupe précédent, plus une forte décélération sans annonce. |
+| `220295` | Pédale d'accélérateur relâchée | 1 = relâchée | Probable 3 | À 1 à l'arrêt et pendant les décélérations ; corrélation de -0,90 avec `22F449` au premier relevé. |
+| `220296` | Frein de parking serré | 1 = serré | Probable 3 | À 1 du contact jusqu'au départ, à 0 en roulant, de nouveau à 1 après le serrage annoncé. `220330` porte le même état sur sa valeur 16. |
+| `220401`, `223072`, `22E157` | Climatisation active (puissance allouée ?) | 40, 245 et 9 599 clim active ; 10, 25 et 999 clim coupée | Probable 3 | Basculent à la coupure annoncée de la clim puis à sa remise en route, et valent le niveau bas avant le contact. `22E157` vaudrait des watts (9,6 kW contre 1 kW) ; il était tombé à 2 000 pendant la charge rapide. |
+| `22012C`, `2202D3`, `2201EF`, `220265`, `220338` | Contact mis | changent à la mise du contact | Probable 2 | `22012C` : 0 contact coupé, 1 contact mis, 3 après le premier rapport engagé. |
+| `220193`, `2201BA`, `2201C2`, `220256` | Chaîne de traction active ? | 4, 1, 1 et 170 | Probable 2 | S'activent au premier rapport engagé et retombent 30 s après la coupure du contact. |
+| `22308C`, `2210D4`, `2230BC`, `22E10D` | Seuil ou limite liés au roulage | 30 vers 80, 3 000 vers 8 000 | Probable 1 | Montent une demi-minute après le départ, redescendent juste avant l'arrêt final ; valent 10 et 1 000 contact coupé. |
+
+Recherchés sans succès sur le superviseur : niveau de régénération
+(quatre changements annoncés), maintien automatique à l'arrêt (auto hold),
+ceinture, verrouillage des portes, feux de détresse. `22F461` et `22F4A4`
+sont de nouveau constants. `223048` et `223049` restent à 0 hors charge,
+comme attendu.
+
+Bilan énergétique du relevé : 2,38 kWh nets côté batterie (dont 0,70 kWh
+régénérés) pour 18,7 km, soit 12,7 kWh/100 km ; SOC affiché de 60 à 55 %.
+
 ## Règles retenues
 
 - Une formule reflète la signification de la valeur : signé seulement pour

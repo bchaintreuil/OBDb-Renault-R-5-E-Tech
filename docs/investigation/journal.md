@@ -122,6 +122,7 @@ Le propriétaire a retenu la méthode M2 du protocole : des signaux provisoires 
 - Premier relevé complet du superviseur le 19/12/2026 : arrêt, 14 min de route, charge rapide. 746 DIDs constants, 291 variables. Les correspondances trouvées (régime moteur, régime de roue, pédale, SOC, odomètre, courant et puissance de charge) sont dans [hypotheses-pids.md](hypotheses-pids.md), le tri complet dans [essais/2026-12-19-tri-da.csv](essais/2026-12-19-tri-da.csv).
 - Oubli corrigé : `F40D`, `F446` et `F4A6`, déjà nommés dans le signalset, manquaient à la liste provisoire. Ils sont dans la liste réduite du relevé suivant (296 capteurs).
 - Suite : essai à l'arrêt, une action à la fois, pour nommer les états ; second trajet avec la liste réduite ; même relevé en charge AC ; puis le calculateur suivant.
+- Second relevé le 19/12/2026 (liste réduite, 18,7 km, actions annoncées à la voix par le propriétaire) : `F40D` et `F4A6` confirmés en roulant ; états proposés pour le sélecteur (`020D`), la pédale de frein (`01F3` et cinq autres), le frein de parking (`0296`), la pédale d'accélérateur relâchée (`0295`) et la climatisation (`E157`). Niveau de régénération, auto hold, ceinture, portes et feux de détresse non trouvés sur le superviseur. Les annonces sont en avance de 37 s sur l'horloge de l'enregistrement. Les états n'étant lus que toutes les 30 s, ils sont à relire à chaque cycle au prochain essai.
 - Les enregistrements bruts et les exports de l'application de suivi (qui contiennent des positions) restent hors du dépôt.
 
 ## Recoupement des trois fils (16/12/2026)
@@ -243,3 +244,4 @@ Détail dans [abrp.md](abrp.md).
 | 16/12/2026 | Configuration ABRP analysée et proposée (`abrp.md`) |
 | 19/12/2026 | Signaux provisoires `R5_UNK_` ajoutés au signalset pour le suivi en roulant, puis recentrés sur le superviseur et étendus à tous ses DIDs scannés : 1 034 DIDs de `DA` et 3 repères `2D` |
 | 19/12/2026 | Pelican ne charge pas le fork : bascule sur les capteurs personnalisés de Car Scanner. Premier relevé complet du superviseur (arrêt, route, charge rapide) : 746 constants, 291 variables, premières correspondances |
+| 19/12/2026 | Second relevé du superviseur avec actions annoncées : vitesse et odomètre `F4xx` confirmés, premiers états nommés (sélecteur, frein, frein de parking, climatisation) |
