@@ -108,10 +108,6 @@
   "signals": [
     {"id": "R5_DC_BAT_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 500, "min": -15883, "mul": -1, "div": 4, "add": 500, "unit": "amps" }, "name": "DC battery current"}
   ]},
-{ "hdr": "DADA", "rax": "DAF1DA", "fcm1": true, "dbg": true, "cmd": {"22": "F449"}, "freq": 1,
-  "signals": [
-    {"id": "R5_DADA_F449_RAW", "path": "Movement", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Supervisor F449, raw"}
-  ]},
 { "hdr": "DADB", "rax": "DAF1DB", "fcm1": true, "cmd": {"22": "9001"}, "freq": 1, "dbgfilter": { "to": 2024, "from": 2026 },
   "signals": [
     {"id": "R5_TRACTION_BAT_SOC", "path": "Battery", "fmt": { "len": 16, "max": 652, "min": -3, "div": 100, "add": -3, "unit": "percent" }, "name": "Traction battery state of charge"}
